@@ -210,7 +210,7 @@ const APPS = {
   },
   aced: {
     name: "Aced",
-    tagline: "Aced: know exactly what to do before your exam. Give it your book and your learning objectives in any format, and it gives you one plan with the book beside it: a short summary for each topic instead of pages of reading, and the book's exercises right in the app, with every solution checked. Efficient plans need no reading at all. Write in the book, and share the plan from Aced's own window.",
+    tagline: "Aced: know exactly what to do before your exam. Give it your book and your learning objectives in any format, and it gives you one plan with the book beside it, in small steps: a little theory, then the book's exercises right in the app, one answer for each sub-question, checked against the book's own solutions. New in 0.7: cards for the terms, a final exam that is new every time, and everything in German and English. Write in the book, and share the plan from Aced's own window.",
     short: "Know exactly what to do before your exam",
     platforms: "macOS",
     icon: "assets/aced.png",
