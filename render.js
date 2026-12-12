@@ -17,7 +17,7 @@ const asset = (path) => `${path}?v=${ASSETS}`;
 //   kind "window": a whole window with its own margin; without it a panel.
 // languages: what the app is written in, where the one name GitHub gives (the
 //   language with the most bytes) tells only half of it.
-// line: the sentence of its colour block; more: an optional second paragraph.
+// line: the sentence of its colour block; more: a longer text, kept as data but not shown (one sentence per block).
 // short: the line under its character on the first screen.
 // Its colour and its character (an SVG symbol #c-<name> in index.html) are in
 // style.css (.app[data-app="…"]) and index.html. An app without them gets a
@@ -457,7 +457,6 @@ function appSection(repo, os) {
       <div class="app-intro">
         <div class="who"><button class="chr pal" type="button" aria-label="${esc(name)} waves">${character(repo)}</button><h3 id="${esc(id)}-name">${esc(name)}</h3></div>
         <p class="line">${esc(cfg?.line ?? tidy(repo.description))}</p>
-        ${cfg?.more ? `<p class="more">${esc(cfg.more)}</p>` : ""}
       </div>
       <div class="app-get">
         <div class="dl">${buttons || `<p class="soon">The first release is on its way.</p>`}</div>

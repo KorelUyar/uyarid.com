@@ -120,11 +120,11 @@ h3 { font: 650 44px/1.05 var(--disp); letter-spacing: -.035em; color: var(--on);
 .pill.white { background: #fff; color: var(--ink); }
 .pill.white:hover { background: #F3F1EC; }
 .pill.get { height: 52px; padding: 0 22px 0 19px; gap: 8px; }
-.get-size { font: 400 15px/1 var(--sans); color: var(--muted); margin-left: 2px; letter-spacing: 0; }
+.get-size { font: 400 16px/1 var(--sans); color: var(--muted); margin-left: 2px; letter-spacing: 0; }
 .get.going .get-size { visibility: hidden; }
 body[data-os="win"] .dl .get[data-os="win"] { order: -1; }
 .soon { margin: 0; font: 550 18px/1.4 var(--disp); }
-.facts { margin: 18px 0 0; font-size: 15px; line-height: 1.55; max-width: 440px; text-wrap: pretty; }
+.facts { margin: 18px 0 0; font-size: 17px; line-height: 1.55; max-width: 480px; text-wrap: pretty; }
 .links { display: flex; flex-wrap: wrap; column-gap: 22px; margin: 6px 0 0; }
 .src { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 550 16px/1 var(--disp); color: inherit; text-decoration: underline 2px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 5px; transition: text-decoration-color .2s; border-radius: 8px; }
 .src:hover { text-decoration-color: currentColor; }
@@ -148,14 +148,14 @@ body[data-os="win"] .dl .get[data-os="win"] { order: -1; }
 .copy:hover { background: #333230; }
 
 /* what the app does, line by line, next to its picture */
-.gallery { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px; align-items: start; margin-top: 56px; }
+.gallery { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 32px; align-items: start; margin-top: 56px; }
 .features { display: flex; flex-direction: column; gap: 4px; }
 .feature { appearance: none; border: 0; background: none; cursor: pointer; text-align: left; display: grid; grid-template-rows: auto 0fr; position: relative; overflow: hidden; width: 100%; min-height: 48px; padding: 12px 18px; border-radius: 18px; color: var(--on); transition: background-color .3s var(--soft-out), color .3s var(--soft-out), grid-template-rows .45s var(--soft-out); }
 .feature:hover { background: color-mix(in srgb, var(--on) 12%, var(--c)); }
-.feature[aria-selected="true"] { background: #fff; color: var(--ink); grid-template-rows: auto 1fr; cursor: default; }
+.feature[aria-selected="true"] { background: color-mix(in srgb, var(--on) 14%, var(--c)); color: var(--on); grid-template-rows: auto 1fr; cursor: default; }
 .feature-name { font: 650 19px/1.25 var(--disp); letter-spacing: -.015em; }
 .feature-text { overflow: hidden; }
-.feature-text > span { display: block; padding-top: 6px; font-size: 16px; line-height: 1.5; color: var(--text); opacity: 0; transition: opacity .4s var(--soft-out); }
+.feature-text > span { display: block; padding-top: 6px; font-size: 16px; line-height: 1.5; color: inherit; opacity: 0; transition: opacity .4s var(--soft-out); }
 .feature[aria-selected="true"] .feature-text > span { opacity: 1; transition-delay: .1s; }
 /* while the pictures change by themselves: a line fills under the chosen one */
 .feature-time { position: absolute; left: 18px; right: 18px; bottom: 7px; height: 3px; border-radius: 3px; background: var(--c); transform: scaleX(0); transform-origin: left; opacity: 0; }
@@ -176,7 +176,7 @@ body[data-os="win"] .dl .get[data-os="win"] { order: -1; }
 /* without scripts every line shows what it does */
 html:not(.js) .feature { grid-template-rows: auto 1fr; cursor: default; }
 html:not(.js) .feature-text > span { opacity: 1; color: inherit; }
-html:not(.js) .feature[aria-selected="true"] .feature-text > span { color: var(--text); }
+html:not(.js) .feature[aria-selected="true"] .feature-text > span { color: inherit; }
 
 /* ---------- open source: the repositories, calm, on white ---------- */
 .oss { padding-top: 128px; }
@@ -231,7 +231,7 @@ html:not(.js) .feature[aria-selected="true"] .feature-text > span { color: var(-
 @media (max-width: 1079.98px) {
   .app { padding: 48px 40px; }
   .app-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
-  .gallery { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; }
+  .gallery { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px; }
 }
 /* below 1000: the shelf becomes a clean list (still no boxes) */
 @media (max-width: 999.98px) {
@@ -282,7 +282,7 @@ html:not(.js) .feature[aria-selected="true"] .feature-text > span { color: var(-
   h3 { font-size: 34px; }
   .line { font-size: 19px; margin-top: 16px; }
   .more { font-size: 16px; }
-  .facts { font-size: 14px; }
+  .facts { font-size: 16px; }
   .pill.get { height: 48px; padding: 0 18px 0 16px; font-size: 16px; }
   .notes { padding: 4px 16px; border-radius: 18px; }
   .stage { padding: 10px; border-radius: 20px; }
