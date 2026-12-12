@@ -6,14 +6,16 @@
 
 // Cloudflare keeps pictures for hours under their address. Raise this number
 // whenever a file in assets/ is replaced, so visitors get the new one.
-const ASSETS = "18";
+const ASSETS = "19";
 const asset = (path) => `${path}?v=${ASSETS}`;
 
 // How the known apps are presented. A repository that is not listed here
 // still gets a download section as soon as it has a release with files.
 //
 // slides: the pictures of the app, one or two side by side per slide, as
-//   <src>-light.webp (the page is light; the -dark files wait for a dark look).
+//   <src>-light.webp and <src>-dark.webp (app.js picks the one of the page's
+//   theme), plus <src>-thumb-light.webp / -thumb-dark.webp, 360 px wide, for
+//   the strip of small pictures under the big one.
 //   kind "window": a whole window with its own margin; without it a panel.
 // languages: what the app is written in, where the one name GitHub gives (the
 //   language with the most bytes) tells only half of it.
@@ -393,6 +395,19 @@ function picture(shot, alt, now) {
   return `<a class="zoom ${shot.kind === "window" ? "window" : "panel"}" href="${src}" target="_blank" rel="noopener" aria-label="${esc(alt)}, open at full size"><img ${now ? "" : "data-"}src="${src}" width="${shot.w}" height="${shot.h}" alt="${esc(alt)}" decoding="async"${now ? ' loading="lazy"' : ""}></a>`;
 }
 
+/** Every picture of the app, small, under the big one. Without scripts each opens at full size. */
+function strip(cfg, id) {
+  const thumbs = cfg.slides
+    .map((slide, i) => {
+      const shot = slide.shots[0];
+      const full = esc(asset(`${shot.src}-light.webp`));
+      const small = esc(asset(`${shot.src}-thumb-light.webp`));
+      return `<a class="thumb${i === 0 ? " on" : ""}" href="${full}" target="_blank" rel="noopener" data-i="${i}" aria-label="${esc(cfg.name)}, ${esc(slide.label)}, open at full size"><img src="${small}" width="360" height="${Math.round((360 * shot.h) / shot.w)}" alt="" loading="lazy" decoding="async"></a>`;
+    })
+    .join("");
+  return `<div class="strip" id="${id}-strip">${thumbs}</div>`;
+}
+
 /** What the app does, line by line, next to the picture of the chosen line. */
 function gallery(cfg, id) {
   if (!cfg?.slides?.length) return "";
@@ -413,7 +428,7 @@ function gallery(cfg, id) {
     .join("");
   return `<div class="gallery" data-gallery>
       <div class="features" role="tablist" aria-orientation="vertical" aria-label="What ${esc(cfg.name)} does">${features}</div>
-      <div class="stage">${slides}${many ? `<button class="playpause" type="button" aria-label="Change pictures automatically" hidden>${ICON.pause}${ICON.play}</button>` : ""}</div>
+      <div class="stage"><div class="slides">${slides}</div>${many ? strip(cfg, id) : ""}${many ? `<button class="playpause" type="button" aria-label="Change pictures automatically" hidden>${ICON.pause}${ICON.play}</button>` : ""}</div>
     </div>`;
 }
 

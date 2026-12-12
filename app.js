@@ -17,11 +17,43 @@ function visitorOS() {
   return "other";
 }
 
+// -------------------------------------------------------------------- theme
+// Light or dark (boot.js has already put a stored choice on the page). The
+// pictures come in both, so the screenshots match the page.
+
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+const isDark = () => (document.documentElement.dataset.theme ?? (systemDark.matches ? "dark" : "light")) === "dark";
+const themed = (url) => (isDark() ? url.replace("-light.webp", "-dark.webp") : url.replace("-dark.webp", "-light.webp"));
+
+function paintTheme() {
+  document.querySelector(".theme")?.setAttribute("aria-pressed", String(isDark()));
+  for (const img of document.querySelectorAll(".app img[src]")) {
+    const src = themed(img.getAttribute("src"));
+    if (src !== img.getAttribute("src")) img.src = src;
+  }
+  for (const node of document.querySelectorAll(".app [data-src]")) node.dataset.src = themed(node.dataset.src);
+  for (const link of document.querySelectorAll(".app a.zoom, .app a.thumb")) link.href = themed(link.getAttribute("href"));
+}
+document.querySelector(".theme")?.addEventListener("click", () => {
+  const next = isDark() ? "light" : "dark";
+  window.uyaridTheme?.(next);
+  try {
+    localStorage.setItem("uyarid.theme", next);
+  } catch {
+    /* no storage: it holds for this visit */
+  }
+  paintTheme();
+});
+systemDark.addEventListener("change", paintTheme);
+paintTheme();
+
 // ------------------------------------------------------------------ gallery
-// Per app: a list of what there is to see, and the picture that goes with
-// the chosen line. It goes through them once by itself, a few seconds each,
-// unless someone takes over: pointing at it waits, choosing a line or
-// pressing the button stops it.
+// Per app: a list of what there is to see, the big picture of the chosen
+// line, and every picture small underneath. While the block is on screen the
+// pictures change by themselves, every few seconds, round and round, and the
+// chosen line follows. Off screen they wait. Choosing a line or a small
+// picture, an arrow key or a swipe takes over for good; the button stops and
+// starts it. A pointer resting on the page changes nothing.
 
 const observers = "IntersectionObserver" in window;
 
@@ -53,6 +85,7 @@ const arriving = observers
 function startGallery(el) {
   const slides = [...el.querySelectorAll(".slide")];
   const tabs = [...el.querySelectorAll(".feature")];
+  const thumbs = [...el.querySelectorAll(".thumb")];
   const toggle = el.querySelector(".playpause");
   const stage = el.querySelector(".stage");
   let current = 0;
@@ -61,21 +94,37 @@ function startGallery(el) {
   const load = (i) => {
     const slide = slides[(i + slides.length) % slides.length];
     for (const node of slide.querySelectorAll("[data-src]")) {
-      node.src = node.dataset.src;
+      node.src = themed(node.dataset.src);
       node.removeAttribute("data-src");
     }
   };
 
-  const show = (i) => {
+  /** dir: 1 the new picture comes from the right, -1 from the left. */
+  const show = (i, dir = 1) => {
     const next = (i + slides.length) % slides.length;
     load(next);
+    if (next !== current) {
+      const incoming = slides[next];
+      const outgoing = slides[current];
+      incoming.classList.add("pre");
+      incoming.style.setProperty("--x", `${36 * dir}px`);
+      void incoming.offsetWidth; // start from that side, then move
+      incoming.classList.remove("pre");
+      incoming.style.removeProperty("--x");
+      outgoing.style.setProperty("--x", `${-36 * dir}px`);
+    }
     slides.forEach((slide, k) => slide.classList.toggle("on", k === next));
+    thumbs.forEach((thumb, k) => thumb.classList.toggle("on", k === next));
     tabs.forEach((tab, k) => {
       tab.setAttribute("aria-selected", String(k === next));
       tab.tabIndex = k === next ? 0 : -1;
     });
     current = next;
     load(next + 1); // so the following picture is there when its turn comes
+  };
+  const go = (i, dir) => {
+    setPlaying(false);
+    show(i, dir ?? (i >= current ? 1 : -1));
   };
 
   const playing = () => el.classList.contains("playing");
@@ -85,32 +134,36 @@ function startGallery(el) {
   };
 
   tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => {
-      setPlaying(false);
-      show(i);
-    });
-    // The line under the chosen name has run to its end: next picture, and
-    // after the last one back to the first, where it rests.
+    tab.addEventListener("click", () => go(i));
+    // The line under the chosen name has run to its end: the next picture,
+    // after the last one the first again.
     tab.addEventListener("animationend", (e) => {
       if (e.animationName !== "fill" || !playing() || i !== current) return;
-      if (current === slides.length - 1) setPlaying(false);
-      show(current + 1);
+      show(current + 1, 1);
     });
     tab.addEventListener("keydown", (e) => {
       const to = { ArrowDown: current + 1, ArrowRight: current + 1, ArrowUp: current - 1, ArrowLeft: current - 1, Home: 0, End: slides.length - 1 }[e.key];
       if (to === undefined) return;
       e.preventDefault();
-      setPlaying(false);
-      show(to);
+      go(to, to < current ? -1 : 1);
       tabs[current].focus();
+    });
+  });
+  // The small pictures are for the pointer; the lines above are the way by keyboard.
+  thumbs.forEach((thumb, i) => {
+    thumb.tabIndex = -1;
+    thumb.setAttribute("aria-hidden", "true");
+    thumb.addEventListener("click", (e) => {
+      e.preventDefault();
+      go(i);
     });
   });
   toggle?.addEventListener("click", () => setPlaying(!playing()));
   if (toggle) toggle.hidden = false;
 
-  // It stops as soon as someone starts to operate it.
+  // It stops as soon as someone operates it by keyboard.
   el.addEventListener("focusin", (e) => {
-    if (e.target !== toggle) setPlaying(false);
+    if (e.target !== toggle && !e.target.closest(".thumb")) setPlaying(false);
   });
 
   // swipe on touch screens (a swipe must not also count as a tap on the picture)
@@ -123,12 +176,11 @@ function startGallery(el) {
     downX = null;
     if (Math.abs(dx) < 40) return;
     swiped = Date.now();
-    setPlaying(false);
-    show(current + (dx < 0 ? 1 : -1));
+    go(current + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
   });
   stage.addEventListener("click", (e) => {
     if (Date.now() - swiped < 500) e.preventDefault();
-    else setPlaying(false);
+    else if (e.target.closest(".zoom")) setPlaying(false);
   });
 
   show(0);
@@ -192,6 +244,7 @@ let started = false;
 
 function startGalleries() {
   started = true;
+  paintTheme();
   for (const el of appList.querySelectorAll("[data-gallery]")) startGallery(el);
   for (const el of appList.querySelectorAll(".app")) {
     if (arriving && !reduceMotion) arriving.observe(el);
