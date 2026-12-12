@@ -230,7 +230,7 @@ html:not(.js) .feature[aria-selected="true"] .feature-text > span { color: var(-
 @media (max-width: 1179.98px) { .centre { padding: 36px 24px 0; max-width: 668px; } }
 @media (max-width: 1079.98px) {
   .app { padding: 48px 40px; }
-  .app-top { gap: 40px; }
+  .app-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
   .gallery { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; }
 }
 /* below 1000: the shelf becomes a clean list (still no boxes) */
