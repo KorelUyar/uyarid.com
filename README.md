@@ -25,47 +25,56 @@ that Pages site through a caching proxy, so a change is live about ten minutes a
 - `scripts/build-site.mjs` — puts the site together the way it goes online: it writes the lists
   into `index.html` with `render.js`. The page is complete before any script has run, and for
   readers without one.
-- `assets/` — app icons, the pictures of each app (`assets/<app>/`) and the font.
+- `assets/` — the pictures of each app (`assets/<app>/`) and the fonts. The characters are SVG
+  symbols at the top of `index.html`.
 
 A new repository shows up by itself. A repository with a GitHub Release that has files attached
-gets a download section. An entry in `APPS` in `render.js` gives it an icon, a sentence, install
-notes and its pictures; its colour goes into `style.css` (`.app[data-app="…"]`).
+gets a colour block with its downloads. An entry in `APPS` in `render.js` gives it a sentence,
+install notes and its pictures; its colour goes into `style.css` (`[data-app="…"]`) and its
+character into `index.html` (`<symbol id="c-…">`, listed in `CHARACTERS`). Without them it gets a
+dark block and its first letter.
 
 ## The design
 
-A download page with some air in it.
+A download page in the language of family.co, with Cosmos's real pictures and mymind's calm small
+type: a white ground, one container width, Plus Jakarta Sans for headings and buttons, Nunito Sans
+for text.
 
-1. **The first screen** is only a sentence and a shelf with the apps: icon, name, what it is for.
-2. **One section per app**: name, a sentence, the download buttons, how to install. Under it a
-   list of what the app does next to the picture for the line that is chosen.
-3. **The repositories** as a plain list.
+1. **The first screen**: «Five apps. Free and open source.», one sentence, a black and a soft-grey
+   pill, and a row of characters. Each character is drawn from its app's icon and stands on a disc
+   in the app's colour; a tap jumps to its block.
+2. **One colour block per app**, all in the same form: the character on a white disc and the name,
+   the sentence, white download pills per system (with the file size), version, date,
+   requirements and licence in one sentence, «Source on GitHub», «All versions» and «How to
+   install». Below, what the app does, line by line, next to the picture of the chosen line.
+3. **Open source**: every public repository on the white ground, newest first, each with a
+   sentence about it.
 
-Paper and ink, light or dark with the system. Each app brings one colour, taken from its icon:
-the block its pictures stand on and its download button. The page itself has one small yellow dot
-(the stop in the logo). Names and headlines are set in Parkinsans, text in Instrument Sans. The
-pictures are real, flat screenshots in the light or dark look of the visitor's system.
+Colours: Roomy `#3D8BFF` and Aced `#FF6A1F` with ink text, Blanko `#1A2B7A`, Stapel `#1E7F55` and
+Tailbolt `#6E45E2` with white text (all WCAG AA). One orange, `#FF4F21`, for focus rings and the
+underline on hover. The pictures sit on a white panel inside their block.
 
-**Motion** is there to be enjoyed, in three places and nowhere else:
+**Motion** springs in and then rests:
 
-- the opening: the headline comes up line by line and the apps land on the shelf, once;
-- an app's pictures arriving the first time they are scrolled to: the list comes in line by line,
-  the coloured block rises into place and the window opens on it;
-- the picture changing with the list: the old one leaves and the new one comes in the direction
-  the list runs, and the sentence under the chosen line opens. It does this by itself once
-  round, six seconds a picture, then rests. Pointing waits, choosing or the pause button stops.
+- the opening: the headline lines rise, the lede and pills fade in, the characters pop onto their
+  discs, once;
+- a colour block arriving the first time it is scrolled to: its character pops onto its disc and
+  the picture panel rises;
+- the picture changing with the list: a calm crossfade, and the sentence under the chosen line
+  opens. It goes through the pictures once by itself, six seconds each (a line fills under the
+  chosen name), then rests. Choosing a line or the pause button stops it.
 
-Besides that, things answer a hover: an icon on the shelf lifts and tilts, a button's icon hops,
-the logo draws its lines again.
+Besides that, a character hops when hovered or tapped and a pill gives under the finger.
 
-**Not here, on purpose:** gradients and glows, animated backgrounds, anything that follows the
-pointer, anything tied to the scroll position, tickers, a headline with a changing word, tilted
-screenshots, narrow (condensed) headline type. With "reduce motion" the page stands still, and
-without scripts it is complete: nothing starts hidden unless `boot.js` and `app.js` are running.
+**Not here, on purpose:** shadows, gradients and glows, animated backgrounds, anything that follows
+the pointer, anything tied to the scroll position, endless loops, tilted screenshots, all-caps
+labels. With "reduce motion" the page stands still, and without scripts it is complete: every line
+shows what it does, and nothing starts hidden unless `boot.js` and `app.js` are running.
 
 ## Pictures
 
-A slide of an app is one picture or two side by side (`shots` in `APPS`); every picture exists as
-`<name>-light.webp` and `<name>-dark.webp`.
+A slide of an app is one picture or two side by side (`shots` in `APPS`), as `<name>-light.webp`.
+(The page is light only; the `-dark` pictures of the earlier design are in the git history.)
 
 - Roomy: made with Roomy's own `scripts/shots.mjs` (sample data), once in light and once with
   `--dark`, resized to 2000 px (`sips -Z 2000`) and trimmed (`--trim`), which also centres the

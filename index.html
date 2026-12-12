@@ -3,16 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141415" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
   <!-- Only this site and the GitHub API. No inline scripts or styles, no third-party anything. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>uyarid: apps and open source by Korel Uyar</title>
-  <meta name="description" content="Roomy, Tailbolt and the other things Korel Uyar has published. Free to download, source on GitHub.">
+  <meta name="description" content="Roomy, Blanko, Stapel, Aced and Tailbolt: small apps for the Mac and Windows by Korel Uyar. Free to download, source on GitHub.">
   <meta property="og:title" content="uyarid: apps and open source by Korel Uyar">
-  <meta property="og:description" content="Roomy, Tailbolt and the other things Korel Uyar has published. Free to download, source on GitHub.">
+  <meta property="og:description" content="Roomy, Blanko, Stapel, Aced and Tailbolt: small apps for the Mac and Windows by Korel Uyar. Free to download, source on GitHub.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://uyarid.com/">
   <meta property="og:image" content="https://uyarid.com/assets/og.jpg">
@@ -21,57 +20,116 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://uyarid.com/">
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/parkinsans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=__V__">
   <script src="boot.js?v=__V__"></script>
 </head>
 <body>
   <a class="skip" href="#apps">Skip to the apps</a>
 
-  <header class="wrap top">
-    <a class="brand" href="./" aria-label="uyarid, start page">
-      <svg class="mark" viewBox="2 2 28 28" width="28" height="28" aria-hidden="true">
-        <g fill="none" stroke-width="4" stroke-linecap="butt" class="mark-lines">
-          <path pathLength="1" d="M6 4V8.343A4 4 0 0 0 7.172 11.172L10.828 14.828A4 4 0 0 0 13.657 16H24"/>
-          <path pathLength="1" d="M24 4V17.343A4 4 0 0 1 22.828 20.172L16 27"/>
-        </g>
-        <circle cx="24" cy="16" r="3" stroke-width="2" class="mark-stop"/>
-      </svg>
-      <span>uyarid</span>
-    </a>
-    <nav class="top-links" aria-label="Sections">
+  <!-- The characters: drawn for uyarid, each from its app icon. Used with <use>. -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Roomy: the blue rounded square with three bars -->
+    <symbol id="c-roomy" viewBox="0 0 120 130">
+      <g class="limb"><path d="M24 62 10 74"/><path d="M96 58l12-14"/><path d="M46 96l-4 20"/><path d="M74 96l5 18"/></g>
+      <ellipse cx="38" cy="119" rx="9" ry="5.5" fill="#FF5A1F"/><ellipse cx="84" cy="117" rx="9" ry="5.5" fill="#FF5A1F"/>
+      <rect x="20" y="12" width="80" height="86" rx="24" fill="#2F7BF5"/>
+      <rect x="33" y="26" width="52" height="9" rx="4.5" fill="#fff"/>
+      <rect x="33" y="40" width="36" height="9" rx="4.5" fill="#fff" opacity=".85"/>
+      <rect x="33" y="54" width="20" height="9" rx="4.5" fill="#fff" opacity=".7"/>
+      <g class="eyes"><ellipse cx="50" cy="76" rx="4.4" ry="6"/><ellipse cx="72" cy="76" rx="4.4" ry="6"/></g>
+      <path class="mouth" d="M55 87q6 5 12 0"/>
+    </symbol>
+    <!-- Blanko: a white page with a blue squiggle (the squiggle is its smile) -->
+    <symbol id="c-blanko" viewBox="0 0 120 130">
+      <g class="limb"><path d="M26 66 12 58"/><path d="M94 70l14 10"/><path d="M50 104l-3 14"/><path d="M72 104l4 13"/></g>
+      <ellipse cx="44" cy="121" rx="9" ry="5.5" fill="#FFBE3C"/><ellipse cx="80" cy="120" rx="9" ry="5.5" fill="#FFBE3C"/>
+      <rect x="16" y="14" width="88" height="90" rx="26" fill="#2457D6"/>
+      <g transform="rotate(-6 60 58)"><rect x="32" y="20" width="56" height="74" rx="8" fill="#fff"/>
+      <rect x="41" y="30" width="30" height="5" rx="2.5" fill="#C9D3EA"/><rect x="41" y="39" width="22" height="5" rx="2.5" fill="#C9D3EA"/>
+      <g class="eyes"><ellipse cx="50" cy="57" rx="3.8" ry="5.2"/><ellipse cx="68" cy="57" rx="3.8" ry="5.2"/></g>
+      <path d="M41 74q4.5-7 9 0t9 0 9 0 9 0" fill="none" stroke="#2457D6" stroke-width="4" stroke-linecap="round"/></g>
+    </symbol>
+    <!-- Stapel: the three books -->
+    <symbol id="c-stapel" viewBox="0 0 120 130">
+      <g class="limb"><path d="M18 70 6 82"/><path d="M104 64l12-10"/><path d="M44 106l-4 12"/><path d="M78 106l4 12"/></g>
+      <ellipse cx="36" cy="121" rx="9" ry="5.5" fill="#2F7BF5"/><ellipse cx="86" cy="121" rx="9" ry="5.5" fill="#2F7BF5"/>
+      <rect x="16" y="30" width="28" height="78" rx="7" fill="#1E7F55"/>
+      <rect x="46" y="14" width="30" height="94" rx="7" fill="#F6B92B"/>
+      <g transform="rotate(10 92 108)"><rect x="78" y="32" width="26" height="76" rx="7" fill="#E5533D"/></g>
+      <rect x="21" y="44" width="18" height="4" rx="2" fill="#fff" opacity=".8"/><rect x="51" y="28" width="20" height="4" rx="2" fill="#fff" opacity=".85"/>
+      <g class="eyes"><ellipse cx="55" cy="62" rx="3.8" ry="5.4"/><ellipse cx="67" cy="62" rx="3.8" ry="5.4"/>
+      <ellipse cx="26" cy="72" rx="3" ry="4.4"/><ellipse cx="34" cy="72" rx="3" ry="4.4"/></g>
+      <path class="mouth" d="M56 73q5 4.5 10 0"/>
+    </symbol>
+    <!-- Aced: the orange check, standing on its tip -->
+    <symbol id="c-aced" viewBox="0 0 120 130">
+      <g class="limb"><path d="M47 96l-7 20"/><path d="M53 96l7 19"/><path d="M96 34l14-6"/></g>
+      <ellipse cx="36" cy="120" rx="9" ry="5.5" fill="#1E7F55"/><ellipse cx="64" cy="119" rx="9" ry="5.5" fill="#1E7F55"/>
+      <path d="M22 58 50 88 98 24" fill="none" stroke="#FF6A1F" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="eyes"><ellipse cx="66" cy="58" rx="4" ry="5.6"/><ellipse cx="80" cy="44" rx="4" ry="5.6"/></g>
+      <path class="mouth" d="M68 72q8 1 12-6"/>
+    </symbol>
+    <!-- Tailbolt: the violet bolt -->
+    <symbol id="c-tailbolt" viewBox="0 0 120 130">
+      <g class="limb"><path d="M34 70 18 78"/><path d="M90 56l16-8"/></g>
+      <path d="M74 6 30 72h28l-12 52 48-74H64l14-44Z" fill="#6E45E2" stroke="#6E45E2" stroke-width="8" stroke-linejoin="round"/>
+      <g class="eyes"><ellipse cx="54" cy="58" rx="4" ry="5.6"/><ellipse cx="70" cy="58" rx="4" ry="5.6"/></g>
+      <path class="mouth" d="M56 69q6 5 12 0"/>
+    </symbol>
+    <symbol id="i-mac" viewBox="0 0 24 24"><path fill="currentColor" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.73-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.33-3.54ZM14.2 6.15c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.7-.93 2.7.98.08 1.98-.5 2.59-1.24Z"/></symbol>
+    <symbol id="i-win" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.1 10.5 4v7.5H3V5.1Zm8.5-1.25L21 2.5v9h-9.5V3.85ZM3 12.5h7.5V20L3 18.9v-6.4Zm8.5 0H21v9l-9.5-1.35V12.5Z"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+  </defs>
+  </svg>
+
+  <header class="top wrap">
+    <a class="mark" href="#top" aria-label="uyarid, to the top">uyarid</a>
+    <nav aria-label="Sections">
       <a href="#apps">Apps</a>
-      <a href="#repositories">Repositories</a>
+      <a href="#open-source">Open source</a>
       <a href="https://github.com/KorelUyar" rel="noopener">GitHub</a>
     </nav>
   </header>
 
-  <main>
-    <section class="wrap hero">
-      <h1><span class="ln"><span>Apps and open source</span></span> <span class="ln"><span>by Korel&nbsp;Uyar.</span></span></h1>
-      <p class="hero-sub">Small tools I build for myself and put online.</p>
+  <main id="top">
+    <section class="hero" aria-labelledby="h1">
+      <div class="centre">
+        <h1 id="h1"><span class="ln d0">Five apps<span class="stop">.</span></span> <span class="ln d1">Free and open source<span class="stop">.</span></span></h1>
+        <p class="lede">Small tools I build for myself and share. Each one downloads for Mac or Windows, with its code on&nbsp;GitHub.</p>
+        <div class="ctas">
+          <a class="pill dark" href="#apps">See the five apps<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v9.5M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="pill soft" href="https://github.com/KorelUyar" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gh"/></svg>Source on GitHub</a>
+        </div>
+      </div>
       <!-- scripts/build-site.mjs writes the shelf, the apps and the repositories in here before the page
-           goes online; app.js keeps them current. -->
-      <div class="shelf" id="shelf"><!--shelf--></div>
+           goes online; app.js keeps them current. Each character jumps to its colour block. -->
+      <ul class="shelf wrap" aria-label="The apps" id="shelf"><!--shelf--></ul>
     </section>
 
-    <section class="wrap" id="apps" aria-label="Apps">
-      <div class="apps" id="app-list"><!--apps--></div>
+    <section class="apps" id="apps" aria-labelledby="apps-h">
+      <div class="wrap head">
+        <h2 id="apps-h">The apps</h2>
+        <p class="sub">Each download is the latest release on GitHub, next to its code.</p>
+      </div>
+      <div class="app-list" id="app-list"><!--apps--></div>
     </section>
 
-    <section class="wrap" id="repositories" aria-labelledby="repositories-title">
-      <header class="section-head">
-        <h2 id="repositories-title">Repositories</h2>
-        <p>Everything I have published on GitHub, newest first.</p>
-      </header>
-      <div class="repos" id="repo-list"><!--repositories--></div>
+    <section class="wrap oss" id="open-source" aria-labelledby="oss-h">
+      <div class="head">
+        <h2 id="oss-h">Open source</h2>
+        <p class="sub">Everything I have published on GitHub, newest first.</p>
+      </div>
+      <ul class="repos" id="repo-list"><!--repositories--></ul>
     </section>
   </main>
 
-  <footer class="wrap bottom">
-    <span>© <span id="year">2026</span> Korel Uyar</span>
-    <a href="https://github.com/KorelUyar" rel="noopener">github.com/KorelUyar</a>
+  <footer class="foot wrap">
+    <a class="mark" href="#top">uyarid</a>
+    <p>Made by Korel Uyar.</p>
+    <nav aria-label="Footer"><a href="#apps">Apps</a><a href="#open-source">Open source</a><a href="https://github.com/KorelUyar" rel="noopener">GitHub</a></nav>
   </footer>
 
   <script src="render.js?v=__V__" defer></script>

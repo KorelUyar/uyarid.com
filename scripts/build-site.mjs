@@ -31,9 +31,9 @@ const data = JSON.parse(read("data.json"));
 const lists = renderLists(data, "other");
 
 const fill = (html, id, marker, content) => {
-  const empty = `id="${id}"><!--${marker}--></div>`;
+  const empty = `id="${id}"><!--${marker}--></`;
   if (!html.includes(empty)) throw new Error(`index.html: no place for the ${marker}`);
-  return html.replace(empty, `id="${id}" data-print="${fingerprint(content)}">${content}</div>`);
+  return html.replace(empty, `id="${id}" data-print="${fingerprint(content)}">${content}</`);
 };
 
 let page = read("index.html");

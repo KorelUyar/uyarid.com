@@ -35,30 +35,24 @@ const viewing = observers
     )
   : null;
 
-// the first time it comes into view it arrives (see "arriving" in style.css)
+// A colour block arrives the first time it comes into view (see "arrival" in
+// style.css): its character pops onto its disc and the picture rises, once.
 const arriving = observers
   ? new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          const el = entry.target;
-          el.classList.add("in", "arriving");
-          setTimeout(() => el.classList.remove("arriving"), 1600); // the window opens only this once
-          arriving.unobserve(el);
+          entry.target.classList.add("in");
+          arriving.unobserve(entry.target);
         }
       },
-      { threshold: 0.4 },
+      { rootMargin: "0px 0px -12% 0px" },
     )
   : null;
-// Not during the opening: on a tall screen the first app is in view from the
-// start, and two things arriving at once is one too many.
-const opened = 1300;
 
 function startGallery(el) {
   const slides = [...el.querySelectorAll(".slide")];
   const tabs = [...el.querySelectorAll(".feature")];
-  const strip = el.querySelector(".features");
-  const caption = el.querySelector(".caption");
   const toggle = el.querySelector(".playpause");
   const stage = el.querySelector(".stage");
   let current = 0;
@@ -66,10 +60,6 @@ function startGallery(el) {
   /** Gives the pictures of a slide their addresses, once. */
   const load = (i) => {
     const slide = slides[(i + slides.length) % slides.length];
-    for (const node of slide.querySelectorAll("[data-srcset]")) {
-      node.srcset = node.dataset.srcset;
-      node.removeAttribute("data-srcset");
-    }
     for (const node of slide.querySelectorAll("[data-src]")) {
       node.src = node.dataset.src;
       node.removeAttribute("data-src");
@@ -79,30 +69,18 @@ function startGallery(el) {
   const show = (i) => {
     const next = (i + slides.length) % slides.length;
     load(next);
-    // Pictures before the current one wait on one side, those after it on the
-    // other, so a change always moves the way the list does.
-    slides.forEach((slide, k) => {
-      slide.classList.toggle("on", k === next);
-      slide.classList.toggle("before", k < next);
-    });
+    slides.forEach((slide, k) => slide.classList.toggle("on", k === next));
     tabs.forEach((tab, k) => {
       tab.setAttribute("aria-selected", String(k === next));
       tab.tabIndex = k === next ? 0 : -1;
     });
-    caption.textContent = tabs[next].dataset.caption;
     current = next;
-    // On narrow screens the names scroll sideways: keep the current one in sight
-    // (only the strip moves, never the page).
-    if (strip.scrollWidth > strip.clientWidth) {
-      strip.scrollTo({ left: Math.max(0, tabs[next].offsetLeft - 24), behavior: reduceMotion ? "auto" : "smooth" });
-    }
     load(next + 1); // so the following picture is there when its turn comes
   };
 
   const playing = () => el.classList.contains("playing");
   const setPlaying = (on) => {
     el.classList.toggle("playing", on);
-    caption.setAttribute("aria-live", on ? "off" : "polite");
     toggle?.setAttribute("aria-label", on ? "Stop changing pictures" : "Change pictures automatically");
   };
 
@@ -111,7 +89,7 @@ function startGallery(el) {
       setPlaying(false);
       show(i);
     });
-    // The line beside the current name has run to its end: next picture, and
+    // The line under the chosen name has run to its end: next picture, and
     // after the last one back to the first, where it rests.
     tab.addEventListener("animationend", (e) => {
       if (e.animationName !== "fill" || !playing() || i !== current) return;
@@ -130,9 +108,7 @@ function startGallery(el) {
   toggle?.addEventListener("click", () => setPlaying(!playing()));
   if (toggle) toggle.hidden = false;
 
-  // It stops as soon as someone starts to operate it. (A pointer that merely
-  // rests on the page does not stop it: it goes round only once anyway, and
-  // the button is there.)
+  // It stops as soon as someone starts to operate it.
   el.addEventListener("focusin", (e) => {
     if (e.target !== toggle) setPlaying(false);
   });
@@ -151,21 +127,12 @@ function startGallery(el) {
     show(current + (dx < 0 ? 1 : -1));
   });
   stage.addEventListener("click", (e) => {
-    if (Date.now() - swiped < 500) {
-      e.preventDefault();
-      return;
-    }
-    // "Open at full size" opens the picture the visitor is looking at (light or dark).
-    const link = e.target instanceof Element ? e.target.closest("a.zoom") : null;
-    const shown = link?.querySelector("img")?.currentSrc;
-    if (shown) link.href = shown;
-    setPlaying(false);
+    if (Date.now() - swiped < 500) e.preventDefault();
+    else setPlaying(false);
   });
 
   show(0);
   if (viewing) viewing.observe(el);
-  if (arriving) setTimeout(() => arriving.observe(el), Math.max(0, opened - performance.now()));
-  else el.classList.add("in");
   setPlaying(slides.length > 1 && !reduceMotion);
 }
 
@@ -173,10 +140,22 @@ document.addEventListener("visibilitychange", () => {
   for (const el of document.querySelectorAll("[data-gallery]")) el.classList.toggle("hold", document.hidden);
 });
 
+// A tap makes a character hop once, then it rests again.
+document.addEventListener("click", (e) => {
+  const c = e.target instanceof Element ? e.target.closest(".chr") : null;
+  if (!c) return;
+  c.classList.remove("boing");
+  void c.offsetWidth;
+  c.classList.add("boing");
+});
+document.addEventListener("animationend", (e) => {
+  if (e.animationName === "boing") e.target.closest(".chr")?.classList.remove("boing");
+});
+
 // A download button says so when it has been pressed.
 document.addEventListener("click", (e) => {
-  const button = e.target instanceof Element ? e.target.closest(".buttons a.btn") : null;
-  const label = button?.querySelector("span");
+  const button = e.target instanceof Element ? e.target.closest(".dl a.get") : null;
+  const label = button?.querySelector(".get-os");
   if (!label || button.classList.contains("going")) return;
   const text = label.textContent;
   button.style.minWidth = `${button.offsetWidth}px`; // the shorter word must not shrink the button
@@ -214,6 +193,10 @@ let started = false;
 function startGalleries() {
   started = true;
   for (const el of appList.querySelectorAll("[data-gallery]")) startGallery(el);
+  for (const el of appList.querySelectorAll(".app")) {
+    if (arriving && !reduceMotion) arriving.observe(el);
+    else el.classList.add("in");
+  }
 }
 
 // The page came with its apps written in: their pictures work at once, whatever
@@ -246,8 +229,6 @@ function render(data) {
     drawn.repos = repos;
     repoList.innerHTML = html.repos;
   }
-
-  document.getElementById("year").textContent = String(new Date().getFullYear());
 }
 
 // --------------------------------------------------------------------- data
@@ -346,7 +327,7 @@ async function main() {
   } catch (error) {
     // Rate limited or offline: the snapshot is good enough.
     if (!shown && !drawn.apps) {
-      appList.innerHTML = `<p class="soon">Could not load the list. See <a href="https://github.com/${USER}">github.com/${USER}</a>.</p>`;
+      appList.innerHTML = `<p class="soon wrap">Could not load the list. See <a href="https://github.com/${USER}">github.com/${USER}</a>.</p>`;
     }
     console.info("live refresh skipped:", error.message);
   }
