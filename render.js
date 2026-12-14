@@ -91,7 +91,8 @@ const APPS = {
     line: "Fill in PDFs on your Mac, with an assistant that writes the answers into the PDF itself.",
     more: "On the lines, in the blanks, in the boxes and form fields. Not only into a chat.",
     short: "Fill in PDFs with an assistant",
-    requires: "macOS 14 or later, and Claude Code or an Anthropic API key",
+    requires: "macOS 14 or later",
+    needs: { text: "Needs an AI of your own: Claude Code or an Anthropic API key.", href: "https://github.com/KorelUyar/blanko#the-assistant-needs-one-of-these" },
     license: "MIT licence",
     downloads: [{ os: "mac", label: "Mac", match: /\.zip$/i }],
     slides: [
@@ -206,7 +207,8 @@ const APPS = {
     line: "Know exactly what to do before your exam: your own book turned into short rounds, with the book beside it.",
     more: "Give it your book, worksheets and learning objectives in any format, and your own AI turns them into short rounds like a quiz: you answer first, the explanation comes after. The teacher’s own tasks first, then pairs to match, lists to type from memory and one exam question for each objective. Mistakes come back until they sit, a mock exam gives a grade, and a one-page cheat sheet sums it up.",
     short: "Know exactly what to do before your exam",
-    requires: "macOS 13 or later, and an AI of your own: Claude Code, an API key, or a model on your computer",
+    requires: "macOS 13 or later",
+    needs: { text: "Needs an AI of your own: Claude Code, an API key, or a model on your computer.", href: "https://github.com/KorelUyar/aced#your-data-and-the-ai" },
     license: "MIT licence",
     downloads: [{ os: "mac", label: "Mac", match: /\.zip$/i }],
     slides: [
@@ -250,7 +252,7 @@ const APPS = {
   },
   tailbolt: {
     name: "Tailbolt",
-    line: "AirDrop for your whole tailnet. Any size, any device, including other people’s.",
+    line: "AirDrop for your whole tailnet, the private network Tailscale builds between your devices. Any size, any device, including other people’s.",
     short: "Send files across your tailnet",
     requires: "macOS 14 or later, needs Tailscale",
     license: "MIT licence",
@@ -454,7 +456,7 @@ function appSection(repo, os) {
   const id = slugOf(repo);
   const buttons = downloadsFor(repo, cfg, os)
     .map(
-      (d) => `<a class="pill white get" data-os="${esc(d.os)}" href="${esc(safeUrl(d.asset.url))}" rel="noopener" aria-label="Download ${esc(name)} for ${esc(d.label)}${d.asset.size ? `, ${esc(size(d.asset.size))}` : ""}">${ICON[d.os] ?? ICON.file}<span class="get-os">${esc(d.label)}</span>${d.asset.size ? `<span class="get-size">${esc(size(d.asset.size))}</span>` : ""}</a>`,
+      (d) => `<a class="pill white get" data-os="${esc(d.os)}" href="${esc(safeUrl(d.asset.url))}" rel="noopener" aria-label="Download ${esc(name)} for ${esc(d.label)}${d.asset.size ? `, ${esc(size(d.asset.size))}` : ""}">${ICON[d.os] ?? ICON.file}<span class="get-os">Download for ${esc(d.label)}</span>${d.asset.size ? `<span class="get-size">· ${esc(size(d.asset.size))}</span>` : ""}</a>`,
     )
     .join("");
   const url = esc(safeUrl(repo.html_url));
@@ -475,6 +477,7 @@ function appSection(repo, os) {
       </div>
       <div class="app-get">
         <div class="dl">${buttons || `<p class="soon">The first release is on its way.</p>`}</div>
+        ${cfg?.needs ? `<p class="needs">${esc(cfg.needs.text)} <a href="${esc(safeUrl(cfg.needs.href))}" rel="noopener">How to set up</a></p>` : ""}
         ${facts ? `<p class="facts">${facts}</p>` : ""}
         <p class="links"><a class="src" href="${url}" rel="noopener">${ICON.gh}Source on GitHub</a>${rel ? `<a class="src" href="${url}/releases" rel="noopener">All versions</a>` : ""}</p>
         ${installNotes(cfg)}
@@ -503,7 +506,7 @@ function repoRow(repo) {
   ]
     .filter(Boolean)
     .join(" ");
-  return `<li><a class="repo" href="${esc(safeUrl(repo.html_url))}" rel="noopener"><span class="repo-name">${esc(repo.name)}</span>${repo.description ? `<span class="repo-desc">${esc(tidy(repo.description))}</span>` : ""}<span class="repo-about">${about}</span></a></li>`;
+  return `<li><a class="repo" href="${esc(safeUrl(repo.html_url))}" rel="noopener"><span class="repo-name">${esc(repo.name)}</span>${(APPS[repo.name]?.line ?? repo.description) ? `<span class="repo-desc">${esc(APPS[repo.name]?.line ?? tidy(repo.description))}</span>` : ""}<span class="repo-about">${about}</span></a></li>`;
 }
 
 /** A short mark of a text: tells whether what is on the page is what would be drawn again. */
