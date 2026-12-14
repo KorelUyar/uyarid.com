@@ -205,7 +205,7 @@ const APPS = {
   aced: {
     name: "Aced",
     line: "Know exactly what to do before your exam: your own book turned into short rounds, with the book beside it.",
-    more: "Give it your book, worksheets and learning objectives in any format, and your own AI turns them into short rounds like a quiz: you answer first, the explanation comes after. The teacher’s own tasks first, then pairs to match, lists to type from memory and one exam question for each objective. Mistakes come back until they sit, a mock exam gives a grade, and a one-page cheat sheet sums it up.",
+    more: "Give it your book, worksheets and learning objectives in any format, and your own AI turns them into short rounds like a quiz: each round starts with a short explanation, then the questions, and after every answer you see why. The teacher’s own tasks first, then pairs to match, lists to type from memory and one exam question for each objective. Mistakes come back until they sit, a mock exam gives a grade, and a one-page summary sums it up. Share the whole path as one web page that plays in any browser.",
     short: "Know exactly what to do before your exam",
     requires: "macOS 13 or later",
     needs: { text: "Needs an AI of your own: Claude Code, an API key, or a model on your computer.", href: "https://github.com/KorelUyar/aced#your-data-and-the-ai" },
