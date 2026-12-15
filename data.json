@@ -17,23 +17,23 @@
       "description": "AirDrop for your whole tailnet — send files of any size to any Tailscale device, including other people's. Native macOS menu-bar app.",
       "language": "Swift",
       "stars": 0,
-      "pushed_at": "2026-11-10T21:04:00Z",
+      "pushed_at": "2026-12-15T14:34:05Z",
       "html_url": "https://github.com/KorelUyar/tailbolt",
       "fork": false,
       "archived": false,
       "release": {
-        "tag": "v2.3.1",
-        "published_at": "2026-11-10T21:04:00Z",
+        "tag": "v2.3.7",
+        "published_at": "2026-12-15T14:34:05Z",
         "assets": [
           {
             "name": "Install.Tailbolt.command",
             "size": 1483,
-            "url": "https://github.com/KorelUyar/tailbolt/releases/download/v2.3.1/Install.Tailbolt.command"
+            "url": "https://github.com/KorelUyar/tailbolt/releases/download/v2.3.7/Install.Tailbolt.command"
           },
           {
             "name": "Tailbolt.zip",
-            "size": 5350519,
-            "url": "https://github.com/KorelUyar/tailbolt/releases/download/v2.3.1/Tailbolt.zip"
+            "size": 4814146,
+            "url": "https://github.com/KorelUyar/tailbolt/releases/download/v2.3.7/Tailbolt.zip"
           }
         ]
       }
