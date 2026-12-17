@@ -50,7 +50,7 @@ fs.writeFileSync(path.join(out, "index.html"), page);
 for (const name of ["style.css", "boot.js", "render.js", "app.js", "data.json"]) fs.copyFileSync(path.join(root, name), path.join(out, name));
 fs.cpSync(path.join(root, "assets"), path.join(out, "assets"), { recursive: true });
 
-// The Suffix page has its own folder and fills itself in (its name lives in suffix/config.json).
-execFileSync(process.execPath, [path.join(root, "suffix/build.mjs"), path.join(out, "suffix"), version], { stdio: "inherit" });
+// The Rewarp page has its own folder and fills itself in (its name lives in rewarp/config.json).
+execFileSync(process.execPath, [path.join(root, "rewarp/build.mjs"), path.join(out, "rewarp"), version], { stdio: "inherit" });
 
 console.log(`${out}: ${data.repos.length} repositories, index.html ${Math.round(page.length / 1024)} KB`);

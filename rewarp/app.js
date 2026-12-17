@@ -56,7 +56,7 @@
   async function rename(typed, id) {
     const alive = () => id === run, m = typed.trim().match(/^(.*?)((?:\+[a-z0-9.]+)*)\.([a-z0-9]{1,8})((?:\+[a-z0-9.]+)*)$/i);
     hint.textContent = "";
-    if (!m) { show(); hint.textContent = "Without an ending Suffix does nothing. Try holiday.jpg."; return; }
+    if (!m) { show(); hint.textContent = `Without an ending ${$(".brand").textContent.trim()} does nothing. Try holiday.jpg.`; return; }
     const ext = ALIAS[m[3].toLowerCase()] || m[3].toLowerCase(), wish = (m[2] + m[4]).toLowerCase(), old = "." + photo.ext, next = wish + "." + ext;
     if (next === old) { show(); return; }
     if (ext === "heic" && !wish) {

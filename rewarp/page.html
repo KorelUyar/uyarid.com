@@ -27,7 +27,7 @@
 
   <div class="stage" id="stage">
     {{wall}}
-    <div class="mb" aria-hidden="true"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span><div class="r"><span class="sx" id="sx">{{i.mark}}</span>{{i.bat}}{{i.wifi}}<span class="clock">Thu 17 Dec&ensp;18:20</span></div></div>
+    <div class="mb" aria-hidden="true"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span><div class="r"><span class="sx" id="sx" hidden></span>{{status}}<span class="clock">Thu Dec 17&ensp;6:20&#8239;PM</span></div></div>
     <div class="w">
       <div class="side" aria-hidden="true">
         <div class="l"><i></i><i></i><i></i></div>
@@ -39,7 +39,7 @@
       <div class="pv"><img class="big" src="img/holiday.webp" width="1400" height="933" alt="A photo of a calm sea at sunset with white rocks"></div>
       <div class="inf">
         <div class="hd"><img src="img/holiday-s.webp" width="54" height="36" alt=""><div class="nm"><span class="fname" id="fname"><button type="button" id="name">holiday.heic</button></span><span class="kind" id="kind">HEIF Image - 267 KB</span></div></div>
-        <div class="more" aria-hidden="true"><p class="h5">Information</p><dl><div><dt>Created</dt><dd>Today, 18:20</dd></div><div><dt>Modified</dt><dd>Today, 18:20</dd></div><div><dt>Dimensions</dt><dd id="dims">2240×1493</dd></div></dl><p class="h5">Tags</p><p class="tag">Add Tags…</p></div>
+        <div class="more" aria-hidden="true"><p class="h5">Information</p><dl><div><dt>Created</dt><dd>Today, 6:20&#8239;PM</dd></div><div><dt>Modified</dt><dd>Today, 6:20&#8239;PM</dd></div><div><dt>Dimensions</dt><dd id="dims">2240×1493</dd></div></dl><p class="h5">Tags</p><p class="tag">Add Tags…</p></div>
       </div>
       <div class="strip" aria-hidden="true"><span><img src="img/pier-s.webp" width="60" height="40" alt=""></span><span><img src="img/coast-s.webp" width="60" height="40" alt=""></span><span class="sel"><img src="img/holiday-s.webp" width="60" height="40" alt=""></span><span><img src="img/bay-s.webp" width="60" height="40" alt=""></span><span><img class="pdf" src="img/ticket.webp" width="30" height="42" alt=""></span><span><img src="img/evening-s.webp" width="60" height="40" alt=""></span></div>
       <div class="acts2" aria-hidden="true"><span>{{i.rot}}Rotate Left</span><span>{{i.mk}}Markup</span><span>{{i.mo2}}More…</span></div>
@@ -75,6 +75,12 @@ to Bay
 12 December, 09:40
 1 adult, deck seat</pre></div>
     </article>
+    {{#docs}}<article class="wide" data-file="report" data-from="docx" data-size="79019" data-to='{{docsizes}}'>
+      <div class="vis desk" data-now="docx">
+        <div class="dfile" aria-hidden="true"><span class="sheet"><i></i><i></i><i></i><i></i><b class="kindb"></b></span></div>
+        <div class="pvw"><div class="pvt" aria-hidden="true"><span class="l"><i></i><i></i><i></i></span><b>report.pdf<small>1 page</small></b></div><div class="pvp"><img src="img/report.webp" width="794" height="1123" alt="The report as a PDF in Preview: title, picture, table and list on one page" loading="lazy"></div></div>
+      </div>
+    </article>{{/docs}}
   </div>
   <p class="foot-note">Sizes measured with the app on these very files. Word and text files work too, see the <a href="#formats">full list</a>.</p>
 </section>
@@ -94,7 +100,7 @@ to Bay
       <div class="v v-5mb"><img src="img/evening.webp" width="1600" height="1067" alt="A frame of the video" loading="lazy"><div class="gauge"><div class="gt"><span class="gn" id="gn">56.3 MB</span><span class="gl">your limit, 5 MB</span></div><div class="gb"><i></i><u></u></div></div></div>
       <div class="v v-1080p"><div class="fr"><span>3840×2160, 56.3 MB</span><div class="fi"><img src="img/evening.webp" width="1600" height="1067" alt="The video at a quarter of its area" loading="lazy"><span>1920×1080, 8.2 MB</span></div></div></div>
       <div class="v v-nobg"><img class="cut" src="img/cupcut.webp" width="1500" height="1000" alt="The cup without its background" loading="lazy"><img class="bg" src="img/cup.webp" width="1500" height="1000" alt="" loading="lazy"></div>
-      <div class="v v-nometa"><img src="img/bay.webp" width="1200" height="800" alt="A rocky shore" loading="lazy"><dl><div><dt>Place</dt><dd>37.29° N, 13.47° E</dd></div><div><dt>Camera</dt><dd>Acme Camera 1</dd></div><div><dt>Taken</dt><dd>12 Dec 2026, 17:41</dd></div></dl></div>
+      <div class="v v-nometa"><img src="img/bay.webp" width="1200" height="800" alt="A rocky shore" loading="lazy"><dl><div><dt>Place</dt><dd>37.29° N, 13.47° E</dd></div><div><dt>Camera</dt><dd>Acme Camera 1</dd></div><div><dt>Taken</dt><dd>Dec 12, 2026, 5:41&#8239;PM</dd></div></dl></div>
     </div>
   </div>
   <p class="foot-note">A wish disappears from the name once the file is done. You can combine them: <span class="sf">evening+1080p+5mb.mp4</span></p>
@@ -112,7 +118,7 @@ to Bay
   </div>
   <div class="sst">
     {{wall}}
-    <div class="mb" aria-hidden="true"><div class="r"><span class="sx lit">{{i.mark}}</span>{{i.bat}}{{i.wifi}}<span class="clock">18:24</span></div></div>
+    <div class="mb" aria-hidden="true"><div class="r"><span class="sx lit">{{i.file}}</span>{{status}}<span class="clock">Thu Dec 17&ensp;6:24&#8239;PM</span></div></div>
     <div class="menu" id="menu">
       <div class="row" data-old="holiday.heic"><img src="img/holiday-s.webp" width="44" height="44" alt=""><div><b>holiday.jpg</b><span>267 KB, now 187 KB</span></div><button type="button" aria-label="Undo holiday.jpg">Undo</button></div>
       <div class="row" data-old="evening.mov"><img src="img/evening-s.webp" width="44" height="44" alt=""><div><b>evening.mp4</b><span>Repackaged, no quality lost</span></div><button type="button" aria-label="Undo evening.mp4">Undo</button></div>
@@ -150,7 +156,7 @@ to Bay
 <section class="rail faq" id="questions">
   <h2><b>Questions</b></h2>
   <div>
-    <details id="formats" open><summary>Which formats work?</summary><p><b>Pictures:</b> HEIC, JPG, PNG, WebP and BMP become JPG, PNG, HEIC, AVIF, TIFF, GIF, BMP, JPEG 2000, ICO, ICNS or PDF.</p><p><b>Video:</b> MOV and MP4 become each other, a GIF of up to 60 seconds, or just the sound. A GIF becomes MP4.</p><p><b>Sound:</b> MP3, FLAC, OGG and AIFF become M4A, WAV, AIFF, FLAC or CAF. So does the sound of a video.</p><p><b>Documents:</b> TXT, RTF, DOC, DOCX and ODT become each other or PDF. A PDF becomes JPG, PNG or text, scanned pages too. Complicated Word layouts can shift.</p></details>
+    <details id="formats" open><summary>Which formats work?</summary><p><b>Pictures:</b> HEIC, JPG, PNG, WebP and BMP become JPG, PNG, WebP, HEIC, AVIF, TIFF, GIF, BMP, JPEG 2000, ICO, ICNS or PDF.</p><p><b>Video:</b> MOV and MP4 become each other, a GIF of up to 60 seconds, or just the sound. A GIF becomes MP4.</p><p><b>Sound:</b> MP3, FLAC, OGG and AIFF become MP3, M4A, WAV, AIFF, FLAC or CAF. So does the sound of a video.</p><p><b>Documents:</b> TXT, RTF, DOC, DOCX and ODT become each other or PDF. A PDF becomes JPG, PNG or text, scanned pages too. {{^docs}}From Word files, only the text carries over for now, without pictures and tables.{{/docs}}{{#docs}}Complicated Word layouts can shift.{{/docs}}</p></details>
     <details><summary>Can it make MP3 or WebP files?</summary><p>No. macOS can read both but can’t write them, and {{name}} only uses what macOS can do. For sound take M4A, for pictures JPG, PNG or AVIF.</p></details>
     <details><summary>Does Finder still ask if I really want to change the ending?</summary><p>Normally yes. {{name}} has a switch in its settings that turns the question off.</p></details>
     <details><summary>Does Command-Z work?</summary><p>After a plain change of format, yes. After a wish like +min, use Undo in the panel or in the menu.</p></details>
