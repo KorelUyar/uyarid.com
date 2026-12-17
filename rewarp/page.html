@@ -75,14 +75,14 @@ to Bay
 12 December, 09:40
 1 adult, deck seat</pre></div>
     </article>
-    {{#docs}}<article class="wide" data-file="report" data-from="docx" data-size="79019" data-to='{{docsizes}}'>
+    {{#docs}}<article class="wide" data-file="paper" data-from="docx" data-size="53494" data-to='{{docsizes}}'>
       <div class="vis desk" data-now="docx">
         <div class="dfile" aria-hidden="true"><span class="sheet"><i></i><i></i><i></i><i></i><b class="kindb"></b></span></div>
-        <div class="pvw"><div class="pvt" aria-hidden="true"><span class="l"><i></i><i></i><i></i></span><b>report.pdf<small>1 page</small></b></div><div class="pvp"><img src="img/report.webp" width="794" height="1123" alt="The report as a PDF in Preview: title, picture, table and list on one page" loading="lazy"></div></div>
+        <div class="pvw"><div class="pvt" aria-hidden="true"><span class="l"><i></i><i></i><i></i></span><b>paper.pdf<small>Page 4 of 5</small></b></div><div class="pvp"><img src="img/paper.webp" width="893" height="1263" alt="Page 4 of a school paper as a PDF made by the app: header, a bar chart, a table with shaded rows, a heading and the page number" loading="lazy"></div></div>
       </div>
     </article>{{/docs}}
   </div>
-  <p class="foot-note">Sizes measured with the app on these very files. Word and text files work too, see the <a href="#formats">full list</a>.</p>
+  <p class="foot-note">Sizes measured with the app on these very files. More formats are in the <a href="#formats">full list</a>.</p>
 </section>
 
 <section class="rail wish" id="wishes">
@@ -156,7 +156,7 @@ to Bay
 <section class="rail faq" id="questions">
   <h2><b>Questions</b></h2>
   <div>
-    <details id="formats" open><summary>Which formats work?</summary><p><b>Pictures:</b> HEIC, JPG, PNG, WebP and BMP become JPG, PNG, WebP, HEIC, AVIF, TIFF, GIF, BMP, JPEG 2000, ICO, ICNS or PDF.</p><p><b>Video:</b> MOV and MP4 become each other, a GIF of up to 60 seconds, or just the sound. A GIF becomes MP4.</p><p><b>Sound:</b> MP3, FLAC, OGG and AIFF become MP3, M4A, WAV, AIFF, FLAC or CAF. So does the sound of a video.</p><p><b>Documents:</b> TXT, RTF, DOC, DOCX and ODT become each other or PDF. A PDF becomes JPG, PNG or text, scanned pages too. {{^docs}}From Word files, only the text carries over for now, without pictures and tables.{{/docs}}{{#docs}}Complicated Word layouts can shift.{{/docs}}</p></details>
+    <details id="formats" open><summary>Which formats work?</summary><p><b>Pictures:</b> HEIC, JPG, PNG, WebP and BMP become JPG, PNG, WebP, HEIC, AVIF, TIFF, GIF, BMP, JPEG 2000, ICO, ICNS or PDF.</p><p><b>Video:</b> MOV and MP4 become each other, a GIF of up to 60 seconds, or just the sound. A GIF becomes MP4.</p><p><b>Sound:</b> MP3, FLAC, OGG and AIFF become MP3, M4A, WAV, AIFF, FLAC or CAF. So does the sound of a video.</p><p><b>Documents:</b> {{#docs}}A Word file (DOCX) becomes a PDF that keeps its headings and styles, fonts, pictures, tables, lists, columns, headers and footers with page numbers, footnotes, page size and links. From DOC, RTF, ODT, HTML and TXT only the text carries over. {{/docs}}TXT, RTF, DOC, DOCX and ODT become each other{{^docs}} or PDF{{/docs}}. A PDF becomes JPG, PNG or text, scanned pages too. {{^docs}}From Word files, only the text carries over for now, without pictures and tables.{{/docs}}</p></details>
     <details><summary>Can it make MP3 or WebP files?</summary><p>No. macOS can read both but can’t write them, and {{name}} only uses what macOS can do. For sound take M4A, for pictures JPG, PNG or AVIF.</p></details>
     <details><summary>Does Finder still ask if I really want to change the ending?</summary><p>Normally yes. {{name}} has a switch in its settings that turns the question off.</p></details>
     <details><summary>Does Command-Z work?</summary><p>After a plain change of format, yes. After a wish like +min, use Undo in the panel or in the menu.</p></details>

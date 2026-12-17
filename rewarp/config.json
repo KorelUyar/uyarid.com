@@ -4,6 +4,6 @@
  "size": "0.4 MB",
  "download": "#install",
  "needs": "macOS 14 or later, Apple silicon and Intel",
- "docs": false,
- "docsizes": "{\"pdf\":98000}"
+ "docs": true,
+ "docsizes": "{\"pdf\": 233251}"
 }
