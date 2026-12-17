@@ -172,8 +172,8 @@
     at = i; tabs.forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; }); if (focus) tabs[i].focus();
     const w = tabs[i].dataset.w; wv.classList.remove("go"); wv.offsetWidth; wv.dataset.on = w; wv.setAttribute("aria-labelledby", tabs[i].id); wv.classList.add("go");
     if (w === "5mb") {
-      if (calm) { gn.textContent = "4.3 MB"; return; }
-      const t0 = performance.now() + 350, tick = n => { const p = Math.max(0, Math.min(1, (n - t0) / 1500)), q = p < .5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2; gn.textContent = (56.3 - 52 * q).toFixed(1) + " MB"; if (p < 1 && at === i) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+      if (calm) { gn.textContent = "4.2 MB"; return; }
+      const t0 = performance.now() + 350, tick = n => { const p = Math.max(0, Math.min(1, (n - t0) / 1500)), q = p < .5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2; gn.textContent = (56.3 - 52.1 * q).toFixed(1) + " MB"; if (p < 1 && at === i) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
     }
   }
   tabs.forEach((t, i) => { t.addEventListener("click", () => { touched = true; clearInterval(auto); wish(i); }); t.addEventListener("keydown", e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); touched = true; clearInterval(auto); wish((i + d + tabs.length) % tabs.length, true); }); });
