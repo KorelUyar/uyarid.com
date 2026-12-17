@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>{{name}}: rename a file, and it converts</title>
+<meta name="description" content="Change photo.heic to photo.jpg in Finder and the file really becomes a JPG. A free menu bar app for the Mac.">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v={{v}}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail top">
+  <a class="brand" href="#main"><img src="icon.png" width="34" height="34" alt="">{{name}}</a>
+  <nav aria-label="Page"><a href="#converts">What it converts</a><a href="#wishes">Wishes</a><a href="#questions">Questions</a><a href="#install">Install</a></nav>
+</header>
+
+<main id="main">
+<section class="rail hero">
+  <div class="htop">
+    <h1><b>Change the ending.</b> The&nbsp;file&nbsp;follows.</h1>
+    <div class="cta"><a class="key" href="{{download}}">Download for Mac</a><p>Free, for macOS 14 or later</p></div>
+  </div>
+
+  <div class="stage" id="stage">
+    {{wall}}
+    <div class="mb" aria-hidden="true"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span><div class="r"><span class="sx" id="sx">{{i.mark}}</span>{{i.bat}}{{i.wifi}}<span class="clock">Thu 17 Dec&ensp;18:20</span></div></div>
+    <div class="w">
+      <div class="side" aria-hidden="true">
+        <div class="l"><i></i><i></i><i></i></div>
+        <p>{{i.rec}}Recents</p><p>{{i.shared}}Shared</p>
+        <p class="hh">Favorites</p><p>{{i.app}}Applications</p><p>{{i.desk}}Desktop</p><p>{{i.doc}}Documents</p><p class="on">{{i.dl}}Downloads</p><p>{{i.pic}}Pictures</p>
+        <p class="hh">Locations</p><p class="g">{{i.cl}}iCloud Drive</p><p class="g">{{i.air}}AirDrop</p><p class="g">{{i.tr}}Trash</p>
+      </div>
+      <div class="tb" aria-hidden="true"><div class="cap nav"><span>{{i.bk}}</span><span class="dim">{{i.fw}}</span></div><b>Downloads</b><div class="cap views"><span>{{i.g1}}</span><span>{{i.g2}}</span><span>{{i.g3}}</span><span class="on">{{i.g4}}</span></div><div class="cap acts"><span>{{i.sh}}</span><span>{{i.tag}}</span><span>{{i.mo}}</span></div><div class="cap find">{{i.se}}<span>Search</span></div></div>
+      <div class="pv"><img class="big" src="img/holiday.webp" width="1400" height="933" alt="A photo of a calm sea at sunset with white rocks"></div>
+      <div class="inf">
+        <div class="hd"><img src="img/holiday-s.webp" width="54" height="36" alt=""><div class="nm"><span class="fname" id="fname"><button type="button" id="name">holiday.heic</button></span><span class="kind" id="kind">HEIF Image - 267 KB</span></div></div>
+        <div class="more" aria-hidden="true"><h5>Information</h5><dl><div><dt>Created</dt><dd>Today, 18:20</dd></div><div><dt>Modified</dt><dd>Today, 18:20</dd></div><div><dt>Dimensions</dt><dd id="dims">2240×1493</dd></div></dl><h5>Tags</h5><p class="tag">Add Tags…</p></div>
+      </div>
+      <div class="strip" aria-hidden="true"><span><img src="img/pier-s.webp" width="60" height="40" alt=""></span><span><img src="img/coast-s.webp" width="60" height="40" alt=""></span><span class="sel"><img src="img/holiday-s.webp" width="60" height="40" alt=""></span><span><img src="img/bay-s.webp" width="60" height="40" alt=""></span><span><img class="pdf" src="img/ticket.webp" width="30" height="42" alt=""></span><span><img src="img/evening-s.webp" width="60" height="40" alt=""></span></div>
+      <div class="acts2" aria-hidden="true"><span>{{i.rot}}Rotate Left</span><span>{{i.mk}}Markup</span><span>{{i.mo2}}More…</span></div>
+    </div>
+    <div class="pop" id="pop" role="status"><img src="img/holiday-s.webp" width="44" height="44" alt=""><div class="pt"><b><span>holiday</span><span class="end" id="pend"></span></b><span id="psub"></span></div><button type="button" id="pbtn">Undo</button></div>
+    <svg class="ptr" id="ptr" viewBox="0 0 20 26" aria-hidden="true"><path d="M2 1.500v19l4.700-4.300 3.200 7.500 3.500-1.500-3.200-7.300h6.500z" fill="#111" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="under">
+    <ol class="steps" id="steps"><li>Click the name</li><li>Type a new ending</li><li>Press Return</li></ol>
+    <div class="try" id="try"><span>Try it:</span><button type="button" data-n="holiday.png">.png</button><button type="button" data-n="holiday.avif">.avif</button><button type="button" data-n="holiday+200kb.jpg">+200kb.jpg</button><button type="button" data-n="holiday.docx">.docx</button></div>
+  </div>
+  <p class="hint" id="hint" role="status"></p>
+</section>
+
+<section class="rail conv" id="converts">
+  <h2><b>Pictures, video, sound, documents.</b> Always the same move.</h2>
+  <div class="mosaic">
+    <article data-file="coast" data-from="heic" data-size="515645" data-to='{"jpg":1260467,"png":7160520,"avif":644336,"tiff":18878086,"pdf":1343794}'>
+      <div class="vis"><img src="img/coast.webp" width="1000" height="667" alt="Cliffs on the coast from above" loading="lazy"></div>
+    </article>
+    <article data-file="evening" data-from="mov" data-size="56268215" data-to='{"mp4":56263794,"m4a":273095,"gif":11852663}'>
+      <div class="vis"><img src="img/evening.webp" width="1600" height="1067" alt="Still water at dusk, a frame of a video" loading="lazy"><span class="time">0:10</span></div>
+    </article>
+    <article data-file="lecture" data-from="mp3" data-size="381848" data-to='{"m4a":249509,"wav":1404928,"flac":607875,"aiff":1404928}'>
+      <div class="vis wave">{{wave}}</div>
+    </article>
+    <article data-file="tickets" data-from="pdf" data-size="250108" data-to='{"jpg":302846,"png":474456,"txt":159}'>
+      <div class="vis paper"><img src="img/ticket.webp" width="300" height="424" alt="A ferry ticket from Harbour to Bay" loading="lazy"><pre aria-hidden="true">Coast Ferry
+Ticket 1 of 2
+Harbour
+to Bay
+12 December, 09:40
+1 adult, deck seat</pre></div>
+    </article>
+  </div>
+  <p class="foot-note">Sizes measured with the app on these very files. Word and text files work too, see the <a href="#formats">full list</a>.</p>
+</section>
+
+<section class="rail wish" id="wishes">
+  <h2><b>Want it smaller?</b> Write it into the name.</h2>
+  <div class="wgrid">
+    <div class="wl" role="tablist" aria-label="Wishes">
+      <button role="tab" id="t-min" aria-controls="wv" aria-selected="true" data-w="min"><span class="fn">holiday<i>+min</i>.jpg</span><span class="ex">Much smaller. Can you spot the difference?</span></button>
+      <button role="tab" id="t-5mb" aria-controls="wv" aria-selected="false" tabindex="-1" data-w="5mb"><span class="fn">evening<i>+5mb</i>.mp4</span><span class="ex">At most 5 MB. Any number works, in kb, mb or gb.</span></button>
+      <button role="tab" id="t-1080p" aria-controls="wv" aria-selected="false" tabindex="-1" data-w="1080p"><span class="fn">evening<i>+1080p</i>.mp4</span><span class="ex">The short side gets 1080 pixels. +4k works too.</span></button>
+      <button role="tab" id="t-nobg" aria-controls="wv" aria-selected="false" tabindex="-1" data-w="nobg"><span class="fn">cup<i>+nobg</i>.png</span><span class="ex">Cuts out the person, animal or thing in front.</span></button>
+      <button role="tab" id="t-nometa" aria-controls="wv" aria-selected="false" tabindex="-1" data-w="nometa"><span class="fn">bay<i>+nometa</i>.jpg</span><span class="ex">Takes out place, camera and date before you share it.</span></button>
+    </div>
+    <div class="wv" id="wv" role="tabpanel" aria-labelledby="t-min" data-on="min">
+      <div class="v v-min"><img src="img/min-a.webp" width="1500" height="1000" alt="The photo as a normal JPG" loading="lazy"><img class="b" src="img/min-b.webp" width="1500" height="1000" alt="The same photo with +min, no visible difference" loading="lazy"><span class="lb a">501 KB</span><span class="lb z">187 KB</span></div>
+      <div class="v v-5mb"><img src="img/evening.webp" width="1600" height="1067" alt="A frame of the video" loading="lazy"><div class="gauge"><div class="gt"><span class="gn" id="gn">56.3 MB</span><span class="gl">your limit, 5 MB</span></div><div class="gb"><i></i><u></u></div></div></div>
+      <div class="v v-1080p"><div class="fr"><span>3840×2160, 56.3 MB</span><div class="fi"><img src="img/evening.webp" width="1600" height="1067" alt="The video at a quarter of its area" loading="lazy"><span>1920×1080, 8.2 MB</span></div></div></div>
+      <div class="v v-nobg"><img class="cut" src="img/cupcut.webp" width="1500" height="1000" alt="The cup without its background" loading="lazy"><img class="bg" src="img/cup.webp" width="1500" height="1000" alt="" loading="lazy"></div>
+      <div class="v v-nometa"><img src="img/bay.webp" width="1200" height="800" alt="A rocky shore" loading="lazy"><dl><div><dt>Place</dt><dd>37.29° N, 13.47° E</dd></div><div><dt>Camera</dt><dd>Acme Camera 1</dd></div><div><dt>Taken</dt><dd>12 Dec 2026, 17:41</dd></div></dl></div>
+    </div>
+  </div>
+  <p class="foot-note">A wish disappears from the name once the file is done. You can combine them: <span class="sf">evening+1080p+5mb.mp4</span></p>
+</section>
+
+<section class="rail safe" id="safe">
+  <div class="stx">
+    <h2><b>Changed your mind?</b> Rename it back.</h2>
+    <p>The original is kept. Put the old ending back, or press Undo, and you have exactly the file you started with.</p>
+    <dl class="facts">
+      <div><dt>Originals stay for 30 days</dt><dd>You can make that 7 or 90 days, or for ever.</dd></div>
+      <div><dt>Quality never drops twice</dt><dd>Convert a converted file again and {{name}} starts from the first original.</dd></div>
+      <div><dt>If something can’t work, nothing breaks</dt><dd>The file stays as it was, and you get one clear sentence.</dd></div>
+    </dl>
+  </div>
+  <div class="sst">
+    {{wall}}
+    <div class="mb" aria-hidden="true"><div class="r"><span class="sx lit">{{i.mark}}</span>{{i.bat}}{{i.wifi}}<span class="clock">18:24</span></div></div>
+    <div class="menu" id="menu">
+      <div class="row" data-old="holiday.heic"><img src="img/holiday-s.webp" width="44" height="44" alt=""><div><b>holiday.jpg</b><span>267 KB, now 187 KB</span></div><button type="button" aria-label="Undo holiday.jpg">Undo</button></div>
+      <div class="row" data-old="evening.mov"><img src="img/evening-s.webp" width="44" height="44" alt=""><div><b>evening.mp4</b><span>Repackaged, no quality lost</span></div><button type="button" aria-label="Undo evening.mp4">Undo</button></div>
+      <div class="row" data-old="lecture.mp3"><span class="snd">{{i.snd}}</span><div><b>lecture.m4a</b><span>382 KB, now 250 KB</span></div><button type="button" aria-label="Undo lecture.m4a">Undo</button></div>
+      <div class="mf" aria-hidden="true"><span>Pause</span><span>Settings</span><span>Quit</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="rail"><div class="sea">
+  <img src="img/lake.webp" width="2352" height="1300" alt="" loading="lazy">
+  <div><h2>Your files stay on your Mac.</h2><p>No upload, no account, no server. macOS itself does the converting, so it works without internet too.</p></div>
+</div></section>
+
+<section class="rail inst" id="install">
+  <h2><b>Installed in a minute.</b> The first start takes one extra click.</h2>
+  <div class="ig">
+    <ol>
+      <li><h3>Download and move</h3><p>Open the download and drag {{name}} into Applications.</p><a class="key" href="{{download}}">Download for Mac</a><p class="sm">Version {{version}}, {{size}}. Needs {{needs}}.</p></li>
+      <li><h3>Open it once</h3><p>macOS says it can’t check the app. That is expected: {{name}} is signed, but not notarised by Apple. Click Done.</p></li>
+      <li><h3>Choose Open Anyway</h3><p>In System Settings, go to Privacy &amp; Security and scroll down to Security. After that it opens like any other app.</p></li>
+      <li><h3>Allow your folders</h3><p>{{name}} watches Desktop, Downloads and Documents for new names. macOS asks you for each one.</p></li>
+    </ol>
+    <div class="set" aria-hidden="true">
+      <div class="sh"><span class="l"><i></i><i></i><i></i></span><b>Privacy &amp; Security</b></div>
+      <div class="sb"><p class="hh">Security</p>
+        <div class="card"><div class="ln"><span>Allow applications from</span><em>App Store &amp; Known Developers</em></div>
+        <div class="ln ask"><img src="icon.png" width="36" height="36" alt=""><span>“{{name}}” was blocked to protect your Mac.</span><u>Open Anyway</u></div></div>
+        <div class="card two"><div class="ln"><span>FileVault</span><em>On</em></div><div class="ln"><span>Lockdown Mode</span><em>Off</em></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rail faq" id="questions">
+  <h2><b>Questions</b></h2>
+  <div>
+    <details id="formats" open><summary>Which formats work?</summary><p><b>Pictures:</b> HEIC, JPG, PNG, WebP and BMP become JPG, PNG, HEIC, AVIF, TIFF, GIF, BMP, JPEG 2000, ICO, ICNS or PDF.</p><p><b>Video:</b> MOV and MP4 become each other, a GIF of up to 60 seconds, or just the sound. A GIF becomes MP4.</p><p><b>Sound:</b> MP3, FLAC, OGG and AIFF become M4A, WAV, AIFF, FLAC or CAF. So does the sound of a video.</p><p><b>Documents:</b> TXT, RTF, DOC, DOCX and ODT become each other or PDF. A PDF becomes JPG, PNG or text, scanned pages too. Complicated Word layouts can shift.</p></details>
+    <details><summary>Can it make MP3 or WebP files?</summary><p>No. macOS can read both but can’t write them, and {{name}} only uses what macOS can do. For sound take M4A, for pictures JPG, PNG or AVIF.</p></details>
+    <details><summary>Does Finder still ask if I really want to change the ending?</summary><p>Normally yes. {{name}} has a switch in its settings that turns the question off.</p></details>
+    <details><summary>Does Command-Z work?</summary><p>After a plain change of format, yes. After a wish like +min, use Undo in the panel or in the menu.</p></details>
+    <details><summary>Does it touch files I didn’t rename?</summary><p>No. It reacts only to new names in the folders you chose. Folders with code in them and the inside of apps are left alone.</p></details>
+    <details><summary>What does it cost?</summary><p>Nothing. There is no paid version and no account.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="rail">
+  <p><b>{{name}}</b> is made by KorelUyar, next to <a href="/#roomy">Roomy</a>, <a href="/#blanko">Blanko</a> and <a href="/#tailbolt">Tailbolt</a> on <a href="/">uyarid.com</a>.</p>
+  <p>Photos from Unsplash: <a href="https://unsplash.com/photos/QbDkhVZ80To">davide ragusa</a>, <a href="https://unsplash.com/photos/SlGVAKyP20U">Dillon McIntosh</a>, <a href="https://unsplash.com/photos/7oS_26cb1Wo">Griffin Keller</a>, <a href="https://unsplash.com/photos/gkT4FfgHO5o">Paul Jarvis</a>, <a href="https://unsplash.com/photos/cKYgt4K0g5w">Paula Borowska</a>, <a href="https://unsplash.com/photos/ZJsseAxEcqM">Justin Leibow</a>, <a href="https://unsplash.com/photos/4M-5WBrG5-c">Nick West</a>. Finder and System Settings are drawn. Mac and Finder are trademarks of Apple.</p>
+</footer>
+<script src="app.js?v={{v}}"></script>
+</body>
+</html>

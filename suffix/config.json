@@ -1,0 +1,7 @@
+{
+ "name": "Suffix",
+ "version": "0.1.0",
+ "size": "0.4 MB",
+ "download": "#install",
+ "needs": "macOS 14 or later, Apple silicon and Intel"
+}

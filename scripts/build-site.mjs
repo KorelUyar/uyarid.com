@@ -11,6 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { execFileSync } from "node:child_process";
 
 const [out, version = "dev"] = process.argv.slice(2);
 if (!out) {
@@ -48,5 +49,8 @@ fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, "index.html"), page);
 for (const name of ["style.css", "boot.js", "render.js", "app.js", "data.json"]) fs.copyFileSync(path.join(root, name), path.join(out, name));
 fs.cpSync(path.join(root, "assets"), path.join(out, "assets"), { recursive: true });
+
+// The Suffix page has its own folder and fills itself in (its name lives in suffix/config.json).
+execFileSync(process.execPath, [path.join(root, "suffix/build.mjs"), path.join(out, "suffix"), version], { stdio: "inherit" });
 
 console.log(`${out}: ${data.repos.length} repositories, index.html ${Math.round(page.length / 1024)} KB`);
