@@ -110,7 +110,7 @@ footer p { max-width: 70ch; } footer { margin-top: 120px; padding: 34px 0 48px; 
 
 /* ---------- scroll motion (2026-12-18): every piece plays once when it is reached, never tied to the scroll position ---------- */
 .js h2.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
-.js h2.split .w > span { display: inline-block; transform: translateY(108%); }
+.js h2.split .w > span { display: inline-block; transform: translateY(135%); }
 .js h2.split.late { opacity: 1; transform: none; }
 .js h2.split.in .w > span { transform: none; transition: transform .85s var(--out); transition-delay: calc(var(--k) * 38ms); }
 .js .mosaic article.late { opacity: 1; transform: none; }
