@@ -159,7 +159,7 @@
       const id = ++turn, next = "." + x; if (next === now && b.ariaPressed === "true") return;
       buttons.forEach(y => y.setAttribute("aria-pressed", y === b)); sz.textContent = x === from ? "Original is back" : "Converting";
       if (x === from) ending(box, next); else if (!await sweep(box, now, next, 620, () => id === turn)) return;
-      now = next; vis.classList.toggle("txt", x === "txt");
+      now = next; vis.classList.toggle("txt", x === "txt"); if (vis.dataset.now) vis.dataset.now = x;
       if (x !== from) sz.textContent = x === "mp4" ? `${size(to[x])}, no quality lost` : `${size(start)}, now ${size(to[x])}`;
       else setTimeout(() => { if (id === turn) sz.textContent = size(start); }, 1400);
     }
