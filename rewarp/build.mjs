@@ -8,11 +8,13 @@ const rough = read("icons.json"), icons = JSON.parse(rough);
 const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const peaks = JSON.parse(read("peaks.json"));
 const wave = `<svg viewBox="0 0 ${peaks.length * 8} 200" role="img" aria-label="Sound wave of a lecture" preserveAspectRatio="none">` + peaks.map((p, i) => { const h = Math.max(6, p * 1.7); return `<rect x="${i * 8 + 1.5}" y="${(100 - h / 2).toFixed(1)}" width="5" height="${h.toFixed(1)}" rx="2.5"/>`; }).join("") + "</svg>";
-let n = 0;
+let n = 0, k = 0;
+// The app's menu bar mark; every copy gets its own mask id.
+const mark = () => { k++; return read("mark.svg").trim().replace("<svg ", `<svg class="sy" width="18" height="18" `).replace('id="k"', `id="mk${k}"`).replace("url(#k)", `url(#mk${k})`); };
 const wall = () => { n++; return read("wall.svg").replace(/ID/g, "w" + n); };
 const real = conf.docs === true, docs = process.env.DOCS === "1" || real; delete conf.docs;
 const pick = s => s.replace(/\{\{#docs\}\}([\s\S]*?)\{\{\/docs\}\}/g, docs ? "$1" : "").replace(/\{\{\^docs\}\}([\s\S]*?)\{\{\/docs\}\}/g, docs ? "" : "$1");
-let html = pick(read("page.html")).replace(/\{\{wall\}\}/g, wall).replace("{{wave}}", wave).replaceAll("{{status}}", read("status.svg").trim()).replace(/\{\{i\.(\w+)\}\}/g, (_, k) => { if (!icons[k]) throw new Error("icon " + k); return svg(icons[k]); }).replaceAll("{{v}}", v);
+let html = pick(read("page.html")).replace(/\{\{wall\}\}/g, wall).replace("{{wave}}", wave).replace(/\{\{mark\}\}/g, mark).replaceAll("{{status}}", read("status.svg").trim()).replace(/\{\{i\.(\w+)\}\}/g, (_, k) => { if (!icons[k]) throw new Error("icon " + k); return svg(icons[k]); }).replaceAll("{{v}}", v);
 for (const [k, x] of Object.entries(conf)) html = html.replaceAll(`{{${k}}}`, x);
 if (docs && !real) html = html.replace("<div class=\"pvp\">", "<div class=\"pvp\"><strong class=\"fake\">Placeholder, not made by the app</strong>");
 const left = html.match(/\{\{[^}]*\}\}/); if (left) throw new Error("not filled: " + left[0]);
