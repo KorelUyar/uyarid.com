@@ -130,7 +130,7 @@ to Bay
 
 <section class="rail"><div class="sea">
   <img src="img/lake.webp" width="2352" height="1300" alt="" loading="lazy">
-  <div><h2>Your files stay on your Mac.</h2><p>No upload, no account, no server. macOS itself does the converting, so it works without internet too.</p></div>
+  <div><h2>Your files stay on your Mac.</h2><p>No upload, no account, no server. Everything is converted on your Mac, so it works without internet too.</p></div>
 </div></section>
 
 <section class="rail inst" id="install">
@@ -157,7 +157,7 @@ to Bay
   <h2><b>Questions</b></h2>
   <div>
     <details id="formats" open><summary>Which formats work?</summary><p><b>Pictures:</b> HEIC, JPG, PNG, WebP and BMP become JPG, PNG, WebP, HEIC, AVIF, TIFF, GIF, BMP, JPEG 2000, ICO, ICNS or PDF.</p><p><b>Video:</b> MOV and MP4 become each other, a GIF of up to 60 seconds, or just the sound. A GIF becomes MP4.</p><p><b>Sound:</b> MP3, FLAC, OGG and AIFF become MP3, M4A, WAV, AIFF, FLAC or CAF. So does the sound of a video.</p><p><b>Documents:</b> {{#docs}}A Word file (DOCX) becomes a PDF that keeps its headings and styles, fonts, pictures, tables, lists, columns, headers and footers with page numbers, footnotes, page size and links. From DOC, RTF, ODT, HTML and TXT only the text carries over. {{/docs}}TXT, RTF, DOC, DOCX and ODT become each other{{^docs}} or PDF{{/docs}}. A PDF becomes JPG, PNG or text, scanned pages too. {{^docs}}From Word files, only the text carries over for now, without pictures and tables.{{/docs}}</p></details>
-    <details><summary>Can it make MP3 or WebP files?</summary><p>No. macOS can read both but can’t write them, and {{name}} only uses what macOS can do. For sound take M4A, for pictures JPG, PNG or AVIF.</p></details>
+    <details><summary>Can it make MP3 or WebP files?</summary><p>Yes. macOS can’t write either, so {{name}} brings two small open-source encoders, LAME and libwebp.</p></details>
     <details><summary>Does Finder still ask if I really want to change the ending?</summary><p>Normally yes. {{name}} has a switch in its settings that turns the question off.</p></details>
     <details><summary>Does Command-Z work?</summary><p>After a plain change of format, yes. After a wish like +min, use Undo in the panel or in the menu.</p></details>
     <details><summary>Does it touch files I didn’t rename?</summary><p>No. It reacts only to new names in the folders you chose. Folders with code in them and the inside of apps are left alone.</p></details>
@@ -167,7 +167,7 @@ to Bay
 </main>
 
 <footer class="rail">
-  <p><b>{{name}}</b> is made by KorelUyar, next to <a href="/#roomy">Roomy</a>, <a href="/#blanko">Blanko</a> and <a href="/#tailbolt">Tailbolt</a> on <a href="/">uyarid.com</a>.</p>
+  <p><b>{{name}}</b> is made by KorelUyar, next to <a href="https://uyarid.com/#roomy">Roomy</a>, <a href="https://uyarid.com/#blanko">Blanko</a> and <a href="https://uyarid.com/#tailbolt">Tailbolt</a> on <a href="https://uyarid.com/">uyarid.com</a>.</p>
   <p>Photos from Unsplash: <a href="https://unsplash.com/photos/QbDkhVZ80To">davide ragusa</a>, <a href="https://unsplash.com/photos/SlGVAKyP20U">Dillon McIntosh</a>, <a href="https://unsplash.com/photos/7oS_26cb1Wo">Griffin Keller</a>, <a href="https://unsplash.com/photos/gkT4FfgHO5o">Paul Jarvis</a>, <a href="https://unsplash.com/photos/cKYgt4K0g5w">Paula Borowska</a>, <a href="https://unsplash.com/photos/ZJsseAxEcqM">Justin Leibow</a>, <a href="https://unsplash.com/photos/4M-5WBrG5-c">Nick West</a>. Finder and System Settings are drawn. Mac and Finder are trademarks of Apple.</p>
 </footer>
 <script src="app.js?v={{v}}"></script>

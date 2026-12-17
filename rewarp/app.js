@@ -182,7 +182,14 @@
   $("#menu").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const r = b.closest(".row"); $("b", r).textContent = r.dataset.old; $("div span", r).textContent = "Original is back"; r.classList.add("back"); });
 
   /* ---------- things arrive once, when they are reached ---------- */
-  const late = $$(".conv h2, .mosaic article, .wish h2, .wgrid, .stx, .sst, .sea, .inst h2, .ig > *, .faq > *"); late.forEach(x => x.classList.add("late"));
+  /* headings rise word by word; cards unfold one after another */
+  $$("main section h2").forEach(h => { if (h.closest(".hero") || h.closest(".sea")) return; let k = 0;
+    const walk = n => [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) { f.append(t); return; } const w = document.createElement("span"); w.className = "w"; const i = document.createElement("span"); i.textContent = t; i.style.setProperty("--k", k++); w.append(i); f.append(w); }); c.replaceWith(f); } else if (c.nodeType === 1) walk(c); });
+    walk(h); h.classList.add("split"); });
+  $$(".mosaic article").forEach((a, i) => a.style.setProperty("--d", (i % 2) * 140 + "ms"));
+  $$(".ig ol li").forEach((l, i) => l.style.setProperty("--k", i));
+  $$(".faq details").forEach((d, i) => d.style.setProperty("--k", i));
+  const late = $$("h2.split, .mosaic article, .wgrid, .stx, .sst, .sea, .ig > *, .faq details"); late.forEach(x => x.classList.add("late"));
   const io = new IntersectionObserver(xs => xs.forEach(x => {
     if (!x.isIntersecting) return; io.unobserve(x.target); x.target.classList.add("in");
     if (x.target.play && !calm) setTimeout(x.target.play, 700);
