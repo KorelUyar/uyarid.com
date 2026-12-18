@@ -184,7 +184,7 @@
   /* ---------- things arrive once, when they are reached ---------- */
   /* headings rise word by word; cards unfold one after another */
   $$("main section h2").forEach(h => { if (h.closest(".hero") || h.closest(".sea")) return; let k = 0;
-    const walk = n => [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) { f.append(t); return; } const w = document.createElement("span"); w.className = "w"; const i = document.createElement("span"); i.textContent = t; i.style.setProperty("--k", k++); w.append(i); f.append(w); }); c.replaceWith(f); } else if (c.nodeType === 1) walk(c); });
+    const walk = n => [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) { f.append(t); return; } const w = document.createElement("span"); w.className = "wd"; const i = document.createElement("span"); i.textContent = t; i.style.setProperty("--k", k++); w.append(i); f.append(w); }); c.replaceWith(f); } else if (c.nodeType === 1) walk(c); });
     walk(h); h.classList.add("split"); });
   $$(".mosaic article").forEach((a, i) => a.style.setProperty("--d", (i % 2) * 140 + "ms"));
   $$(".ig ol li").forEach((l, i) => l.style.setProperty("--k", i));

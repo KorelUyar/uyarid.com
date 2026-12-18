@@ -109,10 +109,10 @@ footer p { max-width: 70ch; } footer { margin-top: 120px; padding: 34px 0 48px; 
 .fake { position: absolute; left: 50%; top: 70px; translate: -50% 0; z-index: 2; padding: 6px 14px; border-radius: 10px; background: #b3261e; color: #fff; font-size: 15px; white-space: nowrap; }
 
 /* ---------- scroll motion (2026-12-18): every piece plays once when it is reached, never tied to the scroll position ---------- */
-.js h2.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
-.js h2.split .w > span { display: inline-block; transform: translateY(135%); }
+.js h2.split .wd { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.js h2.split .wd > span { display: inline-block; transform: translateY(110%); opacity: 0; }
 .js h2.split.late { opacity: 1; transform: none; }
-.js h2.split.in .w > span { transform: none; transition: transform .85s var(--out); transition-delay: calc(var(--k) * 38ms); }
+.js h2.split.in .wd > span { transform: none; opacity: 1; transition: transform .85s var(--out), opacity .3s; transition-delay: calc(var(--k) * 38ms); }
 .js .mosaic article.late { opacity: 1; transform: none; }
 .js .mosaic article.late .vis { clip-path: inset(9% 7% 9% 7% round 34px); opacity: 0; transition: clip-path 1.1s var(--out), opacity .5s; transition-delay: var(--d, 0ms); }
 .js .mosaic article.late .vis > img { transform: scale(1.14); transition: transform 1.6s var(--out); transition-delay: var(--d, 0ms); }
@@ -129,4 +129,4 @@ footer p { max-width: 70ch; } footer { margin-top: 120px; padding: 34px 0 48px; 
 .js .ig > ol.late li { opacity: 0; transform: translateY(18px); }
 .js .ig > ol.late.in li { opacity: 1; transform: none; transition: opacity .5s, transform .8s var(--out); transition-delay: calc(var(--k) * 110ms); }
 .js .faq details.late.in { transition-delay: calc(var(--k) * 60ms); }
-@media (prefers-reduced-motion: reduce) { .js h2.split .w > span, .js .mosaic article.late .vis, .js .mosaic article.late .vis > img, .js .sst.late .row, .js .sea.late > img, .js .sea.late > div, .js .ig > ol.late li { transform: none !important; opacity: 1 !important; clip-path: none !important; } }
+@media (prefers-reduced-motion: reduce) { .js h2.split .wd > span, .js .mosaic article.late .vis, .js .mosaic article.late .vis > img, .js .sst.late .row, .js .sea.late > img, .js .sea.late > div, .js .ig > ol.late li { transform: none !important; opacity: 1 !important; clip-path: none !important; } }
