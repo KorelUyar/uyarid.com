@@ -186,3 +186,10 @@ footer p { max-width: 62ch; } footer { margin-top: 120px; padding: 34px 0 48px; 
 @media (max-width: 1000px) { .mosaic.row4 { grid-template-columns: repeat(2, 1fr); gap: 28px 18px; } }
 @media (max-width: 860px) { .tr, .fold, .usual, .faq { padding-top: 112px; } .get { padding-top: 120px; } }
 @media (max-width: 560px) { .row4 .vis { height: 150px; } .row4 .big-name { font-size: 17px; } .row4 .wave svg { height: 70px; } .one { font-size: 17px; } }
+
+/* ---------- easy at first glance, a little more motion ---------- */
+.lede { margin-top: 16px; font-size: 21px; color: var(--soft); max-width: 34em; text-wrap: pretty; }
+.again { min-height: 44px; padding: 0 14px; border-radius: 12px; font-size: 15px; font-weight: 600; color: var(--blue); } .again:hover { background: #eef4fd; }
+.vis .sw { position: absolute; inset: 0; margin: auto; width: 74%; height: 46%; fill: var(--blue); opacity: 0; transform: scaleY(.3); transition: opacity .4s .25s, transform .7s .25s var(--out); }
+.vis.aud > img { opacity: 0; transition: opacity .5s; } .vis.aud { background: #dfeaf5; } .vis.aud .sw { opacity: 1; transform: none; } .vis.aud .time { opacity: 0; }
+.js .tstage.late, .js .one.late, .js .ftx > p.late { transition-delay: .15s; }

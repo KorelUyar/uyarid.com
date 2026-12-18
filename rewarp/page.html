@@ -21,7 +21,7 @@
 <main id="main">
 <section class="rail hero">
   <div class="htop">
-    <h1><b>Change the ending.</b> The&nbsp;file&nbsp;follows.</h1>
+    <div><h1><b>Change the ending.</b> The&nbsp;file&nbsp;follows.</h1><p class="lede">Rename a file in Finder, and it really becomes that file.</p></div>
     <div class="cta"><a class="key" href="{{download}}">Download for Mac</a><p>Free and open source, for macOS 14 or later. <a href="https://github.com/KorelUyar/rewarp">Source on GitHub</a></p></div>
   </div>
 
@@ -49,7 +49,7 @@
   </div>
 
   <div class="under">
-    <ol class="steps" id="steps"><li>Click the name</li><li>Type a new ending</li><li>Press Return</li></ol>
+    <ol class="steps" id="steps"><li>Click the name</li><li>Type a new ending</li><li>Press Return</li></ol><button type="button" class="again" id="again" hidden>Play again</button>
     <div class="try" id="try"><span>Try it:</span><button type="button" data-n="holiday.png">.png</button><button type="button" data-n="holiday.avif">.avif</button><button type="button" data-n="holiday+200kb.jpg">+200kb.jpg</button><button type="button" data-n="holiday.docx">.docx</button></div>
   </div>
   <p class="hint" id="hint" role="status"></p>
@@ -84,13 +84,13 @@
     <article data-file="coast" data-from="heic" data-size="515645" data-to='{"jpg":1260467,"png":7160520,"avif":644336,"tiff":18878086,"pdf":1343794}'>
       <div class="vis"><img src="img/coast.webp" width="1000" height="667" alt="Cliffs on the coast from above" loading="lazy"></div>
     </article>
-    <article data-file="evening" data-from="mov" data-size="56268215" data-to='{"mp4":56263794,"m4a":273095,"gif":11852663}'>
-      <div class="vis"><img src="img/evening.webp" width="1600" height="1067" alt="Still water at dusk, a frame of a video" loading="lazy"><span class="time">0:10</span></div>
+    <article data-file="evening" data-play="m4a" data-from="mov" data-size="56268215" data-to='{"mp4":56263794,"m4a":273095,"gif":11852663}'>
+      <div class="vis"><img src="img/evening.webp" width="1600" height="1067" alt="Still water at dusk, a frame of a video" loading="lazy"><span class="time">0:10</span><svg class="sw" viewBox="0 0 254 100" aria-hidden="true"><rect x="2" y="41.0" width="8" height="18" rx="4"/><rect x="16" y="33.0" width="8" height="34" rx="4"/><rect x="30" y="24.0" width="8" height="52" rx="4"/><rect x="44" y="30.0" width="8" height="40" rx="4"/><rect x="58" y="15.0" width="8" height="70" rx="4"/><rect x="72" y="22.0" width="8" height="56" rx="4"/><rect x="86" y="8.0" width="8" height="84" rx="4"/><rect x="100" y="19.0" width="8" height="62" rx="4"/><rect x="114" y="27.0" width="8" height="46" rx="4"/><rect x="128" y="13.0" width="8" height="74" rx="4"/><rect x="142" y="21.0" width="8" height="58" rx="4"/><rect x="156" y="32.0" width="8" height="36" rx="4"/><rect x="170" y="18.0" width="8" height="64" rx="4"/><rect x="184" y="28.0" width="8" height="44" rx="4"/><rect x="198" y="36.0" width="8" height="28" rx="4"/><rect x="212" y="25.0" width="8" height="50" rx="4"/><rect x="226" y="35.0" width="8" height="30" rx="4"/><rect x="240" y="40.0" width="8" height="20" rx="4"/></svg></div>
     </article>
     <article data-file="lecture" data-from="mp3" data-size="381848" data-to='{"m4a":249509,"wav":1404928,"flac":607875,"aiff":1404928}'>
       <div class="vis wave">{{wave}}</div>
     </article>
-    <article data-file="tickets" data-from="pdf" data-size="250108" data-to='{"jpg":302846,"png":474456,"txt":159}'>
+    <article data-file="tickets" data-play="txt" data-from="pdf" data-size="250108" data-to='{"jpg":302846,"png":474456,"txt":159}'>
       <div class="vis paper"><img src="img/ticket.webp" width="300" height="424" alt="A ferry ticket from Harbour to Bay" loading="lazy"><pre aria-hidden="true">Coast Ferry
 Ticket 1 of 2
 Harbour

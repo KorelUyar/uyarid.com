@@ -130,23 +130,21 @@
     const id = ++run, go = ms => wait(ms, id);
     reset(); open(false); step(-1); point($(".pv"), .72, .7); ptr.style.opacity = 1;
     if (!await go(1100)) return;
-    for (const target of ["holiday.jpg", "holiday+min.jpg"]) {
+    for (const target of ["holiday.jpg"]) {
       ptr.style.opacity = 1; point(name, .55, .7); step(0); if (!await go(1000)) return;
       ptr.classList.add("down"); if (!await go(130)) return; ptr.classList.remove("down"); open(false);
       ptr.style.opacity = 0; step(1); if (!await type(target, id)) return;
       step(2); field(null); await rename(target, id);
-      if (!await go(3300)) return;
+      if (!await go(2600)) return;
     }
-    // Rename back: the original returns.
-    point(name, .55, .7); ptr.style.opacity = 1; step(0); if (!await go(900)) return; open(false); ptr.style.opacity = 0; step(1);
-    if (!await type("holiday.heic", id)) return; step(2); field(null); await rename("holiday.heic", id);
-    if (!await go(1500)) return;
-    demo();
+    open(false); played = true; again.hidden = false;
   }
+  const again = $("#again"); let played = false;
+  again.addEventListener("click", () => { mine = false; again.hidden = true; demo(); });
   reset(); open(false);
   if (calm) { rename("holiday.jpg", run); } else {
     let seen = false;
-    new IntersectionObserver(([x]) => { if (mine) return; if (x.isIntersecting && !seen) { seen = true; setTimeout(() => mine || demo(), 900); } else if (!x.isIntersecting && seen) { seen = false; run++; field(null); ptr.style.opacity = 0; } }, { threshold: .35 }).observe(stage);
+    new IntersectionObserver(([x]) => { if (mine) return; if (played) return; if (x.isIntersecting && !seen) { seen = true; setTimeout(() => mine || played || demo(), 700); } else if (!x.isIntersecting && seen) { seen = false; run++; field(null); ptr.style.opacity = 0; } }, { threshold: .35 }).observe(stage);
   }
 
   /* ---------- what it converts ---------- */
@@ -159,11 +157,11 @@
       const id = ++turn, next = "." + x; if (next === now && b.ariaPressed === "true") return;
       buttons.forEach(y => y.setAttribute("aria-pressed", y === b)); sz.textContent = x === from ? "Original is back" : "Converting";
       if (x === from) ending(box, next); else if (!await sweep(box, now, next, 620, () => id === turn)) return;
-      now = next; vis.classList.toggle("txt", x === "txt"); if (vis.dataset.now) vis.dataset.now = x;
+      now = next; vis.classList.toggle("txt", x === "txt"); vis.classList.toggle("aud", !!vis.querySelector(".sw") && /^(m4a|mp3|wav|aiff|flac|caf)$/.test(x)); if (vis.dataset.now) vis.dataset.now = x;
       if (x !== from) sz.textContent = x === "mp4" ? `${size(to[x])}, no quality lost` : `${size(start)}, now ${size(to[x])}`;
       else setTimeout(() => { if (id === turn) sz.textContent = size(start); }, 1400);
     }
-    a.append(what, ends); a.play = () => { const b = buttons[1]; if (turn === 0) pick(Object.keys(to)[0], b); };
+    a.append(what, ends); a.play = () => { const x = a.dataset.play || Object.keys(to)[0], b = buttons.find(y => y.textContent === "." + x) || buttons[1]; if (turn === 0) pick(x, b); };
   });
 
   /* ---------- wishes ---------- */
@@ -194,13 +192,13 @@
   $$("main section h2").forEach(h => { if (h.closest(".hero") || h.closest(".sea")) return; let k = 0;
     const walk = n => [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) { f.append(t); return; } const w = document.createElement("span"); w.className = "wd"; const i = document.createElement("span"); i.textContent = t; i.style.setProperty("--k", k++); w.append(i); f.append(w); }); c.replaceWith(f); } else if (c.nodeType === 1) walk(c); });
     walk(h); h.classList.add("split"); });
-  $$(".mosaic article").forEach((a, i) => a.style.setProperty("--d", (i % 2) * 140 + "ms"));
+  $$(".mosaic article").forEach((a, i) => { a.style.setProperty("--d", (i % 4) * 110 + "ms"); a.dataset.i = i; });
   $$(".ig ol li").forEach((l, i) => l.style.setProperty("--k", i));
   $$(".faq details").forEach((d, i) => d.style.setProperty("--k", i));
-  const late = $$("h2.split, .mosaic article, .wgrid, .stx, .sst, .sea, .ig > *, .also > div, .faq details, .fst, .get > *"); late.forEach(x => x.classList.add("late"));
+  const late = $$("h2.split, .mosaic article, .wgrid, .stx, .sst, .sea, .ig > *, .also > div, .faq details, .fst, .get > *, .tstage, .one, .ftx > p"); late.forEach(x => x.classList.add("late"));
   const io = new IntersectionObserver(xs => xs.forEach(x => {
     if (!x.isIntersecting) return; io.unobserve(x.target); x.target.classList.add("in");
-    if (x.target.play && !calm) setTimeout(x.target.play, 700);
+    if (x.target.play && !calm) setTimeout(x.target.play, 800 + (+x.target.dataset.i || 0) * 450);
     if (x.target.matches(".wgrid")) { wish(0); if (!calm) { let n = 0; auto = setInterval(() => { if (touched) return; n++; wish(n % tabs.length); if (n >= tabs.length) clearInterval(auto); }, 4200); } }
   }), { threshold: .2 }); late.forEach(x => io.observe(x));
 })();
