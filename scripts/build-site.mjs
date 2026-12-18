@@ -38,16 +38,18 @@ const fill = (html, id, marker, content) => {
 };
 
 let page = read("index.html");
-page = fill(page, "shelf", "shelf", lists.shelf);
-page = fill(page, "app-list", "apps", lists.apps);
-page = fill(page, "repo-list", "repositories", lists.repos);
+// The home page since 2026-12-18 carries its own list (home.js) and has no places to fill;
+// the fills stay for a page that still has them.
+if (page.includes('id="shelf"')) page = fill(page, "shelf", "shelf", lists.shelf);
+if (page.includes('id="app-list"')) page = fill(page, "app-list", "apps", lists.apps);
+if (page.includes('id="repo-list"')) page = fill(page, "repo-list", "repositories", lists.repos);
 page = page.replaceAll("__V__", version);
 
 // Nothing is cleared first: the folder is given from outside, and a script that
 // empties whatever it is pointed at is one typo away from a bad day.
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, "index.html"), page);
-for (const name of ["style.css", "boot.js", "render.js", "app.js", "data.json"]) fs.copyFileSync(path.join(root, name), path.join(out, name));
+for (const name of ["home.css", "home.js", "home-boot.js", "style.css", "boot.js", "render.js", "app.js", "data.json"]) fs.copyFileSync(path.join(root, name), path.join(out, name));
 fs.cpSync(path.join(root, "assets"), path.join(out, "assets"), { recursive: true });
 
 // The Rewarp page has its own folder and fills itself in (its name lives in rewarp/config.json).
