@@ -82,6 +82,11 @@ to Bay
       </div>
     </article>{{/docs}}
   </div>
+  <div class="also">
+    <div><span class="fn">letter<i>.en</i>.docx</span><span class="ex">Put a language before the ending and the file is translated. Word, PowerPoint and Excel keep their layout.</span></div>
+    <div><span class="fn">Scans<i>.pdf</i></span><span class="ex">Rename a folder and its pictures and PDFs become one PDF, in Finder’s order.</span></div>
+    <div><span class="fn">talk<i>.srt</i></span><span class="ex">A recording or video becomes text or subtitles. A picture becomes text.</span></div>
+  </div>
   <p class="foot-note">Sizes measured with the app on these very files. More formats are in the <a href="#formats">full list</a>.</p>
 </section>
 
@@ -130,7 +135,7 @@ to Bay
 
 <section class="rail"><div class="sea">
   <img src="img/lake.webp" width="2352" height="1300" alt="" loading="lazy">
-  <div><h2>Your files stay on your Mac.</h2><p>No upload, no account, no server. Everything is converted on your Mac, so it works without internet too.</p></div>
+  <div><h2>Your files stay on your Mac.</h2><p>No upload, no account, no server. Everything is converted on your Mac.</p></div>
 </div></section>
 
 <section class="rail inst" id="install">
@@ -156,12 +161,12 @@ to Bay
 <section class="rail faq" id="questions">
   <h2><b>Questions</b></h2>
   <div>
-    <details id="formats" open><summary>Which formats work?</summary><p><b>Pictures:</b> HEIC, JPG, PNG, WebP and BMP become JPG, PNG, WebP, HEIC, AVIF, TIFF, GIF, BMP, JPEG 2000, ICO, ICNS or PDF.</p><p><b>Video:</b> MOV and MP4 become each other, a GIF of up to 60 seconds, or just the sound. A GIF becomes MP4.</p><p><b>Sound:</b> MP3, FLAC, OGG and AIFF become MP3, M4A, WAV, AIFF, FLAC or CAF. So does the sound of a video.</p><p><b>Documents:</b> {{#docs}}A Word file (DOCX) becomes a PDF that keeps its headings and styles, fonts, pictures, tables, lists, columns, headers and footers with page numbers, footnotes, page size and links. From DOC, RTF, ODT, HTML and TXT only the text carries over. {{/docs}}TXT, RTF, DOC, DOCX and ODT become each other{{^docs}} or PDF{{/docs}}. A PDF becomes JPG, PNG or text, scanned pages too. {{^docs}}From Word files, only the text carries over for now, without pictures and tables.{{/docs}}</p></details>
+    <details id="formats" open><summary>Which formats work?</summary><p><b>Pictures:</b> HEIC, JPG, PNG, WebP, BMP and more become JPG, PNG, WebP, HEIC, AVIF, TIFF, GIF, BMP, JPEG 2000, ICO, ICNS or PDF.</p><p><b>Video:</b> MOV and MP4 become each other (without quality loss when the codec fits), a GIF of up to 60 seconds, or just the sound. A GIF becomes an MP4.</p><p><b>Sound:</b> becomes MP3, M4A, WAV, AIFF, FLAC or CAF, from a sound file or from a video.</p><p><b>Documents:</b> a Word file (DOCX) becomes a PDF with its own layout: pictures, tables, headers and footers, footnotes, page size and links. Charts, SmartArt and WordArt don’t carry over. TXT, RTF, DOC, DOCX and ODT become each other. A PDF becomes JPG, PNG or text, scanned pages too.</p><p><b>Office files:</b> PowerPoint, Excel, Keynote, Pages and Numbers become a PDF of what Quick Look shows. CSV and XLSX become each other.</p><p><b>Markdown</b> becomes HTML, PDF or DOCX.</p><p><b>Text from pictures and recordings:</b> a picture becomes .txt, a recording or video becomes .txt, .srt or .vtt. <span class="sf">talk+de.srt</span> names the spoken language.</p><p><b>Translation:</b> put a language between name and ending, like <span class="sf">letter.en.docx</span> or <span class="sf">notes.de.txt</span>. Word, PowerPoint and Excel files keep their layout. It uses Apple’s on-device translation.</p><p><b>Folders:</b> rename a folder to <span class="sf">Scans.pdf</span> and its pictures and PDFs become one PDF. The folder itself stays as it was.</p></details>
     <details><summary>Can it make MP3 or WebP files?</summary><p>Yes. macOS can’t write either, so {{name}} brings two small open-source encoders, LAME and libwebp.</p></details>
     <details><summary>Does Finder still ask if I really want to change the ending?</summary><p>Normally yes. {{name}} has a switch in its settings that turns the question off.</p></details>
     <details><summary>Does Command-Z work?</summary><p>After a plain change of format, yes. After a wish like +min, use Undo in the panel or in the menu.</p></details>
     <details><summary>Does it touch files I didn’t rename?</summary><p>No. It reacts only to new names in the folders you chose. Folders with code in them and the inside of apps are left alone.</p></details>
-    <details><summary>Does it go online?</summary><p>Only to ask GitHub once a day whether there is a newer version, which you can switch off in the settings, and, if you agree, to download Apple’s own speech or translation models once. Your files never leave your Mac.</p></details>
+    <details><summary>Does it go online?</summary><p>Only to ask GitHub once a day whether there is a newer version, which you can switch off in the settings, and, if you agree, to download Apple’s own speech or translation models once per language. Your files never leave your Mac.</p></details>
     <details><summary>What does it cost?</summary><p>Nothing. There is no paid version and no account.</p></details>
   </div>
 </section>

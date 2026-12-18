@@ -189,7 +189,7 @@
   $$(".mosaic article").forEach((a, i) => a.style.setProperty("--d", (i % 2) * 140 + "ms"));
   $$(".ig ol li").forEach((l, i) => l.style.setProperty("--k", i));
   $$(".faq details").forEach((d, i) => d.style.setProperty("--k", i));
-  const late = $$("h2.split, .mosaic article, .wgrid, .stx, .sst, .sea, .ig > *, .faq details"); late.forEach(x => x.classList.add("late"));
+  const late = $$("h2.split, .mosaic article, .wgrid, .stx, .sst, .sea, .ig > *, .also > div, .faq details"); late.forEach(x => x.classList.add("late"));
   const io = new IntersectionObserver(xs => xs.forEach(x => {
     if (!x.isIntersecting) return; io.unobserve(x.target); x.target.classList.add("in");
     if (x.target.play && !calm) setTimeout(x.target.play, 700);
