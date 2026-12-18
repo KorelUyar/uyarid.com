@@ -1,7 +1,7 @@
 {
  "name": "Rewarp",
- "version": "0.1.5",
- "size": "7.9 MB",
+ "version": "0.1.6",
+ "size": "10.7 MB",
  "download": "https://github.com/KorelUyar/rewarp/releases/latest/download/Rewarp.dmg",
  "needs": "macOS 14 or later, Apple silicon and Intel",
  "docs": true,
