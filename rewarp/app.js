@@ -181,6 +181,14 @@
   /* ---------- undo in the menu ---------- */
   $("#menu").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const r = b.closest(".row"); $("b", r).textContent = r.dataset.old; $("div span", r).textContent = "Original is back"; r.classList.add("back"); });
 
+  /* ---------- translation: the name gets .de, then the page gets its twin ---------- */
+  const ts = $("#tstage");
+  if (ts && !calm) { ts.dataset.step = "0"; let go = false;
+    const play = () => { ts.dataset.step = "0"; setTimeout(() => ts.dataset.step = "1", 700); setTimeout(() => ts.dataset.step = "2", 1500); };
+    new IntersectionObserver(([x], o) => { if (x.isIntersecting && !go) { go = true; o.disconnect(); play(); } }, { threshold: .45 }).observe(ts);
+    ts.addEventListener("click", () => { if (ts.dataset.step === "2") play(); }); }
+  $$(".fsrc span").forEach((n, i) => { n.style.setProperty("--k", i); [[-150, -60, -12], [-60, 70, 7], [50, -80, -5], [150, 40, 11]][i % 4].forEach((v, j) => n.style.setProperty(["--x", "--y", "--r"][j], v)); });
+
   /* ---------- things arrive once, when they are reached ---------- */
   /* headings rise word by word; cards unfold one after another */
   $$("main section h2").forEach(h => { if (h.closest(".hero") || h.closest(".sea")) return; let k = 0;
@@ -189,7 +197,7 @@
   $$(".mosaic article").forEach((a, i) => a.style.setProperty("--d", (i % 2) * 140 + "ms"));
   $$(".ig ol li").forEach((l, i) => l.style.setProperty("--k", i));
   $$(".faq details").forEach((d, i) => d.style.setProperty("--k", i));
-  const late = $$("h2.split, .mosaic article, .wgrid, .stx, .sst, .sea, .ig > *, .also > div, .faq details"); late.forEach(x => x.classList.add("late"));
+  const late = $$("h2.split, .mosaic article, .wgrid, .stx, .sst, .sea, .ig > *, .also > div, .faq details, .fst"); late.forEach(x => x.classList.add("late"));
   const io = new IntersectionObserver(xs => xs.forEach(x => {
     if (!x.isIntersecting) return; io.unobserve(x.target); x.target.classList.add("in");
     if (x.target.play && !calm) setTimeout(x.target.play, 700);

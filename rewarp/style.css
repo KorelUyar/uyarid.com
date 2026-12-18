@@ -138,3 +138,33 @@ footer p { max-width: 70ch; } footer { margin-top: 120px; padding: 34px 0 48px; 
 .also .fn i { background: var(--blue); color: #fff; padding: 1px 5px; margin: 0 2px; }
 .also .ex { margin-top: 8px; }
 @media (max-width: 900px) { .also { grid-template-columns: 1fr; gap: 12px; margin-top: 44px; } }
+
+/* ---------- translation: the name gets a language, the page gets a twin ---------- */
+.tr { padding-top: 124px; }
+.tstage { position: relative; margin-top: 52px; height: 790px; border-radius: 26px; background: #e2eaf3; overflow: hidden; isolation: isolate; }
+.tname { position: absolute; z-index: 2; left: 50%; top: 40px; translate: -50% 0; display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 12px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px #0000000f, 0 10px 30px #1a2b4026; white-space: nowrap; }
+.tname img { width: 30px; height: auto; } .tn { font-size: 21px; font-weight: 650; letter-spacing: -.01em; color: #1c1c1e; }
+.lang { display: inline-block; overflow: hidden; vertical-align: bottom; max-width: 3em; border-radius: 6px; background: var(--blue); color: #fff; padding: 0 4px; margin: 0 1px; transition: max-width .5s var(--out), padding .5s var(--out), margin .5s var(--out), background .4s .6s, color .4s .6s; }
+[data-step="0"] .lang { max-width: 0; padding: 0; margin: 0; }
+.pages { position: absolute; inset: 132px 0 0; display: flex; justify-content: center; gap: 4%; padding: 0 7%; }
+.pg { position: relative; width: min(40%, 384px); transition: translate 1s var(--out), rotate 1s var(--out), opacity .5s; }
+.pg img { width: 100%; border-radius: 6px; box-shadow: 0 2px 4px #1a2b4024, 0 24px 50px #1a2b4033; }
+.pg figcaption { margin-top: 14px; text-align: center; font-size: 15px; font-weight: 600; color: #3d4652; } .pg figcaption b { color: var(--blue); font-weight: 650; }
+[data-step="0"] .pg.en, [data-step="1"] .pg.en { translate: 54% 0; } [data-step="0"] .pg.de, [data-step="1"] .pg.de { translate: -54% 0; opacity: 0; }
+.tl { display: grid; grid-template-columns: auto 1fr; gap: 12px 48px; align-items: baseline; margin-top: 26px; }
+.tl p:first-child { display: flex; gap: 22px; flex-wrap: wrap; font-size: 18px; font-weight: 600; color: var(--ink); } .tl i { font-style: normal; color: #0a5ad6; } .tl p:last-child { font-size: 16px; color: var(--soft); max-width: 56ch; text-wrap: pretty; }
+
+/* ---------- a folder becomes one PDF ---------- */
+.fold { padding-top: 136px; display: grid; grid-template-columns: 1fr 600px; gap: 64px; align-items: center; } .fold h2 { max-width: 9em; } .ftx > p { margin-top: 20px; font-size: 19px; max-width: 30em; text-wrap: pretty; }
+.fst { position: relative; height: 460px; border-radius: 26px; background: #e6e1d6; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; padding: 0 40px; }
+.fsrc { position: relative; height: 318px; } .fsrc span { position: absolute; left: 50%; top: 50%; width: 120px; translate: -50% -50%; transition: translate .9s var(--out), rotate .9s var(--out), opacity .5s; transition-delay: calc(var(--k) * 70ms); z-index: calc(4 - var(--k)); }
+.fsrc img { width: 100%; border-radius: 3px; box-shadow: 0 1px 3px #3a2f1a33, 0 10px 24px #3a2f1a2e; } .fsrc b { display: block; margin-top: 6px; text-align: center; font-size: 12px; font-weight: 500; color: #4a4336; }
+.fpdf { display: grid; justify-items: center; gap: 12px; transition: opacity .6s .5s, translate .9s .5s var(--out); } .fpdf img { width: 190px; border-radius: 4px; box-shadow: 0 2px 4px #3a2f1a26, 0 22px 44px #3a2f1a33; }
+.fpdf span { font-size: 16px; font-weight: 650; color: #1c1c1e; text-align: center; } .fpdf small { display: block; font-size: 13px; font-weight: 400; color: #5d5647; }
+.js .fst.late { opacity: 1; transform: none; } .js .fst.late:not(.in) .fpdf { opacity: 0; translate: -30px 0; }
+.js .fst.late:not(.in) .fsrc span { translate: calc(-50% + var(--x) * 1px) calc(-50% + var(--y) * 1px); rotate: calc(var(--r) * 1deg); }
+.fsrc span { translate: calc(-50% + var(--k) * 9px - 14px) calc(-50% + var(--k) * 9px - 14px); }
+.fsrc em { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; font-style: normal; font-size: 15px; font-weight: 600; color: #3d3628; }
+@media (max-width: 1150px) { .fold { grid-template-columns: 1fr 1fr; gap: 40px; } }
+@media (max-width: 860px) { .tr, .fold { padding-top: 96px; } .fold { grid-template-columns: 1fr; } .tstage { height: 640px; } .pages { inset: 112px 0 0; padding: 0 5%; gap: 3%; } .pg { width: 46%; } .tl { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .tstage { height: 400px; margin-inline: -8px; } .tname { top: 22px; padding: 8px 14px 8px 10px; } .tn { font-size: 17px; } .tname img { width: 24px; } .pages { inset: 92px 0 0; } .pg figcaption { font-size: 13px; } .fst { height: 360px; padding: 0 20px; gap: 12px; } .fsrc { height: 250px; } .fsrc em { bottom: 14px; font-size: 14px; } .fsrc span { width: 92px; top: 42%; } .fpdf img { width: 140px; } }

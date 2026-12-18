@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="rail top">
   <a class="brand" href="#main"><img src="icon.png" width="34" height="34" alt="">{{name}}</a>
-  <nav aria-label="Page"><a href="#converts">What it converts</a><a href="#wishes">Wishes</a><a href="#questions">Questions</a><a href="#install">Install</a></nav>
+  <nav aria-label="Page"><a href="#translate">Translate</a><a href="#converts">What it converts</a><a href="#wishes">Wishes</a><a href="#questions">Questions</a><a href="#install">Install</a></nav>
 </header>
 
 <main id="main">
@@ -55,6 +55,32 @@
   <p class="hint" id="hint" role="status"></p>
 </section>
 
+<section class="rail tr" id="translate">
+  <h2><b>Add a language.</b> The file is translated.</h2>
+  <div class="tstage" id="tstage" data-step="2">
+    <div class="tname sf" aria-hidden="true"><span class="tn">Aare paper<span class="lang" id="tlang">.de</span>.docx</span></div>
+    <div class="pages">
+      <figure class="pg en"><img src="img/aare-en.webp" width="1000" height="1415" alt="Page 4 of a school paper in English: a bar chart, a table of peak flow by decade, the conclusion and the page number" loading="lazy"><figcaption class="sf">Aare paper.docx</figcaption></figure>
+      <figure class="pg de"><img src="img/aare-de.webp" width="1000" height="1415" alt="The same page in German, made by the app: the table, the heading, the text and «Seite 4 von 5» translated, the layout unchanged" loading="lazy"><figcaption class="sf">Aare paper<b>.de</b>.docx</figcaption></figure>
+    </div>
+  </div>
+  <div class="tl">
+    <p class="sf"><span>deck<i>.fr</i>.pptx</span><span>budget<i>.de</i>.xlsx</span><span>notes<i>.it</i>.txt</span></p>
+    <p>Word, PowerPoint and Excel keep their layout. Apple’s translation runs on your Mac. Each language is downloaded once, after you click Download.</p>
+  </div>
+</section>
+
+<section class="rail fold" id="folders">
+  <div class="ftx">
+    <h2><b>Rename a folder.</b> Get one PDF.</h2>
+    <p>Call a folder <span class="sf">Scans.pdf</span> and its pictures and PDFs become one PDF, in Finder’s order. The folder is named back and stays as it was.</p>
+  </div>
+  <div class="fst" id="fst">
+    <div class="fsrc sf" aria-hidden="true"><span><img src="img/scan1.webp" width="300" height="421" alt=""></span><span><img src="img/scan2.webp" width="300" height="421" alt=""></span><span><img src="img/scan3.webp" width="300" height="421" alt=""></span><span><img src="img/scan4.webp" width="300" height="421" alt=""></span><em>Scans, 4 pictures</em></div>
+    <div class="fpdf"><img src="img/scans-pdf.webp" width="600" height="842" alt="Scans.pdf made by the app: the four scanned pages in one PDF" loading="lazy"><span class="sf">Scans.pdf<small>4 pages, 488 KB</small></span></div>
+  </div>
+</section>
+
 <section class="rail conv" id="converts">
   <h2><b>Pictures, video, sound, documents.</b> Always the same move.</h2>
   <div class="mosaic">
@@ -83,8 +109,6 @@ to Bay
     </article>{{/docs}}
   </div>
   <div class="also">
-    <div><span class="fn">letter<i>.en</i>.docx</span><span class="ex">Put a language before the ending and the file is translated. Word, PowerPoint and Excel keep their layout.</span></div>
-    <div><span class="fn">Scans<i>.pdf</i></span><span class="ex">Rename a folder and its pictures and PDFs become one PDF, in Finder’s order.</span></div>
     <div><span class="fn">talk<i>.srt</i></span><span class="ex">A recording or video becomes text or subtitles. A picture becomes text.</span></div>
   </div>
   <p class="foot-note">Sizes measured with the app on these very files. More formats are in the <a href="#formats">full list</a>.</p>
