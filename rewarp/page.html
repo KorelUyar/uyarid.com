@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="rail top">
   <a class="brand" href="#main"><img src="icon.png" width="34" height="34" alt="">{{name}}</a>
-  <nav aria-label="Page"><a href="#translate">Translate</a><a href="#converts">What it converts</a><a href="#wishes">Wishes</a><a href="#questions">Questions</a><a href="#install">Install</a></nav>
+  <nav aria-label="Page"><a href="#translate">Translate</a><a href="#questions">Questions</a><a href="#get">Download</a></nav>
 </header>
 
 <main id="main">
@@ -64,16 +64,13 @@
       <figure class="pg de"><img src="img/aare-de.webp" width="1000" height="1415" alt="The same page in German, made by the app: the table, the heading, the text and «Seite 4 von 5» translated, the layout unchanged" loading="lazy"><figcaption class="sf">Aare paper<b>.de</b>.docx</figcaption></figure>
     </div>
   </div>
-  <div class="tl">
-    <p class="sf"><span>deck<i>.fr</i>.pptx</span><span>budget<i>.de</i>.xlsx</span><span>notes<i>.it</i>.txt</span></p>
-    <p>Word, PowerPoint and Excel keep their layout. Apple’s translation runs on your Mac and needs macOS 26. Each language is downloaded once, after you click Download.</p>
-  </div>
+  <p class="one">Word, PowerPoint and Excel keep their layout. Needs macOS 26.</p>
 </section>
 
 <section class="rail fold" id="folders">
   <div class="ftx">
     <h2><b>Rename a folder.</b> Get one PDF.</h2>
-    <p>Call a folder <span class="sf">Scans.pdf</span> and its pictures and PDFs become one PDF, in Finder’s order. The folder is named back and stays as it was.</p>
+    <p>Its pictures and PDFs become one PDF, in Finder’s order.</p>
   </div>
   <div class="fst" id="fst">
     <div class="fsrc sf" aria-hidden="true"><span><img src="img/scan1.webp" width="300" height="421" alt=""></span><span><img src="img/scan2.webp" width="300" height="421" alt=""></span><span><img src="img/scan3.webp" width="300" height="421" alt=""></span><span><img src="img/scan4.webp" width="300" height="421" alt=""></span><em>Scans, 4 pictures</em></div>
@@ -81,9 +78,9 @@
   </div>
 </section>
 
-<section class="rail conv" id="converts">
-  <h2><b>Pictures, video, sound, documents.</b> Always the same move.</h2>
-  <div class="mosaic">
+<section class="rail usual" id="converts">
+  <h2><b>And all the usual ones.</b></h2>
+  <div class="mosaic row4">
     <article data-file="coast" data-from="heic" data-size="515645" data-to='{"jpg":1260467,"png":7160520,"avif":644336,"tiff":18878086,"pdf":1343794}'>
       <div class="vis"><img src="img/coast.webp" width="1000" height="667" alt="Cliffs on the coast from above" loading="lazy"></div>
     </article>
@@ -101,91 +98,25 @@ to Bay
 12 December, 09:40
 1 adult, deck seat</pre></div>
     </article>
-    {{#docs}}<article class="wide" data-file="paper" data-from="docx" data-size="53494" data-to='{{docsizes}}'>
-      <div class="vis desk" data-now="docx">
-        <div class="dfile" aria-hidden="true"><span class="sheet"><i></i><i></i><i></i><i></i><b class="kindb"></b></span></div>
-        <div class="pvw"><div class="pvt" aria-hidden="true"><span class="l"><i></i><i></i><i></i></span><b>paper.pdf<small>Page 4 of 5</small></b></div><div class="pvp"><img src="img/paper.webp" width="893" height="1263" alt="Page 4 of a school paper as a PDF made by the app: header, a bar chart, a table with shaded rows, a heading and the page number" loading="lazy"></div></div>
-      </div>
-    </article>{{/docs}}
   </div>
-  <div class="also">
-    <div><span class="fn">talk<i>.srt</i></span><span class="ex">A recording or video becomes text or subtitles. A picture becomes text.</span></div>
-  </div>
-  <p class="foot-note">Sizes measured with the app on these very files. More formats are in the <a href="#formats">full list</a>.</p>
+  <p class="one">Wishes fit in the name too, like <span class="sf">holiday+min.jpg</span>. Changed your mind? Rename it back.</p>
 </section>
 
-<section class="rail wish" id="wishes">
-  <h2><b>Want it smaller?</b> Write it into the name.</h2>
-  <div class="wgrid">
-    <div class="wl" role="tablist" aria-label="Wishes">
-      <button role="tab" id="t-min" aria-controls="wv" aria-selected="true" data-w="min"><span class="fn">holiday<i>+min</i>.jpg</span><span class="ex">Much smaller. Can you spot the difference?</span></button>
-      <button role="tab" id="t-5mb" aria-controls="wv" aria-selected="false" tabindex="-1" data-w="5mb"><span class="fn">evening<i>+5mb</i>.mp4</span><span class="ex">At most 5 MB. Any number works, in kb, mb or gb.</span></button>
-      <button role="tab" id="t-1080p" aria-controls="wv" aria-selected="false" tabindex="-1" data-w="1080p"><span class="fn">evening<i>+1080p</i>.mp4</span><span class="ex">The short side gets 1080 pixels. +4k works too.</span></button>
-      <button role="tab" id="t-nobg" aria-controls="wv" aria-selected="false" tabindex="-1" data-w="nobg"><span class="fn">cup<i>+nobg</i>.png</span><span class="ex">Cuts out the person, animal or thing in front.</span></button>
-      <button role="tab" id="t-nometa" aria-controls="wv" aria-selected="false" tabindex="-1" data-w="nometa"><span class="fn">bay<i>+nometa</i>.jpg</span><span class="ex">Takes out place, camera and date before you share it.</span></button>
-    </div>
-    <div class="wv" id="wv" role="tabpanel" aria-labelledby="t-min" data-on="min">
-      <div class="v v-min"><img src="img/min-a.webp" width="1500" height="1000" alt="The photo as a normal JPG" loading="lazy"><img class="b" src="img/min-b.webp" width="1500" height="1000" alt="The same photo with +min, no visible difference" loading="lazy"><span class="lb a">501 KB</span><span class="lb z">187 KB</span></div>
-      <div class="v v-5mb"><img src="img/evening.webp" width="1600" height="1067" alt="A frame of the video" loading="lazy"><div class="gauge"><div class="gt"><span class="gn" id="gn">56.3 MB</span><span class="gl">your limit, 5 MB</span></div><div class="gb"><i></i><u></u></div></div></div>
-      <div class="v v-1080p"><div class="fr"><span>3840×2160, 56.3 MB</span><div class="fi"><img src="img/evening.webp" width="1600" height="1067" alt="The video at a quarter of its area" loading="lazy"><span>1920×1080, 8.2 MB</span></div></div></div>
-      <div class="v v-nobg"><img class="cut" src="img/cupcut.webp" width="1500" height="1000" alt="The cup without its background" loading="lazy"><img class="bg" src="img/cup.webp" width="1500" height="1000" alt="" loading="lazy"></div>
-      <div class="v v-nometa"><img src="img/bay.webp" width="1200" height="800" alt="A rocky shore" loading="lazy"><dl><div><dt>Place</dt><dd>37.29° N, 13.47° E</dd></div><div><dt>Camera</dt><dd>Acme Camera 1</dd></div><div><dt>Taken</dt><dd>Dec 12, 2026, 5:41&#8239;PM</dd></div></dl></div>
-    </div>
-  </div>
-  <p class="foot-note">A wish disappears from the name once the file is done. You can combine them: <span class="sf">evening+1080p+5mb.mp4</span></p>
-</section>
-
-<section class="rail safe" id="safe">
-  <div class="stx">
-    <h2><b>Changed your mind?</b> Rename it back.</h2>
-    <p>The original is kept. Put the old ending back, or press Undo, and you have exactly the file you started with.</p>
-    <dl class="facts">
-      <div><dt>Originals stay for 30 days</dt><dd>You can make that 7 or 90 days, or for ever.</dd></div>
-      <div><dt>Quality never drops twice</dt><dd>Convert a converted file again and {{name}} starts from the first original.</dd></div>
-      <div><dt>If something can’t work, nothing breaks</dt><dd>The file stays as it was, and you get one clear sentence.</dd></div>
-    </dl>
-  </div>
-  <div class="sst">
-    {{wall}}
-    <div class="mb" aria-hidden="true"><div class="r"><span class="sx lit">{{mark}}</span>{{status}}<span class="clock">Thu Dec 17&ensp;6:24&#8239;PM</span></div></div>
-    <div class="menu" id="menu">
-      <div class="row" data-old="holiday.heic"><img src="img/holiday-s.webp" width="44" height="44" alt=""><div><b>holiday.jpg</b><span>267 KB, now 187 KB</span></div><button type="button" aria-label="Undo holiday.jpg">Undo</button></div>
-      <div class="row" data-old="evening.mov"><img src="img/evening-s.webp" width="44" height="44" alt=""><div><b>evening.mp4</b><span>Repackaged, no quality lost</span></div><button type="button" aria-label="Undo evening.mp4">Undo</button></div>
-      <div class="row" data-old="lecture.mp3"><span class="snd">{{i.snd}}</span><div><b>lecture.m4a</b><span>382 KB, now 250 KB</span></div><button type="button" aria-label="Undo lecture.m4a">Undo</button></div>
-      <div class="mf" aria-hidden="true"><span>Pause</span><span>Settings</span><span>Quit</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="rail"><div class="sea">
-  <img src="img/lake.webp" width="2352" height="1300" alt="" loading="lazy">
-  <div><h2>Your files stay on your Mac.</h2><p>Converting happens right here, so your files are never uploaded.</p></div>
-</div></section>
-
-<section class="rail inst" id="install">
-  <h2><b>Installed in a minute.</b> The first start takes one extra click.</h2>
-  <div class="ig">
-    <ol>
-      <li><h3>Download and move</h3><p>Open the download and drag {{name}} into Applications.</p><a class="key" href="{{download}}">Download for Mac</a><p class="sm">Version {{version}}, {{size}}. Needs {{needs}}.</p></li>
-      <li><h3>Open it once</h3><p>macOS says it can’t check the app. That is expected: {{name}} is signed, but not notarised by Apple. Click Done.</p></li>
-      <li><h3>Choose Open Anyway</h3><p>In System Settings, go to Privacy &amp; Security and scroll down to Security. After that it opens like any other app.</p></li>
-      <li><h3>Allow your folders</h3><p>{{name}} watches Desktop, Downloads and Documents for new names. macOS asks you for each one.</p></li>
-    </ol>
-    <div class="set" aria-hidden="true">
-      <div class="sh"><span class="l"><i></i><i></i><i></i></span><b>Privacy &amp; Security</b></div>
-      <div class="sb"><p class="hh">Security</p>
-        <div class="card"><div class="ln"><span>Allow applications from</span><em>App Store &amp; Known Developers</em></div>
-        <div class="ln ask"><img src="icon.png" width="36" height="36" alt=""><span>“{{name}}” was blocked to protect your Mac.</span><u>Open Anyway</u></div></div>
-        <div class="card two"><div class="ln"><span>FileVault</span><em>On</em></div><div class="ln"><span>Lockdown Mode</span><em>Off</em></div></div>
-      </div>
-    </div>
-  </div>
+<section class="rail get" id="get">
+  <img src="icon.png" width="96" height="96" alt="">
+  <h2><b>{{name}}</b> for your Mac.</h2>
+  <a class="key" href="{{download}}">Download for Mac</a>
+  <p>Free and open source, for macOS 14 or later. <a href="https://github.com/KorelUyar/rewarp">Source on GitHub</a></p>
+  <p class="soft">Drag it to Applications. The <a href="#first">first start</a> takes one extra click. Your files never leave your Mac.</p>
 </section>
 
 <section class="rail faq" id="questions">
   <h2><b>Questions</b></h2>
   <div>
-    <details id="formats" open><summary>Which formats work?</summary><p><b>Pictures:</b> HEIC, JPG, PNG, WebP, BMP and more become JPG, PNG, WebP, HEIC, AVIF, TIFF, GIF, BMP, JPEG 2000, ICO, ICNS or PDF.</p><p><b>Video:</b> MOV and MP4 become each other (without quality loss when the codec fits), a GIF of up to 60 seconds, or just the sound. A GIF becomes an MP4.</p><p><b>Sound:</b> becomes MP3, M4A, WAV, AIFF, FLAC or CAF, from a sound file or from a video.</p><p><b>Documents:</b> a Word file (DOCX) becomes a PDF with its own layout: pictures, tables, headers and footers, footnotes, page size and links. Charts, SmartArt and WordArt don’t carry over. TXT, RTF, DOC, DOCX and ODT become each other. A PDF becomes JPG, PNG or text, scanned pages too.</p><p><b>Office files:</b> PowerPoint, Excel, Keynote, Pages and Numbers become a PDF of what Quick Look shows. CSV and XLSX become each other.</p><p><b>Markdown</b> becomes HTML, PDF or DOCX.</p><p><b>Text from pictures and recordings:</b> a picture becomes .txt, a recording or video becomes .txt, .srt or .vtt. <span class="sf">talk+de.srt</span> names the spoken language.</p><p><b>Translation:</b> put a language between name and ending, like <span class="sf">letter.en.docx</span> or <span class="sf">notes.de.txt</span>. Word, PowerPoint and Excel files keep their layout. It uses Apple’s on-device translation.</p><p><b>Folders:</b> rename a folder to <span class="sf">Scans.pdf</span> and its pictures and PDFs become one PDF. The folder itself stays as it was.</p></details>
+    <details id="formats"><summary>Which formats work?</summary><p><b>Pictures:</b> HEIC, JPG, PNG, WebP, BMP and more become JPG, PNG, WebP, HEIC, AVIF, TIFF, GIF, BMP, JPEG 2000, ICO, ICNS or PDF.</p><p><b>Video:</b> MOV and MP4 become each other (without quality loss when the codec fits), a GIF of up to 60 seconds, or just the sound. A GIF becomes an MP4.</p><p><b>Sound:</b> becomes MP3, M4A, WAV, AIFF, FLAC or CAF, from a sound file or from a video.</p><p><b>Documents:</b> a Word file (DOCX) becomes a PDF with its own layout: pictures, tables, headers and footers, footnotes, page size and links. Charts, SmartArt and WordArt don’t carry over. TXT, RTF, DOC, DOCX and ODT become each other. A PDF becomes JPG, PNG or text, scanned pages too.</p><p><b>Office files:</b> PowerPoint, Excel, Keynote, Pages and Numbers become a PDF of what Quick Look shows. CSV and XLSX become each other.</p><p><b>Markdown</b> becomes HTML, PDF or DOCX.</p><p><b>Text from pictures and recordings:</b> a picture becomes .txt, a recording or video becomes .txt, .srt or .vtt. <span class="sf">talk+de.srt</span> names the spoken language.</p><p><b>Translation:</b> put a language between name and ending, like <span class="sf">letter.en.docx</span> or <span class="sf">notes.de.txt</span>. Word, PowerPoint and Excel files keep their layout. It uses Apple’s on-device translation and needs macOS 26. It’s machine translation, so read it over before you send it.</p><p><b>Folders:</b> rename a folder to <span class="sf">Scans.pdf</span> and its pictures and PDFs become one PDF. The folder itself stays as it was.</p></details>
+    <details id="first"><summary>What happens at the first start?</summary><p>macOS says it can’t check the app. That is expected: {{name}} is signed, but not notarised by Apple. Click Done, then open System Settings, go to Privacy &amp; Security and choose Open Anyway. After that it opens like any other app.</p><p>{{name}} then asks which folders to watch, Desktop, Downloads or Documents, and macOS asks you once for each.</p></details>
+    <details><summary>Which wishes can I write into the name?</summary><p><span class="sf">+min</span> makes a file much smaller, <span class="sf">+5mb</span> keeps it under a size (kb, mb or gb), <span class="sf">+1080p</span> or <span class="sf">+4k</span> sets the size of a picture or video, <span class="sf">+nobg</span> cuts out what is in front, and <span class="sf">+nometa</span> takes out place, camera and date. They combine, like <span class="sf">evening+1080p+5mb.mp4</span>, and disappear from the name once the file is done.</p></details>
+    <details><summary>Can I get the original back?</summary><p>Yes. Put the old ending back, or press Undo, and you have exactly the file you started with. Originals stay for 30 days; you can make that 7 or 90 days, or for ever.</p></details>
     <details><summary>Can it make MP3 or WebP files?</summary><p>Yes. macOS can’t write either, so {{name}} brings two small open-source encoders, LAME and libwebp.</p></details>
     <details><summary>Does Finder still ask if I really want to change the ending?</summary><p>Normally yes. {{name}} has a switch in its settings that turns the question off.</p></details>
     <details><summary>Does Command-Z work?</summary><p>After a plain change of format, yes. After a wish like +min, use Undo in the panel or in the menu.</p></details>

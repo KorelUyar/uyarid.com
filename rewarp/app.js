@@ -179,7 +179,7 @@
   tabs.forEach((t, i) => { t.addEventListener("click", () => { touched = true; clearInterval(auto); wish(i); }); t.addEventListener("keydown", e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); touched = true; clearInterval(auto); wish((i + d + tabs.length) % tabs.length, true); }); });
 
   /* ---------- undo in the menu ---------- */
-  $("#menu").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const r = b.closest(".row"); $("b", r).textContent = r.dataset.old; $("div span", r).textContent = "Original is back"; r.classList.add("back"); });
+  $("#menu")?.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const r = b.closest(".row"); $("b", r).textContent = r.dataset.old; $("div span", r).textContent = "Original is back"; r.classList.add("back"); });
 
   /* ---------- translation: the name gets .de, then the page gets its twin ---------- */
   const ts = $("#tstage");
@@ -197,7 +197,7 @@
   $$(".mosaic article").forEach((a, i) => a.style.setProperty("--d", (i % 2) * 140 + "ms"));
   $$(".ig ol li").forEach((l, i) => l.style.setProperty("--k", i));
   $$(".faq details").forEach((d, i) => d.style.setProperty("--k", i));
-  const late = $$("h2.split, .mosaic article, .wgrid, .stx, .sst, .sea, .ig > *, .also > div, .faq details, .fst"); late.forEach(x => x.classList.add("late"));
+  const late = $$("h2.split, .mosaic article, .wgrid, .stx, .sst, .sea, .ig > *, .also > div, .faq details, .fst, .get > *"); late.forEach(x => x.classList.add("late"));
   const io = new IntersectionObserver(xs => xs.forEach(x => {
     if (!x.isIntersecting) return; io.unobserve(x.target); x.target.classList.add("in");
     if (x.target.play && !calm) setTimeout(x.target.play, 700);
