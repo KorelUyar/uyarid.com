@@ -19,7 +19,7 @@ header nav { display: flex; gap: 14px; } header nav a { font-weight: 600; font-s
 
 /* hero: one big icon, the name, one paragraph, one quiet link, a small two-line note, then the tilted window */
 .hero { text-align: center; overflow: hidden; padding-top: 50px; }
-.hero .icon { width: 210px; height: 210px; display: block; margin: 0 auto 2px; filter: drop-shadow(0 16px 22px rgb(20 40 90 / .26)) drop-shadow(0 2px 4px rgb(20 40 90 / .12)); }
+.hero .icon { width: 210px; height: 210px; display: block; margin: 0 auto 22px; filter: drop-shadow(0 16px 22px rgb(20 40 90 / .26)) drop-shadow(0 2px 4px rgb(20 40 90 / .12)); }
 .hero h1 { margin: 0; font-size: 52px; line-height: 1.1; font-weight: 700; letter-spacing: -.01em; color: var(--head); }
 .hero p.lead { max-width: 440px; margin: 30px auto 0; font-size: 24px; line-height: 30px; color: var(--text); }
 .hero .go { display: inline-flex; align-items: center; gap: 9px; margin-top: 20px; font-size: 24px; font-weight: 600; line-height: 30px; color: var(--link); padding: 8px 4px; }
