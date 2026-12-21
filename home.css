@@ -27,7 +27,7 @@ header nav { display: flex; gap: 14px; } header nav a { font-weight: 600; font-s
 .note { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; margin-top: 40px; color: var(--ink); font-size: 16px; line-height: 21px; }
 .note b { font-weight: 650; font-size: 18px; } .note span { color: var(--grey); }
 .note svg { width: 28px; height: 28px; margin-bottom: 4px; fill: var(--ink); }
-.stage { position: relative; margin-top: 56px; padding-bottom: 40px; padding: 0 max(20px, env(safe-area-inset-left)); }
+.stage { position: relative; margin-top: 88px; padding-bottom: 40px; padding: 0 max(20px, env(safe-area-inset-left)); }
 .stage img { display: block; width: min(100%, 52vw + 500px); margin: 0 auto; }
 
 /* section: one inline icon + heading, one paragraph, one link; ground changes per section (Things) */
