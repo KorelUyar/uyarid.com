@@ -28,7 +28,7 @@ header nav { display: flex; gap: 14px; } header nav a { font-weight: 600; font-s
 .note { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; margin-top: 60px; color: var(--ink); font-size: 16px; line-height: 21px; }
 .note b { font-weight: 650; font-size: 18px; } .note span { color: var(--grey); }
 .note svg { width: 34px; height: 34px; margin-bottom: 4px; fill: var(--ink); }
-.stage { position: relative; margin-top: 44px; padding-bottom: 40px; padding: 0 max(20px, env(safe-area-inset-left)); }
+.stage { position: relative; margin-top: 93px; padding-bottom: 40px; padding: 0 max(20px, env(safe-area-inset-left)); }
 .stage img { display: block; width: min(100%, 52vw + 500px); margin: 0 auto; border-radius: 18px; }
 
 /* section: one inline icon + heading, one paragraph, one link; ground changes per section (Things) */
@@ -54,7 +54,7 @@ header nav { display: flex; gap: 14px; } header nav a { font-weight: 600; font-s
   .hero { padding-top: 34px; } .hero .icon { width: 190px; height: 190px; margin-bottom: -12px; }
   .hero h1 { font-size: 40px; } .hero p.lead { font-size: 20px; line-height: 26px; margin-top: 22px; padding: 0 12px; } .hero .go { font-size: 20px; } .hero .go svg { width: 28px; height: 28px; }
   .note { margin-top: 36px; }
-  .stage { margin-top: 44px; } .stage img { display: block; width: min(100%, 52vw + 500px); margin: 0 auto; border-radius: 18px; }
+  .stage { margin-top: 225px; } .stage img { display: block; width: min(100%, 52vw + 500px); margin: 0 auto; border-radius: 18px; }
   .sec { padding: 80px 0 72px; } .sec h2 { font-size: 30px; line-height: 38px; } .sec h2 img { width: 52px; height: 52px; }
   .cards { grid-template-columns: 1fr 1fr; gap: 12px; } .card { padding: 20px 12px 16px; } .card .ic { width: 88px; height: 88px; }
 }
