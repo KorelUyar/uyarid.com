@@ -14,21 +14,21 @@ header { background: var(--ground); }
 header .col { height: 88px; display: flex; align-items: center; justify-content: space-between; max-width: 900px; padding: 0; margin: 0 max(20px, env(safe-area-inset-left)); box-shadow: 0 1px 0 rgba(38, 52, 74, .15); }
 @media (min-width: 941px) { header .col { margin: 0 auto; } }
 .brand { display: flex; align-items: center; gap: 7px; font-size: 17px; line-height: 18px; font-weight: 700; letter-spacing: -.01em; color: var(--quiet); padding: 7px 0; }
-.brand img { width: 20px; height: 20px; display: block; opacity: .74; }
+.brand img { width: 22px; height: 22px; display: block; opacity: .74; }
 header nav { display: flex; gap: 14px; } header nav a { font-weight: 600; font-size: 15px; line-height: 24px; color: var(--quiet); padding: 10px 4px; } header nav a:hover { color: var(--ink); }
 
 /* hero: one big icon, the name, one paragraph, one quiet link, a small two-line note, then the tilted window */
 .hero { text-align: center; overflow: hidden; padding-top: 50px; }
-.hero .icon { width: 210px; height: 210px; display: block; margin: 0 auto 2px; }
+.hero .icon { width: 210px; height: 210px; display: block; margin: 0 auto 2px; filter: drop-shadow(0 16px 22px rgb(20 40 90 / .26)) drop-shadow(0 2px 4px rgb(20 40 90 / .12)); }
 .hero h1 { margin: 0; font-size: 52px; line-height: 1.1; font-weight: 700; letter-spacing: -.01em; color: var(--head); }
 .hero p.lead { max-width: 440px; margin: 30px auto 0; font-size: 24px; line-height: 30px; color: var(--text); }
 .hero .go { display: inline-flex; align-items: center; gap: 9px; margin-top: 20px; font-size: 24px; font-weight: 600; line-height: 30px; color: var(--link); padding: 8px 4px; }
 .hero .go svg { width: 34px; height: 34px; }
 .hero .go:hover { color: var(--link); }
-.note { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; margin-top: 40px; color: var(--ink); font-size: 16px; line-height: 21px; }
+.note { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; margin-top: 60px; color: var(--ink); font-size: 16px; line-height: 21px; }
 .note b { font-weight: 650; font-size: 18px; } .note span { color: var(--grey); }
-.note svg { width: 28px; height: 28px; margin-bottom: 4px; fill: var(--ink); }
-.stage { position: relative; margin-top: 88px; padding-bottom: 40px; padding: 0 max(20px, env(safe-area-inset-left)); }
+.note svg { width: 34px; height: 34px; margin-bottom: 4px; fill: var(--ink); }
+.stage { position: relative; margin-top: 44px; padding-bottom: 40px; padding: 0 max(20px, env(safe-area-inset-left)); }
 .stage img { display: block; width: min(100%, 52vw + 500px); margin: 0 auto; border-radius: 18px; }
 
 /* section: one inline icon + heading, one paragraph, one link; ground changes per section (Things) */
