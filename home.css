@@ -18,17 +18,17 @@ header nav { display: flex; gap: 14px; } header nav a { font-weight: 600; font-s
 
 /* hero: one big icon, the name, one paragraph, one quiet link, a small two-line note, then the tilted window */
 .hero { text-align: center; overflow: hidden; padding-top: 50px; }
-.hero .icon { width: 232px; height: 232px; display: block; margin: 0 auto 4px; }
+.hero .icon { width: 210px; height: 210px; display: block; margin: 0 auto 2px; }
 .hero h1 { margin: 0; font-size: 52px; line-height: 1.1; font-weight: 700; letter-spacing: -.01em; color: var(--head); }
-.hero p.lead { max-width: 440px; margin: 44px auto 0; font-size: 24px; line-height: 30px; color: var(--text); }
+.hero p.lead { max-width: 440px; margin: 30px auto 0; font-size: 24px; line-height: 30px; color: var(--text); }
 .hero .go { display: inline-flex; align-items: center; gap: 9px; margin-top: 20px; font-size: 24px; line-height: 30px; color: var(--link); padding: 8px 4px; }
 .hero .go svg { width: 34px; height: 34px; }
 .hero .go:hover { color: var(--link); }
-.note { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; line-height: 21px; margin-top: 56px; color: var(--ink); font-size: 15px; line-height: 18px; }
-.note b { font-weight: 600; font-size: 16px; } .note span { color: var(--grey); }
-.note svg { width: 22px; height: 22px; margin-bottom: 4px; fill: var(--ink); }
-.stage { position: relative; height: 600px; margin-top: 40px; perspective: 3000px; }
-.stage img { position: absolute; left: 50%; top: 60px; width: 1890px; max-width: none; margin-left: -310px; top: 210px; border-radius: 22px;
+.note { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; margin-top: 30px; color: var(--ink); font-size: 16px; line-height: 21px; }
+.note b { font-weight: 650; font-size: 18px; } .note span { color: var(--grey); }
+.note svg { width: 28px; height: 28px; margin-bottom: 4px; fill: var(--ink); }
+.stage { position: relative; height: 640px; margin-top: 0; perspective: 3000px; }
+.stage img { position: absolute; left: 50%; top: 60px; width: 1560px; max-width: none; margin-left: -520px; top: 180px; border-radius: 22px;
   transform: rotateX(30deg) rotateY(-4deg) rotateZ(-11deg); transform-origin: 0 0;
   box-shadow: -50px 70px 90px -30px rgb(30 40 60 / .2), 0 0 0 1px rgb(30 40 60 / .05); }
 
