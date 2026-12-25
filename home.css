@@ -8,13 +8,13 @@ a { color: inherit; }
 .logo { display: flex; align-items: center; gap: 10px; font: 700 20px/1 Jakarta, system-ui; text-decoration: none; } .logo i { width: 26px; height: 26px; border-radius: 8px; background: var(--ink); display: grid; place-items: center; } .logo i::after { content: ""; width: 9px; height: 9px; border-radius: 3px; background: var(--bg); }
 .top nav { display: flex; gap: 8px; } .top nav a { text-decoration: none; color: var(--two); font-weight: 500; padding: 12px 8px; } .top nav a:hover { color: var(--ink); }
 
-/* hero: the six icons as tiles (Raycast store) */
+/* hero: the icons as tiles (Raycast store); --n in a row, they shrink with the window */
 .hero { text-align: center; padding: 56px 20px 96px; }
 .tiles { position: relative; height: 250px; max-width: 1100px; margin: 0 auto; }
-.tile { position: absolute; left: calc(50% + var(--x)); top: var(--y); width: 144px; height: 144px; margin-left: -72px; border-radius: 33px; display: block; overflow: hidden; box-shadow: 0 24px 40px -18px rgb(20 30 60 / .38), 0 2px 6px rgb(20 30 60 / .08);
+.tile { --step: min(172px, 1148px / var(--n), (100vw - 48px) / var(--n)); --t: min(144px, var(--step) - 18px); position: absolute; left: calc(50% + var(--at) * var(--step) - var(--t) / 2); top: var(--y); width: var(--t); height: var(--t); border-radius: calc(var(--t) * .23); display: block; overflow: hidden; box-shadow: 0 24px 40px -18px rgb(20 30 60 / .38), 0 2px 6px rgb(20 30 60 / .08);
   transform: translate(var(--dx), var(--dy)) scale(.86); opacity: 0; transition: transform 1.6s var(--out), opacity .9s ease; transition-delay: var(--d); }
 .tile img { width: 100%; height: 100%; display: block; transform: scale(1.25); } .tile.rw img { transform: scale(1.23); }
-.tile::after { content: ""; position: absolute; inset: 0; border-radius: 33px; background: linear-gradient(160deg, rgb(255 255 255 / .28), transparent 42%); pointer-events: none; }
+.tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(160deg, rgb(255 255 255 / .28), transparent 42%); pointer-events: none; }
 .in .tile { transform: none; opacity: 1; }
 .in .tile:hover { transform: translateY(-8px); transition-delay: 0s; transition-duration: .35s; }
 .tile:focus-visible { outline: 3px solid #0a66f0; outline-offset: 6px; }
@@ -58,7 +58,7 @@ a { color: inherit; }
 .js .reveal.on { opacity: 1; transform: none; }
 footer { text-align: center; color: var(--two); font-size: 15px; padding: 80px 20px 60px; }
 @media (max-width: 860px) {
-  .tiles { height: 250px; } .tile { width: 96px; height: 96px; margin-left: -48px; border-radius: 22px; } .tile::after { border-radius: 22px; }
+  .tiles { height: 250px; } .tile { --step: min(112px, (100vw - 32px) / var(--n)); --t: min(96px, var(--step) - 12px); }
   .panel { padding: 56px 18px 30px; border-radius: 30px; } .app { padding: 0 10px; }
   .app h2 { font-size: 38px; } .app .line { font-size: 18px; }
   .feats { grid-template-columns: 1fr; gap: 10px; margin-top: 40px; }

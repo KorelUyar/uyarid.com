@@ -2,7 +2,9 @@ const GH = 'https://github.com/KorelUyar/';
 const APPLE = '<svg viewBox="0 0 170 170" aria-hidden="true"><path d="M150.4 130.3c-2.4 5.5-5.2 10.6-8.5 15.3-4.5 6.4-8.1 10.8-10.9 13.3-4.4 4-9 6-14 6.2-3.6 0-7.9-1-12.9-3.1-5-2.1-9.7-3.1-13.9-3.1-4.4 0-9.2 1-14.3 3.1-5.1 2.1-9.3 3.2-12.4 3.3-4.8.2-9.5-1.9-14.2-6.3-3-2.6-6.8-7.1-11.3-13.5-4.8-6.8-8.8-14.7-11.900-23.7C23.5 112 21.8 102.6 21.8 93.5c0-10.4 2.2-19.4 6.7-26.9 3.5-6 8.2-10.8 14.1-14.2 5.9-3.5 12.2-5.3 19.1-5.4 3.8 0 8.7 1.2 14.8 3.5 6.1 2.3 10 3.4 11.7 3.4 1.3 0 5.6-1.3 12.9-4 6.9-2.5 12.8-3.5 17.6-3.100 13 1.1 22.8 6.2 29.3 15.5-11.6 7.1-17.4 16.900-17.3 29.6.1 9.9 3.7 18.1 10.7 24.6 3.2 3 6.8 5.4 10.7 7.1-.9 2.5-1.8 4.9-2.7 7.2zM120.6 7.4c0 7.8-2.8 15-8.5 21.7-6.8 7.9-15 12.5-23.9 11.8-.1-.9-.2-1.9-.2-3 0-7.4 3.2-15.4 9-21.9 2.9-3.3 6.5-6 10.9-8.2 4.4-2.2 8.6-3.4 12.5-3.6.1 1.1.2 2.1.2 3.2z"/></svg>';
 const WIN = '<svg viewBox="0 0 88 88" aria-hidden="true"><path d="M0 12.4 35.7 7.5v34.5H0zM40 6.9 87.3 0v41.6H40zM0 45.7h35.7v34.6L0 75.3zM40 46.2h47.3V88L40 81.3z"/></svg>';
 const fn = (a, b, c = '') => `<span class="fn">${a}<em>${b}</em>${c}</span>`;
-// One list. Swap an icon path here when the new icons are picked.
+// SeeSwitch keeps its version and address in seeswitch/config.json; scripts/build-site.mjs writes them into the next line.
+const SEESWITCH = { version: '', size: '', download: '' };
+// One list. Swap an icon path here when the new icons are picked. An app without a download address is not shown.
 const APPS = [
   { id: 'rewarp', name: 'Rewarp', icon: 'assets/home/rewarp.png', rw: true, ver: '0.1.7', size: '10.7 MB', wash: '#e8f0fd', acc: '#0a66f0',
     line: 'Rename a file in Finder, and it really becomes that file.',
@@ -12,6 +14,14 @@ const APPS = [
       [`<span class="fn">Scans<s>to</s>Scans<em>.pdf</em></span>`, 'A folder becomes one PDF', 'Its pictures and PDFs, in Finder’s order.'],
       [`<span class="fn">holiday<em>.heic</em></span>`, 'Undo by renaming back', 'Changed your mind? The original comes back.'] ],
     shots: ['s/rw-translate.webp', { video: 's/rw-finder.mp4', poster: 's/rw-finder.webp' }, 's/rw-folder.webp'], pos: [-60, 40, 0] },
+  { id: 'seeswitch', name: 'SeeSwitch', icon: 'assets/home/seeswitch.png', ver: SEESWITCH.version, size: SEESWITCH.size, wash: '#eff6df', acc: '#006a52',
+    line: 'Press ⌘Tab and see your windows before you switch.',
+    mac: SEESWITCH.download, page: 'https://seeswitch.uyarid.com', src: false,
+    feats: [
+      ['<span class="fn">⌘<em>Tab</em></span>', 'Windows, not only icons', 'Let go of ⌘ on the window you want.'],
+      ['<div class="mini"><div><b>Thumbnails</b><span>above the row</span></div><div><b>Full size</b><span>where it is</span></div></div>', 'Three previews', 'Or icons only, as in Apple’s switcher.'],
+      ['<div class="fld"><small>While you hold ⌘</small><span>lake</span></div>', 'Type to search', 'A few letters, and only what fits is left.'] ],
+    shots: ['s/seeswitch-icons.webp', 's/seeswitch-thumbnails.webp', 's/seeswitch-full.webp'], pos: [-50, 50, 60] },
   { id: 'roomy', name: 'Roomy', icon: 'assets/home/roomy.webp', ver: '0.4.3', size: '7.4 MB', wash: '#e6f2fc', acc: '#2a8ff7',
     line: 'See how your computer is doing, what fills its disk and what should not be on it.',
     mac: GH + 'roomy/releases/download/v0.4.3/Roomy-macOS.dmg', win: GH + 'roomy/releases/download/v0.4.3/Roomy-Windows-Setup.exe',
@@ -36,11 +46,11 @@ const APPS = [
       ['<span class="fn">Vacation 2026 <em>18 GB</em></span>', 'Any size', 'Whole folders, many gigabytes, straight to the other device.'],
       ['<div class="mini"><div><b>Lena\u2019s MacBook</b><span>friend</span></div><div><b>home-server</b><span>yours</span></div></div>', 'To friends too', 'Send to anyone on your tailnet, with a short note.'],
       ['<div class="upd"><b>Tailbolt 2.4 is available</b><span>Update</span></div>', 'Updates itself', 'It checks GitHub once a day and offers the update in the menu.'] ], shots: ['s/tailbolt-send-1-light.webp', 's/tailbolt-receive-1-light.webp', 's/tailbolt-menu-1-light.webp'], pos: [40, -30, 300] },
-];
+].filter(a => a.mac);
 APPS.forEach(a => a.feats.forEach(f => f[0] = f[0].replace('APPLEMARK', APPLE).replace('WINMARK', WIN)));
 const small = matchMedia('(max-width: 860px)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.getElementById('tiles').innerHTML = APPS.map((a, i) => { const [dx, dy, d] = a.pos, x = small ? (i % 3 - 1) * 112 : (i - 2.5) * 172, y = small ? Math.floor(i / 3) * 118 + (i % 3 === 1 ? 0 : 14) : [44, 14, 0, 0, 14, 44][i];
-  return `<a class="tile${a.rw ? ' rw' : ''}" href="#${a.id}" aria-label="${a.name}" data-v="--x:${x}px;--y:${y}px;--dx:${dx}px;--dy:${dy}px;--d:${d}ms"><img src="${a.icon}" alt=""></a>`; }).join('');
+document.getElementById('tiles').innerHTML = APPS.map((a, i) => { const [dx, dy, d] = a.pos, n = APPS.length, row = small ? Math.ceil(n / 2) : n, k = i % row, last = small && i >= row ? n - row : row, off = Math.abs(k - (last - 1) / 2), y = small ? Math.floor(i / row) * 118 + Math.round(off * off * 5) : Math.round(off * off * 5.6);
+  return `<a class="tile${a.rw ? ' rw' : ''}" href="#${a.id}" aria-label="${a.name}" data-v="--at:${k - (last - 1) / 2};--n:${row};--y:${y}px;--dx:${dx}px;--dy:${dy}px;--d:${d}ms"><img src="${a.icon}" alt=""></a>`; }).join('');
 const shot = (a, s, i) => typeof s === 'string' ? `<img src="assets/home/${s}" alt="${a.name} screen ${i + 1}" loading="lazy" class="reveal" data-v="--dd:${i * .12}s">`
   : `<video class="reveal" data-v="--dd:${i * .12}s" src="assets/home/${s.video}" poster="assets/home/${s.poster}" muted playsinline preload="none" aria-label="${a.name} at work"></video>`;
 document.getElementById('apps').innerHTML = APPS.map(a => `<section class="app" id="${a.id}" data-v="--wash:${a.wash};--acc:${a.acc}"><div class="panel">
@@ -48,7 +58,7 @@ document.getElementById('apps').innerHTML = APPS.map(a => `<section class="app" 
   <div class="acts"><a class="dl" href="${a.mac}">${APPLE}Download</a>${a.win ? `<a class="dl soft" href="${a.win}">${WIN}Download</a>` : ''}</div></div>
   ${a.feats.length ? `<div class="feats">${a.feats.map(([g, t, s], i) => `<div class="feat reveal" data-v="--dd:${i * .1}s"><div class="gl">${g}</div><b>${t}</b><span>${s}</span></div>`).join('')}</div>` : ''}
   <div class="shots${a.rw ? ' rw' : ''}">${a.shots.map((s, i) => shot(a, s, i)).join('')}</div>
-  <p class="facts">Version ${a.ver}, ${a.size}. <a href="${GH + a.id}">Source on GitHub</a>${a.page ? `. <a href="${a.page}">More about ${a.name}</a>` : ''}</p>
+  <p class="facts">Version ${a.ver}${a.size ? `, ${a.size}` : ""}${a.src === false ? '' : `. <a href="${GH + a.id}">Source on GitHub</a>`}${a.page ? `. <a href="${a.page}">More about ${a.name}</a>` : ''}</p>
 </div></section>`).join('');
 document.querySelectorAll('[data-v]').forEach(n => n.dataset.v.split(';').forEach(d => { const k = d.indexOf(':'); n.style.setProperty(d.slice(0, k).trim(), d.slice(k + 1).trim()); }));
 requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById('hero').classList.add('in')));

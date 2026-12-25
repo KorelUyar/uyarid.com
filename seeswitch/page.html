@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>{{t.title}}</title>
+<meta name="description" content="{{t.about}}">
+<link rel="alternate" hreflang="en" href="{{toEnglish}}">
+<link rel="alternate" hreflang="de" href="{{toGerman}}">
+<link rel="icon" href="{{root}}icon.png">
+<link rel="preload" href="{{root}}figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{root}}style.css?v={{v}}">
+</head>
+<body>
+<a class="skip" href="#main">{{t.skip}}</a>
+<header class="rail top">
+  <a class="brand" href="#main">{{icon.34}}{{name}}</a>
+  <nav aria-label="{{t.nav}}"><a class="wide" href="#previews">{{t.navPreviews}}</a><a class="wide" href="#questions">{{t.navQuestions}}</a><a href="{{otherHref}}" hreflang="{{otherLang}}" lang="{{otherLang}}">{{otherName}}</a><a href="#get">{{t.navGet}}</a></nav>
+</header>
+
+<main id="main">
+<section class="rail hero">
+  <div class="htop">
+    <div><h1>{{t.h1}}</h1><p class="lede">{{t.lede}}</p></div>
+    <div class="cta"><a class="key" href="{{download}}">{{t.get}}</a><p>{{t.free}}</p></div>
+  </div>
+
+  <!-- The desktop here is drawn, after the measures of the app (Sources/SwitchUI/Look.swift and Layout.swift). It is a toy to try, not a recording. -->
+  <div class="stage" id="stage" data-img="{{root}}img/" data-v="{{v}}">
+    <div class="screen" id="screen">
+      <img class="wallp" src="{{root}}img/wall.webp" width="2352" height="1300" alt="">
+      <div class="mb" aria-hidden="true"><b id="front">{{t.appNotes}}</b><div class="menus">{{menus}}</div><div class="r">{{status}}<span class="clock">{{t.clock}}</span></div></div>
+      <div class="wins" id="wins" aria-hidden="true"></div>
+      <div class="over" id="over" aria-hidden="true"></div>
+      <noscript>{{still.thumbs}}</noscript>
+    </div>
+    <div class="deck" id="deck" role="group" aria-label="{{t.deck}}">
+      <div class="keys">
+        <button type="button" class="cap" id="cmd" aria-pressed="false" aria-label="{{t.cmdLabel}}"><i class="sf">⌘</i><span>command</span></button>
+        <button type="button" class="cap" id="tab" aria-label="{{t.tabLabel}}"><i class="sf">⇥</i><span>tab</span></button>
+      </div>
+      <p class="say" id="say" role="status" data-now="{{t.sayNow}}" data-open="{{t.sayOpen}}" data-done="{{t.sayDone}}" data-turn="{{t.sayTurn}}" data-esc="{{t.sayEsc}}" data-start="{{t.sayStart}}">{{t.sayStart}}</p>
+      <p class="tip" id="tip">{{t.keyTip}}</p>
+      <p class="ear" id="ear" aria-live="polite"></p>
+    </div>
+    <div hidden id="names" data-desktop="{{t.desktop}}" data-notes="{{t.appNotes}}" data-photos="{{t.appPhotos}}"></div>
+  </div>
+</section>
+
+<section class="rail prev" id="previews">
+  <h2>{{t.h2previews}}</h2>
+  <div class="bar">
+    <div class="tabs" role="tablist" aria-label="{{t.previews}}">
+      <button type="button" role="tab" id="t-none" aria-controls="p-none" aria-selected="false" tabindex="-1">{{t.pNone}}</button>
+      <button type="button" role="tab" id="t-thumbs" aria-controls="p-thumbs" aria-selected="true">{{t.pThumbs}}</button>
+      <button type="button" role="tab" id="t-full" aria-controls="p-full" aria-selected="false" tabindex="-1">{{t.pFull}}</button>
+    </div>
+  </div>
+  <!-- RECORDING: previews-none.mp4, previews-thumbnails.mp4, previews-full.mp4 (+ -dark), 1512×982 points at 2x, 4 to 6 s each, muted, plays once:
+       the same desk as in the picture; ⌘Tab opens, Tab goes on twice, letting go switches. Until then the stills of the real interface. -->
+  <div class="shots" id="shots">
+    <div role="tabpanel" id="p-none" aria-labelledby="t-none">{{still.none}}<p class="one">{{t.pNoneText}}</p></div>
+    <div role="tabpanel" id="p-thumbs" aria-labelledby="t-thumbs" class="on">{{still.thumbs}}<p class="one">{{t.pThumbsText}}</p></div>
+    <div role="tabpanel" id="p-full" aria-labelledby="t-full">{{still.full}}<p class="one">{{t.pFullText}}</p></div>
+  </div>
+</section>
+
+<section class="rail more" id="more">
+  <h2>{{t.h2more}}</h2>
+  <div class="mosaic">
+    <article class="wide"><div class="vis">{{still.desktops}}</div><h3>{{t.deskHead}}</h3><p>{{t.deskText}}</p></article>
+    <!-- RECORDING: search.mp4 (+ -dark), 600×470 points at 2x, 4 s, muted, plays once: ⌘ held, «lake» is typed, two windows are left. -->
+    <article><div class="vis">{{still.search}}</div><h3>{{t.findHead}}</h3><p>{{t.findText}}</p></article>
+    <!-- RECORDING: close.mp4 (+ -dark), 600×470 points at 2x, 4 s, muted, plays once: the pointer clicks the cross, the picture leaves, the next one takes its place. -->
+    <article><div class="vis">{{still.deeds}}</div><h3>{{t.deedHead}}</h3><p>{{t.deedText}}</p></article>
+  </div>
+  <p class="one">{{t.moreLine}}</p>
+</section>
+
+<section class="rail safe" id="privacy">
+  <div class="stx">
+    <h2>{{t.h2private}}</h2>
+    <p>{{t.privateText}}</p>
+    <dl class="facts">
+      <div><dt>{{t.permKeys}}</dt><dd>{{t.permKeysText}}</dd></div>
+      <div><dt>{{t.permPics}}</dt><dd>{{t.permPicsText}}</dd></div>
+      <div><dt>{{t.permPass}}</dt><dd>{{t.permPassText}}</dd></div>
+    </dl>
+  </div>
+  <div class="vis tall">{{still.private}}</div>
+</section>
+
+<section class="rail get" id="get">
+  {{icon.96}}
+  <h2>{{t.h2get}}</h2>
+  <a class="key" href="{{download}}">{{t.get}}</a>
+  <p>{{t.getText}}</p>
+  <p class="soft">{{t.getSoft}}</p>
+</section>
+
+<section class="rail faq" id="questions">
+  <h2>{{t.h2faq}}</h2>
+  <div>
+    <details id="first"><summary>{{t.q1}}</summary>{{t.a1}}</details>
+    <details><summary>{{t.q2}}</summary>{{t.a2}}</details>
+    <details><summary>{{t.q3}}</summary>{{t.a3}}</details>
+    <details><summary>{{t.q4}}</summary>{{t.a4}}</details>
+    <details><summary>{{t.q5}}</summary>{{t.a5}}</details>
+    <details><summary>{{t.q6}}</summary>{{t.a6}}</details>
+    <details><summary>{{t.q7}}</summary>{{t.a7}}</details>
+  </div>
+</section>
+</main>
+
+<footer class="rail">
+  <p>{{t.made}}</p>
+  <p>{{t.drawn}} {{t.photos}}: <a href="https://unsplash.com/photos/QbDkhVZ80To">davide ragusa</a>, <a href="https://unsplash.com/photos/SlGVAKyP20U">Dillon McIntosh</a>, <a href="https://unsplash.com/photos/7oS_26cb1Wo">Griffin Keller</a>, <a href="https://unsplash.com/photos/gkT4FfgHO5o">Paul Jarvis</a>, <a href="https://unsplash.com/photos/cKYgt4K0g5w">Paula Borowska</a>, <a href="https://unsplash.com/photos/ZJsseAxEcqM">Justin Leibow</a>, <a href="https://unsplash.com/photos/4M-5WBrG5-c">Nick West</a>. {{t.marks}}</p>
+</footer>
+<script src="{{root}}app.js?v={{v}}"></script>
+</body>
+</html>

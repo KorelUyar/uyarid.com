@@ -49,10 +49,21 @@ page = page.replaceAll("__V__", version);
 // empties whatever it is pointed at is one typo away from a bad day.
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, "index.html"), page);
-for (const name of ["home.css", "home.js", "home-boot.js", "style.css", "boot.js", "render.js", "app.js", "data.json"]) fs.copyFileSync(path.join(root, name), path.join(out, name));
+for (const name of ["home.css", "home-boot.js", "style.css", "boot.js", "render.js", "app.js", "data.json"]) fs.copyFileSync(path.join(root, name), path.join(out, name));
 fs.cpSync(path.join(root, "assets"), path.join(out, "assets"), { recursive: true });
 
 // The Rewarp page has its own folder and fills itself in (its name lives in rewarp/config.json).
 execFileSync(process.execPath, [path.join(root, "rewarp/build.mjs"), path.join(out, "rewarp"), version], { stdio: "inherit" });
+
+// SeeSwitch the same way (name, version and address live in seeswitch/config.json), in English and German.
+// Without a download address it stays out completely, page and card, so that no button leads nowhere. PREVIEW=1 shows both.
+const see = JSON.parse(read("seeswitch/config.json"));
+const download = see.download || (process.env.PREVIEW ? "#no-download-yet" : "");
+const empty = "const SEESWITCH = { version: '', size: '', download: '' };";
+const home = read("home.js");
+if (!home.includes(empty)) throw new Error("home.js: no place for SeeSwitch");
+fs.writeFileSync(path.join(out, "home.js"), home.replace(empty, `const SEESWITCH = ${JSON.stringify({ version: see.version, size: see.size, download })};`));
+if (download) execFileSync(process.execPath, [path.join(root, "seeswitch/build.mjs"), path.join(out, "seeswitch"), version], { stdio: "inherit" });
+else console.warn("SeeSwitch left out: seeswitch/config.json has no download address yet.");
 
 console.log(`${out}: ${data.repos.length} repositories, index.html ${Math.round(page.length / 1024)} KB`);
