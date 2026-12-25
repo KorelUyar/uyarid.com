@@ -61,7 +61,7 @@ export default {
   findText: ["Keep holding and type a few letters.", "Halte weiter und tippe ein paar Buchstaben."],
   findAlt: ["After typing «lake», the two windows that match are left", "Nach dem Tippen von «lake» bleiben die zwei passenden Fenster"],
   deedHead: ["Close, minimise, hide or quit", "Schliessen, minimieren, ausblenden, beenden"],
-  deedText: ["Click the buttons on the picture, or press Q to quit and H to hide.", "Klicke auf die Knöpfe im Bild, oder drücke Q zum Beenden und H zum Ausblenden."],
+  deedText: [`Click the buttons on the picture. Or hold ${c("⌥")} as well: W closes, M minimises, Q quits, H hides.`, `Klicke auf die Knöpfe im Bild. Oder halte auch ${c("⌥")}: W schliesst, M minimiert, Q beendet, H blendet aus.`],
   deedAlt: ["The chosen picture with two small buttons, close and minimise", "Das gewählte Bild mit zwei kleinen Knöpfen, Schliessen und Minimieren"],
   moreLine: [`Arrow keys, digits and the mouse work too. ${c("⇧")} goes backwards, Esc closes it.`, `Pfeiltasten, Ziffern und die Maus gehen auch. ${c("⇧")} geht rückwärts, Esc schliesst.`],
 
