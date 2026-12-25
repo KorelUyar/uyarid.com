@@ -12,13 +12,12 @@
   // Invented windows, the same ones as in the stills. Size in points, place as a part of the desktop (wide, phone).
   const WINS = {
     notes: { app: "notes", w: 780, h: 560, title: "Packing list", at: [.235, .42], sm: [.40, .30] },
-    walks: { app: "safari", w: 940, h: 720, title: "Five walks along the lake", at: [.70, .50], sm: [.55, .56] },
-    places: { app: "safari", w: 1080, h: 680, title: "Places near the lake", at: [.50, .40], sm: [.44, .40] },
-    mail: { app: "mail", w: 1100, h: 680, title: "Inbox", at: [.745, .62], sm: [.56, .74] },
-    photos: { app: "photos", w: 960, h: 640, title: "Summer", at: [.33, .60], sm: [.46, .80] },
-    coast: { app: "safari", w: 940, h: 720, title: "The coast from above", at: [.45, .56], sm: null },
+    walks: { app: "safari", w: 940, h: 720, title: "Five walks along the lake", at: [.69, .52], sm: [.55, .56] },
+    places: { app: "safari", w: 1080, h: 680, title: "Places near the lake", at: [.47, .40], sm: [.44, .40] },
+    mail: { app: "mail", w: 1100, h: 680, title: "Inbox", at: [.72, .50], sm: [.56, .74] },
+    photos: { app: "photos", w: 960, h: 640, title: "Summer", at: [.31, .64], sm: [.46, .80] },
   };
-  const FIRST = ["notes", "walks", "places", "mail", "photos", "coast"];
+  const FIRST = ["notes", "walks", "places", "mail", "photos"];
   let mine = false, order = [...FIRST], W = 0, H = 0, small = false, open = false, tiles = [], sel = null;
   const file = n => `${stage.dataset.img}${n}.webp?v=${stage.dataset.v}`, pic = id => file(`w-${id}-${night.matches ? "dark" : "light"}`);
   const put = (n, x, y, w, h) => { const s = n.style; s.left = x + "px"; s.top = y + "px"; if (w != null) s.width = w + "px"; if (h != null) s.height = h + "px"; };
@@ -27,13 +26,13 @@
   // The windows on the desktop
   const wins = {};
   for (const id of FIRST) { const n = el("div", "win"); n.append(image(pic(id))); winBox.append(n); wins[id] = n; }
-  const here = () => order.filter(id => !small || WINS[id].sm);
+  const here = () => order;
   function frame(id) {
-    const w = WINS[id], k = Math.min((small ? .92 : .54) * W / 1176, .8 * (H - 32) / 720), ww = w.w * k, hh = w.h * k, [cx, cy] = small ? w.sm : w.at;
+    const w = WINS[id], k = Math.min((small ? .92 : .5) * W / 1176, .8 * (H - 32) / 720), ww = w.w * k, hh = w.h * k, [cx, cy] = small ? w.sm : w.at;
     return { x: clamp(cx * W - ww / 2, 10, W - ww - 10), y: clamp(32 + cy * (H - 32) - hh / 2, 42, H - hh - 14), w: ww, h: hh, r: 16 * k };
   }
   function drawWins() {
-    for (const id of FIRST) { const n = wins[id], on = !small || WINS[id].sm; n.hidden = !on; if (!on) continue; const f = frame(id); put(n, f.x, f.y, f.w, f.h); n.style.borderRadius = f.r + "px"; n.style.zIndex = 20 - order.indexOf(id); }
+    for (const id of FIRST) { const n = wins[id], f = frame(id); put(n, f.x, f.y, f.w, f.h); n.style.borderRadius = f.r + "px"; n.style.zIndex = 20 - order.indexOf(id); }
     front.textContent = APPS[WINS[here()[0]].app];
   }
 
@@ -74,7 +73,7 @@
     put(nodes.mini, left + m.side, top + m.top + (m.b - m.miniH) / 2, mw, m.miniH); nodes.mini.style.borderRadius = round(m.b * .125) + "px";
     const q = mw / W;
     for (const id in nodes.minis) { const f = frame(id), n = nodes.minis[id]; put(n, f.x * q, f.y * m.miniH / H, f.w * q, f.h * q); n.style.zIndex = id === sel ? 30 : 20 - order.indexOf(id); }
-    const label = mw + 2 * m.side >= names.desktop.length * 7 + 20; nodes.place.textContent = label ? names.desktop : names.desktop.replace(/\D/g, "");
+    const label = mw + 2 * m.side >= names.desktop.length * 7 + 20; nodes.place.hidden = !label;
     put(nodes.place, left + m.side - 16, top + m.top + m.name, mw + 32);
     tiles.forEach((t, i) => {
       const n = nodes.tiles[t.app], x = left + m.side + mw + m.gap + i * m.pitch, y = top + m.top, on = t === tile;
@@ -166,7 +165,7 @@
   }, { threshold: .3 }).observe(stage);
 
   /* ---------- the three previews ---------- */
-  const tabs = $$(".tabs [role=tab]"), bar = $(".tabs"); let at = 1, chosen = false;
+  const tabs = $$(".tabs [role=tab]"), bar = $(".tabs"); let at = 2, chosen = false;
   function pick(i, focus) {
     at = i; tabs.forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; $("#" + t.getAttribute("aria-controls")).classList.toggle("on", k === i); });
     bar.style.setProperty("--x", tabs[i].offsetLeft + "px"); bar.style.setProperty("--w", tabs[i].offsetWidth + "px"); if (focus) tabs[i].focus();
@@ -175,13 +174,17 @@
     t.addEventListener("click", () => { chosen = true; pick(i); });
     t.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: tabs.length - 1 - i }[e.key]; if (d == null) return; e.preventDefault(); chosen = true; pick((i + d + tabs.length) % tabs.length, true); });
   });
-  pick(1); new ResizeObserver(() => pick(at)).observe(bar); document.fonts?.ready.then(() => pick(at));
+  pick(2); new ResizeObserver(() => pick(at)).observe(bar); document.fonts?.ready.then(() => pick(at));
   // Shown once, one after the other, when the section is reached.
   if (!calm.matches) new IntersectionObserver(([x], o) => {
     if (!x.isIntersecting) return; o.disconnect(); if (chosen) return;
     $$("#shots img").forEach(i => { i.loading = "eager"; });
     [[0, 500], [1, 2700], [2, 5300]].forEach(([i, ms]) => setTimeout(() => { if (!chosen) pick(i); }, ms));
   }, { threshold: .45 }).observe($("#shots"));
+
+  // A link to the first start opens the answer too.
+  const first = $("#first"), unfold = () => { first.open = true; };
+  $$('a[href="#first"]').forEach(a => a.addEventListener("click", unfold)); if (location.hash === "#first") unfold();
 
   /* ---------- things arrive once, when they are reached ---------- */
   $$(".faq details").forEach((d, i) => d.style.setProperty("--k", i)); $$(".mosaic article").forEach((a, i) => a.style.setProperty("--k", i));

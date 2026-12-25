@@ -55,16 +55,16 @@
   <div class="bar">
     <div class="tabs" role="tablist" aria-label="{{t.previews}}">
       <button type="button" role="tab" id="t-none" aria-controls="p-none" aria-selected="false" tabindex="-1">{{t.pNone}}</button>
-      <button type="button" role="tab" id="t-thumbs" aria-controls="p-thumbs" aria-selected="true">{{t.pThumbs}}</button>
-      <button type="button" role="tab" id="t-full" aria-controls="p-full" aria-selected="false" tabindex="-1">{{t.pFull}}</button>
+      <button type="button" role="tab" id="t-thumbs" aria-controls="p-thumbs" aria-selected="false" tabindex="-1">{{t.pThumbs}}</button>
+      <button type="button" role="tab" id="t-full" aria-controls="p-full" aria-selected="true">{{t.pFull}}</button>
     </div>
   </div>
   <!-- RECORDING: previews-none.mp4, previews-thumbnails.mp4, previews-full.mp4 (+ -dark), 1512×982 points at 2x, 4 to 6 s each, muted, plays once:
        the same desk as in the picture; ⌘Tab opens, Tab goes on twice, letting go switches. Until then the stills of the real interface. -->
   <div class="shots" id="shots">
     <div role="tabpanel" id="p-none" aria-labelledby="t-none">{{still.none}}<p class="one">{{t.pNoneText}}</p></div>
-    <div role="tabpanel" id="p-thumbs" aria-labelledby="t-thumbs" class="on">{{still.thumbs}}<p class="one">{{t.pThumbsText}}</p></div>
-    <div role="tabpanel" id="p-full" aria-labelledby="t-full">{{still.full}}<p class="one">{{t.pFullText}}</p></div>
+    <div role="tabpanel" id="p-thumbs" aria-labelledby="t-thumbs">{{still.thumbs}}<p class="one">{{t.pThumbsText}}</p></div>
+    <div role="tabpanel" id="p-full" aria-labelledby="t-full" class="on">{{still.full}}<p class="one">{{t.pFullText}}</p></div>
   </div>
 </section>
 
@@ -84,10 +84,11 @@
   <div class="stx">
     <h2>{{t.h2private}}</h2>
     <p>{{t.privateText}}</p>
+    <p>{{t.passText}}</p>
+    <h3>{{t.permHead}}</h3>
     <dl class="facts">
       <div><dt>{{t.permKeys}}</dt><dd>{{t.permKeysText}}</dd></div>
       <div><dt>{{t.permPics}}</dt><dd>{{t.permPicsText}}</dd></div>
-      <div><dt>{{t.permPass}}</dt><dd>{{t.permPassText}}</dd></div>
     </dl>
   </div>
   <div class="vis tall">{{still.private}}</div>
