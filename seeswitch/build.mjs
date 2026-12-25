@@ -45,6 +45,7 @@ for (const [n, lang] of ["en", "de"].entries()) {
     .replace(/(="[^"]*)\{\{t\.(\w+)\}\}/g, (_, a, k) => a + plain(t(k))).replace(/\{\{t\.(\w+)\}\}/g, (_, k) => t(k));
   for (const [k, x] of Object.entries(fill)) html = html.replaceAll(`{{${k}}}`, x);
   const left = html.match(/\{\{[^}]*\}\}/); if (left) throw new Error("not filled: " + left[0]);
+  html = html.replace(/[ \t]*<!--[\s\S]*?-->\n?/g, "");   // notes to ourselves stay here
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), html);
   console.log(`${dir} ${Math.round(html.length / 1024)} KB`);
