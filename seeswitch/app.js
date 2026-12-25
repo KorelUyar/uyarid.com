@@ -164,15 +164,63 @@
     if (x.isIntersecting && !played) demo(); else if (!x.isIntersecting && played && held !== "demo") { run++; rest(); o.disconnect(); }
   }, { threshold: .3 }).observe(stage);
 
+  /* ---------- films over the stills ---------- */
+  // build.mjs writes data-film only where the files are there. The still is the picture before and after, and wherever no film may play:
+  // with Reduce Motion or Save-Data, and on a phone in the three previews, whose stills stand upright there while the films lie down.
+  const thrift = matchMedia("(prefers-reduced-data: reduce)"), phone = matchMedia("(max-width: 620px)");
+  const KINDS = { "av1.mp4": 'video/mp4; codecs="av01.0.12M.08"', mp4: "video/mp4" };
+  const ICONS = '<svg class="r" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 7.2 5.4 5.4A6.5 6.5 0 1 1 3.5 10M3.6 3.2v4h4"/></svg><svg class="s" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="2" fill="currentColor"/></svg>';
+  function film(box) {
+    const upright = !!box.closest("#shots"), button = el("button", "again"); let video = null, broken = false, end = () => {};
+    const may = () => !broken && !calm.matches && !thrift.matches && !navigator.connection?.saveData && !(upright && phone.matches);
+    const runs = on => { box.classList.toggle("runs", on); button.setAttribute("aria-label", on ? names.stop : names.again); if (!on) end(); };
+    const offer = () => { if (!button.isConnected) box.append(button); };
+    // Takes the film away and ends its download; the still is what is left.
+    function drop() { const v = video; video = null; if (v) { v.pause(); v.remove(); v.replaceChildren(); v.load(); } runs(false); if (!may()) button.remove(); }
+    // Fetched here and not before: when it is to play for the first time.
+    function load() {
+      const v = video = el("video"), fail = () => { if (v === video) { broken = true; drop(); } };
+      v.muted = v.playsInline = v.disablePictureInPicture = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true"); v.preload = "auto";
+      for (const x of box.dataset.formats.split(" ")) { const s = el("source"); s.src = `${box.dataset.film}-${night.matches ? "dark" : "light"}.${x}?v=${stage.dataset.v}`; s.type = KINDS[x]; v.append(s); }
+      v.lastChild.addEventListener("error", fail); v.addEventListener("error", fail);
+      v.addEventListener("playing", () => { if (v === video && !v.paused) { runs(true); offer(); } });
+      v.addEventListener("ended", () => { if (v === video) runs(false); });
+      box.append(v);
+    }
+    const stop = () => { video?.pause(); runs(false); };
+    // Resolves when the film has ended, was stopped or can't play. A browser that refuses to start it by itself leaves the button.
+    function play() {
+      if (!may()) return Promise.resolve();
+      end(); if (!video) load(); const v = video; v.currentTime = 0;
+      return new Promise(ok => { end = ok; v.play().catch(e => { if (v === video && e.name === "NotAllowedError") offer(); ok(); }); });
+    }
+    button.type = "button"; button.innerHTML = ICONS; runs(false);
+    button.addEventListener("click", () => { if (box.classList.contains("runs")) stop(); else play(); });
+    return { box, may, play, stop, drop };
+  }
+  const films = $$(".film").map(film);
+  for (const m of [night, calm, phone, thrift]) m.addEventListener("change", () => films.forEach(f => f.drop()));
+  // The two small ones play when they are reached, one after the other and never side by side.
+  let turn = Promise.resolve();
+  films.filter(f => f.box.closest(".mosaic")).forEach(f => {
+    let near = false, done = false;
+    new IntersectionObserver(([x]) => {
+      near = x.intersectionRatio >= .6; if (!x.isIntersecting) f.stop();
+      if (near && !done) turn = turn.then(() => { if (near && !done) { done = true; return f.play(); } });
+    }, { threshold: [0, .6] }).observe(f.box);
+  });
+
   /* ---------- the three previews ---------- */
   const tabs = $$(".tabs [role=tab]"), bar = $(".tabs"); let at = 2, chosen = false;
   function pick(i, focus) {
     at = i; tabs.forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; $("#" + t.getAttribute("aria-controls")).classList.toggle("on", k === i); });
     bar.style.setProperty("--x", tabs[i].offsetLeft + "px"); bar.style.setProperty("--w", tabs[i].offsetWidth + "px"); if (focus) tabs[i].focus();
   }
+  const reel = tabs.map(t => films.find(f => f.box.parentNode.id === t.getAttribute("aria-controls")));
+  const roll = () => { reel.forEach((f, i) => { if (i !== at) f?.stop(); }); reel[at]?.play(); };
   tabs.forEach((t, i) => {
-    t.addEventListener("click", () => { chosen = true; pick(i); });
-    t.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: tabs.length - 1 - i }[e.key]; if (d == null) return; e.preventDefault(); chosen = true; pick((i + d + tabs.length) % tabs.length, true); });
+    t.addEventListener("click", () => { chosen = true; pick(i); roll(); });
+    t.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: tabs.length - 1 - i }[e.key]; if (d == null) return; e.preventDefault(); chosen = true; pick((i + d + tabs.length) % tabs.length, true); roll(); });
   });
   pick(2); new ResizeObserver(() => pick(at)).observe(bar); document.fonts?.ready.then(() => pick(at));
   // The pictures are fetched before the section is reached and painted together with their panel, so that no empty one is shown.
@@ -181,9 +229,10 @@
     stills.forEach(i => { i.loading = "eager"; i.decoding = "sync"; });
     Promise.all(stills.map(i => i.decode().catch(() => {}))).then(ok);
   }, { rootMargin: "900px" }).observe($("#shots")));
-  // Shown once, one after the other, when the section is reached and the pictures are there.
+  // When the section is reached, the film of the chosen preview plays once. Without films the stills are shown once, one after the other.
   if (!calm.matches) new IntersectionObserver(([x], o) => {
-    if (!x.isIntersecting) return; o.disconnect();
+    if (!x.isIntersecting) return; o.disconnect(); if (chosen) return;
+    if (reel.some(f => f?.may())) { reel[at]?.play(); return; }
     ready.then(() => [[0, 500], [1, 2700], [2, 5300]].forEach(([i, ms]) => setTimeout(() => { if (!chosen) pick(i); }, ms)));
   }, { threshold: .45 }).observe($("#shots"));
 

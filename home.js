@@ -19,7 +19,7 @@ const APPS = [
     mac: SEESWITCH.download, page: 'https://seeswitch.uyarid.com', src: false,
     feats: [
       ['<span class="fn">⌘<em>Tab</em></span>', 'Windows, not only icons', 'Let go of ⌘ on the window you want.'],
-      ['<div class="mini"><div><b>Thumbnails</b><span>above the row</span></div><div><b>Full size</b><span>where it is</span></div></div>', 'Three previews', 'Or icons only, as in Apple’s switcher.'],
+      ['<div class="mini"><div><b>Pictures</b><span>above the row</span></div><div><b>Full size</b><span>where it is</span></div></div>', 'Three previews', 'Or icons only, as in Apple’s switcher.'],
       ['<div class="fld"><small>While you hold ⌘</small><span>lake</span></div>', 'Type to search', 'A few letters, and only what fits is left.'] ],
     shots: ['s/seeswitch-icons.webp', 's/seeswitch-thumbnails.webp', 's/seeswitch-full.webp'], pos: [-50, 50, 60] },
   { id: 'roomy', name: 'Roomy', icon: 'assets/home/roomy.webp', ver: '0.4.3', size: '7.4 MB', wash: '#e6f2fc', acc: '#2a8ff7',

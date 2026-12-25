@@ -22,6 +22,11 @@ if (!conf.download) console.warn("SeeSwitch: PREVIEW, the download button leads 
 // A still of the real interface: a wide one, one for phones, each by day and by night. Sizes in points.
 const STILLS = { none: [1512, 982, "pNoneAlt", 1], thumbs: [1512, 982, "pThumbsAlt", 1], full: [1512, 982, "pFullAlt", 1], desktops: [1176, 348, "deskAlt", 1], search: [600, 470, "findAlt"], deeds: [600, 470, "deedAlt"], private: [600, 470, "privateAlt"] };
 
+// The films over these stills, made by film.sh. One counts only when it is there by day and by night, and always as mp4 (H.264), which every browser plays.
+// Until then the markup is the still alone, and nothing asks for a file that isn't there.
+const FILMS = { none: "previews-none", thumbs: "previews-thumbnails", full: "previews-full", search: "search", deeds: "close" }, MODES = ["light", "dark"];
+const formats = f => { const has = ["av1.mp4", "mp4"].filter(x => MODES.every(d => fs.existsSync(path.join(here, "film", `${f}-${d}.${x}`)))); return has.includes("mp4") ? has : []; };
+
 for (const [n, lang] of ["en", "de"].entries()) {
   const root = n ? "../" : "", dir = n ? path.join(out, lang) : out;
   const t = k => { const x = words[k]?.[n]; if (!x) throw new Error(`words.mjs: ${k} has no ${lang}`); return x; };
@@ -31,11 +36,12 @@ for (const [n, lang] of ["en", "de"].entries()) {
     return `<picture>${phone ? `<source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="${src("s-", "dark")}"><source media="(max-width: 620px)" srcset="${src("s-", "light")}">` : ""}`
       + `<source media="(prefers-color-scheme: dark)" srcset="${src("", "dark")}"><img src="${src("", "light")}" width="${w}" height="${h}" alt="${plain(t(alt))}" loading="lazy" decoding="async"></picture>`;
   };
+  const film = (_, k) => { const f = FILMS[k], can = formats(f); return can.length ? `<div class="film" data-film="${root}film/${f}" data-formats="${can.join(" ")}">${still(_, k)}</div>` : still(_, k); };
   // The icon stands in icon.png and icon-dark.png only (256 px): a new icon is two new files.
   const icon = (_, s) => `<picture><source media="(prefers-color-scheme: dark)" srcset="${root}icon-dark.png?v={{v}}"><img src="${root}icon.png?v={{v}}" width="${s}" height="${s}" alt=""></picture>`;
   const fill = { ...conf, lang, root, v, download: conf.download || "#no-download-yet", status: read("status.svg").trim(), menus: t("menus").split(",").map(x => `<span>${x}</span>`).join(""),
     toEnglish: n ? "../" : "./", toGerman: n ? "./" : "de/", otherHref: n ? "../" : "de/", otherLang: n ? "en" : "de", otherName: n ? "English" : "Deutsch" };
-  let html = read("page.html").replace(/\{\{still\.(\w+)\}\}/g, still).replace(/\{\{icon\.(\d+)\}\}/g, icon)
+  let html = read("page.html").replace(/\{\{film\.(\w+)\}\}/g, film).replace(/\{\{still\.(\w+)\}\}/g, still).replace(/\{\{icon\.(\d+)\}\}/g, icon)
     .replace(/(="[^"]*)\{\{t\.(\w+)\}\}/g, (_, a, k) => a + plain(t(k))).replace(/\{\{t\.(\w+)\}\}/g, (_, k) => t(k));
   for (const [k, x] of Object.entries(fill)) html = html.replaceAll(`{{${k}}}`, x);
   const left = html.match(/\{\{[^}]*\}\}/); if (left) throw new Error("not filled: " + left[0]);
@@ -45,3 +51,7 @@ for (const [n, lang] of ["en", "de"].entries()) {
 }
 for (const f of ["style.css", "app.js", "figtree.woff2", "icon.png", "icon-dark.png"]) fs.copyFileSync(path.join(here, f), path.join(out, f));
 fs.cpSync(path.join(here, "img"), path.join(out, "img"), { recursive: true });
+const ready = Object.values(FILMS).filter(f => formats(f).length);
+if (ready.length) fs.mkdirSync(path.join(out, "film"), { recursive: true });
+for (const f of ready) for (const x of formats(f)) for (const d of MODES) fs.copyFileSync(path.join(here, "film", `${f}-${d}.${x}`), path.join(out, "film", `${f}-${d}.${x}`));
+console.log(`SeeSwitch films: ${ready.join(", ") || "none yet, the stills stand there"}`);

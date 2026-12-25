@@ -67,6 +67,12 @@ h3 { font-size: 21px; line-height: 1.25; font-weight: 640; letter-spacing: -.015
 html:not(.js) .shots > div { grid-area: auto; opacity: 1; visibility: visible; margin-bottom: 32px; } html:not(.js) :is(.tabs, .keys) { display: none; }
 .one { margin-top: 20px; font-size: 18px; color: var(--soft); max-width: 60ch; text-wrap: pretty; }
 
+/* A film lies over its still and fades away again when it has ended. */
+.film { position: relative; } .shots .film { border-radius: 26px; overflow: hidden; }
+.film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s; } .film.runs video { opacity: 1; }
+.again { position: absolute; right: 14px; bottom: 14px; width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; background: #16191dcc; color: #fff; transition: background .15s; } .again:hover { background: #16191d; } .again:focus-visible { outline-color: #fff; outline-offset: -6px; border-radius: 22px; }
+.again svg { grid-area: 1 / 1; } .film.runs .r, .film:not(.runs) .s { display: none; }
+
 /* ---------- what else ---------- */
 .more { padding-top: 152px; } .mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 24px; margin-top: 44px; } .mosaic .wide { grid-column: 1 / -1; }
 .vis { border-radius: 24px; overflow: hidden; background: var(--pale); } .vis img { width: 100%; } .mosaic h3 { margin-top: 18px; } .mosaic p { margin-top: 3px; font-size: 17px; color: var(--soft); max-width: 60ch; text-wrap: pretty; } .more .one { margin-top: 40px; }
@@ -99,7 +105,7 @@ footer { margin-top: 120px; padding: 34px 0 48px; border-top: 1px solid var(--li
   .hero { display: flex; flex-direction: column; } .htop { display: contents; } .stage { order: 1; } .cta { order: 2; margin-top: 22px; }
   .stage { margin-top: 24px; border-radius: 22px; } .screen { height: clamp(340px, 100svh - 436px, 430px); } .mb .clock { display: none; } .pane { border-radius: 22px; }
   .deck { flex-direction: column-reverse; gap: 12px; padding: 14px 14px 16px; } .keys { width: 100%; } .cap { flex: 1; min-width: 0; height: 64px; }
-  .tabs { display: flex; } .tabs button { flex: 1 1 auto; padding: 0 8px; font-size: 16px; } .shots img { aspect-ratio: 620 / 760; border-radius: 22px; }
+  .tabs { display: flex; } .tabs button { flex: 1 1 auto; padding: 0 8px; font-size: 16px; } .shots img { aspect-ratio: 620 / 760; border-radius: 22px; } .shots .film { border-radius: 22px; }
   .mosaic { grid-template-columns: 1fr; gap: 36px; } .vis { border-radius: 20px; } .one { font-size: 17px; }
 }
 @media (max-width: 360px) { .brand { font-size: 20px; gap: 8px; } .top nav a { font-size: 16px; padding: 0 7px; } .top nav { margin-right: -7px; } .tabs button { font-size: 15px; padding: 0 4px; } }

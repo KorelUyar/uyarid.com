@@ -40,14 +40,17 @@ export default {
   h2previews: ["<b>Three previews.</b> Pick yours.", "<b>Drei Vorschauen.</b> Wähle deine."],
   previews: ["Preview", "Vorschau"],
   pNone: ["Icons only", "Nur Symbole"],
-  pThumbs: ["Thumbnails", "Miniaturen"],
+  pThumbs: ["Pictures", "Bilder"],
   pFull: ["Full size", "Volle Grösse"],
   pNoneText: ["Only the icons, as in Apple’s switcher.", "Nur die Symbole, wie bei Apple."],
   pThumbsText: [`All windows of the app you chose. Tab goes to the next app, ${c("↓")} to its next window.`, `Alle Fenster der gewählten App. Tab geht zur nächsten App, ${c("↓")} zu ihrem nächsten Fenster.`],
   pFullText: ["The window at full size, right where it is.", "Das Fenster in voller Grösse, genau dort, wo es ist."],
   pNoneAlt: ["The switcher with icons only, in the middle of the desktop", "Der Umschalter nur mit Symbolen, in der Mitte des Schreibtischs"],
-  pThumbsAlt: ["Three Safari windows as thumbnails above the row of apps", "Drei Safari-Fenster als Miniaturen über der Reihe der Apps"],
+  pThumbsAlt: ["Three Safari windows as pictures above the row of apps", "Drei Safari-Fenster als Bilder über der Reihe der Apps"],
   pFullAlt: ["The chosen Safari window at full size in its place, everything else dimmed", "Das gewählte Safari-Fenster in voller Grösse an seinem Platz, alles andere abgedunkelt"],
+
+  filmAgain: ["Play again", "Nochmals abspielen"],
+  filmStop: ["Stop", "Anhalten"],
 
   // What else it can do
   h2more: [`<b>Do more</b> while you hold ${c("⌘")}.`, `<b>Mach mehr,</b> während du ${c("⌘")} hältst.`],

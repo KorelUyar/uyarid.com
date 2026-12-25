@@ -46,7 +46,7 @@
       <p class="tip" id="tip">{{t.keyTip}}</p>
       <p class="ear" id="ear" aria-live="polite"></p>
     </div>
-    <div hidden id="names" data-desktop="{{t.desktop}}" data-notes="{{t.appNotes}}" data-photos="{{t.appPhotos}}"></div>
+    <div hidden id="names" data-desktop="{{t.desktop}}" data-notes="{{t.appNotes}}" data-photos="{{t.appPhotos}}" data-again="{{t.filmAgain}}" data-stop="{{t.filmStop}}"></div>
   </div>
 </section>
 
@@ -59,12 +59,12 @@
       <button type="button" role="tab" id="t-full" aria-controls="p-full" aria-selected="true">{{t.pFull}}</button>
     </div>
   </div>
-  <!-- RECORDING: previews-none.mp4, previews-thumbnails.mp4, previews-full.mp4 (+ -dark), 1512×982 points at 2x, 4 to 6 s each, muted, plays once:
-       the same desk as in the picture; ⌘Tab opens, Tab goes on twice, letting go switches. Until then the stills of the real interface. -->
+  <!-- RECORDING: previews-none, previews-thumbnails, previews-full, each -light and -dark, 3024×1964, about 5 s, one desktop:
+       ⌘Tab opens, Tab goes on twice, letting go switches. The still stands there alone until film.sh has put the film into film/. -->
   <div class="shots" id="shots">
-    <div role="tabpanel" id="p-none" aria-labelledby="t-none">{{still.none}}<p class="one">{{t.pNoneText}}</p></div>
-    <div role="tabpanel" id="p-thumbs" aria-labelledby="t-thumbs">{{still.thumbs}}<p class="one">{{t.pThumbsText}}</p></div>
-    <div role="tabpanel" id="p-full" aria-labelledby="t-full" class="on">{{still.full}}<p class="one">{{t.pFullText}}</p></div>
+    <div role="tabpanel" id="p-none" aria-labelledby="t-none">{{film.none}}<p class="one">{{t.pNoneText}}</p></div>
+    <div role="tabpanel" id="p-thumbs" aria-labelledby="t-thumbs">{{film.thumbs}}<p class="one">{{t.pThumbsText}}</p></div>
+    <div role="tabpanel" id="p-full" aria-labelledby="t-full" class="on">{{film.full}}<p class="one">{{t.pFullText}}</p></div>
   </div>
 </section>
 
@@ -72,10 +72,10 @@
   <h2>{{t.h2more}}</h2>
   <div class="mosaic">
     <article class="wide"><div class="vis">{{still.desktops}}</div><h3>{{t.deskHead}}</h3><p>{{t.deskText}}</p></article>
-    <!-- RECORDING: search.mp4 (+ -dark), 600×470 points at 2x, 4 s, muted, plays once: ⌘ held, «lake» is typed, two windows are left. -->
-    <article><div class="vis">{{still.search}}</div><h3>{{t.findHead}}</h3><p>{{t.findText}}</p></article>
-    <!-- RECORDING: close.mp4 (+ -dark), 600×470 points at 2x, 4 s, muted, plays once: the pointer clicks the cross, the picture leaves, the next one takes its place. -->
-    <article><div class="vis">{{still.deeds}}</div><h3>{{t.deedHead}}</h3><p>{{t.deedText}}</p></article>
+    <!-- RECORDING: search-light, search-dark, 2000×1566, about 5 s: ⌘ held, «lake» is typed, only what fits is left. -->
+    <article><div class="vis">{{film.search}}</div><h3>{{t.findHead}}</h3><p>{{t.findText}}</p></article>
+    <!-- RECORDING: close-light, close-dark, 2000×1566, about 5 s: the pointer clicks the cross, the picture leaves, the next one takes its place. -->
+    <article><div class="vis">{{film.deeds}}</div><h3>{{t.deedHead}}</h3><p>{{t.deedText}}</p></article>
   </div>
   <p class="one">{{t.moreLine}}</p>
 </section>
