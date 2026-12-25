@@ -175,11 +175,16 @@
     t.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: tabs.length - 1 - i }[e.key]; if (d == null) return; e.preventDefault(); chosen = true; pick((i + d + tabs.length) % tabs.length, true); });
   });
   pick(2); new ResizeObserver(() => pick(at)).observe(bar); document.fonts?.ready.then(() => pick(at));
-  // Shown once, one after the other, when the section is reached.
+  // The pictures are fetched before the section is reached and painted together with their panel, so that no empty one is shown.
+  const stills = $$("#shots img"), ready = new Promise(ok => new IntersectionObserver(([x], o) => {
+    if (!x.isIntersecting) return; o.disconnect();
+    stills.forEach(i => { i.loading = "eager"; i.decoding = "sync"; });
+    Promise.all(stills.map(i => i.decode().catch(() => {}))).then(ok);
+  }, { rootMargin: "900px" }).observe($("#shots")));
+  // Shown once, one after the other, when the section is reached and the pictures are there.
   if (!calm.matches) new IntersectionObserver(([x], o) => {
-    if (!x.isIntersecting) return; o.disconnect(); if (chosen) return;
-    $$("#shots img").forEach(i => { i.loading = "eager"; });
-    [[0, 500], [1, 2700], [2, 5300]].forEach(([i, ms]) => setTimeout(() => { if (!chosen) pick(i); }, ms));
+    if (!x.isIntersecting) return; o.disconnect();
+    ready.then(() => [[0, 500], [1, 2700], [2, 5300]].forEach(([i, ms]) => setTimeout(() => { if (!chosen) pick(i); }, ms)));
   }, { threshold: .45 }).observe($("#shots"));
 
   // A link to the first start opens the answer too.
