@@ -72,6 +72,8 @@ export default {
   permKeysText: [`So that ${c("⌘")}Tab reaches SeeSwitch. This one alone is enough for the icons.`, `Damit ${c("⌘")}Tab bei SeeSwitch ankommt. Für die Symbole reicht sie allein.`],
   permPics: ["Screen Recording", "Bildschirmaufnahme"],
   permPicsText: ["So that you see your windows.", "Damit du deine Fenster siehst."],
+  permSeen: [`With both, SeeSwitch sees your windows with their titles, and the keys you press. It reacts only while you hold ${c("⌘")}. None of it is saved, and none of it leaves your Mac. The code isn’t public.`,
+    `Mit beiden sieht SeeSwitch deine Fenster mit ihren Titeln und die Tasten, die du drückst. Es reagiert nur, solange du ${c("⌘")} hältst. Nichts davon wird gespeichert, und nichts verlässt deinen Mac. Der Code ist nicht öffentlich.`],
   permHead: ["macOS asks for two permissions", "macOS fragt nach zwei Erlaubnissen"],
   passText: ["Password managers never show a picture. You can add other apps.", "Passwortmanager zeigen nie ein Bild. Du kannst weitere Apps hinzufügen."],
   privateAlt: ["The Passwords app in the switcher: its icon and the word Private instead of a picture", "Die App Passwörter im Umschalter: ihr Symbol und das Wort Private statt eines Bildes"],
