@@ -63,7 +63,9 @@ const empty = "const SEESWITCH = { version: '', size: '', download: '' };";
 const home = read("home.js");
 if (!home.includes(empty)) throw new Error("home.js: no place for SeeSwitch");
 fs.writeFileSync(path.join(out, "home.js"), home.replace(empty, `const SEESWITCH = ${JSON.stringify({ version: see.version, size: see.size, download })};`));
-if (download) execFileSync(process.execPath, [path.join(root, "seeswitch/build.mjs"), path.join(out, "seeswitch"), version], { stdio: "inherit" });
-else console.warn("SeeSwitch left out: seeswitch/config.json has no download address yet.");
+if (download) {
+  execFileSync(process.execPath, [path.join(root, "seeswitch/build.mjs"), path.join(out, "seeswitch"), version], { stdio: "inherit" });
+  fs.writeFileSync(path.join(out, "index.html"), page.replace("Rewarp, Roomy, ", "Rewarp, SeeSwitch, Roomy, "));
+} else console.warn("SeeSwitch left out: seeswitch/config.json has no download address yet.");
 
 console.log(`${out}: ${data.repos.length} repositories, index.html ${Math.round(page.length / 1024)} KB`);

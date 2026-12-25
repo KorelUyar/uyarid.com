@@ -10,7 +10,7 @@ export default {
   nav: ["Page", "Seite"],
   navPreviews: ["Previews", "Vorschau"],
   navQuestions: ["Questions", "Fragen"],
-  navGet: ["Download", "Laden"],
+  navGet: ["Download", "Download"],
 
   // Hero
   h1: ["<b>See your windows</b> before you switch.", "<b>Sieh deine Fenster,</b> bevor du wechselst."],
@@ -84,8 +84,8 @@ export default {
   a1: [`<p>macOS says it can’t check the app. That is expected: SeeSwitch is signed, but Apple hasn’t notarised it.</p><p>Click Done. Then open System Settings, go to Privacy &amp; Security, scroll down to Security and click Open Anyway. The button stays there for about an hour. macOS asks for your password once, and after that SeeSwitch opens like any other app.</p>`,
     `<p>macOS sagt, dass es die App nicht prüfen kann. Das ist normal: SeeSwitch ist signiert, aber nicht von Apple notarisiert.</p><p>Klicke auf «Fertig». Öffne dann die Systemeinstellungen, geh zu «Datenschutz &amp; Sicherheit», scrolle zu «Sicherheit» und klicke auf «Dennoch öffnen». Der Knopf bleibt etwa eine Stunde dort. macOS fragt einmal nach deinem Passwort, danach öffnet sich SeeSwitch wie jede andere App.</p>`],
   q2: ["Do I have to allow Screen Recording?", "Muss ich die Bildschirmaufnahme erlauben?"],
-  a2: [`<p>No. macOS counts every picture of a window as a screen recording, so SeeSwitch needs it for the previews. Without it you get the icons, and everything else works from there.</p>`,
-    `<p>Nein. Für macOS ist jedes Bild eines Fensters eine Bildschirmaufnahme, darum braucht SeeSwitch sie für die Vorschau. Ohne sie siehst du die Symbole.</p>`],
+  a2: [`<p>No. macOS counts every picture of a window as a screen recording, so SeeSwitch needs it for the previews. Without it you see the icons, as in Apple’s switcher.</p>`,
+    `<p>Nein. Für macOS ist jedes Bild eines Fensters eine Bildschirmaufnahme, darum braucht SeeSwitch sie für die Vorschau. Ohne sie siehst du die Symbole, wie bei Apple.</p>`],
   q3: ["Does it go online?", "Geht es ins Internet?"],
   a3: ["<p>Only to look for updates. There is no account and no tracking.</p>", "<p>Nur, um nach Updates zu schauen. Es gibt kein Konto und kein Tracking.</p>"],
   q4: ["What if SeeSwitch quits or crashes?", "Was, wenn SeeSwitch beendet wird oder abstürzt?"],

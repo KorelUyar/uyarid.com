@@ -20,7 +20,7 @@ if (!conf.download && !process.env.PREVIEW) { console.error("SeeSwitch: config.j
 if (!conf.download) console.warn("SeeSwitch: PREVIEW, the download button leads nowhere yet.");
 
 // A still of the real interface: a wide one, one for phones, each by day and by night. Sizes in points.
-const STILLS = { none: [1512, 982, "pNoneAlt", 1], thumbs: [1512, 982, "pThumbsAlt", 1], full: [1512, 982, "pFullAlt", 1], desktops: [1176, 340, "deskAlt", 1], search: [600, 470, "findAlt"], deeds: [600, 470, "deedAlt"], private: [600, 470, "privateAlt"] };
+const STILLS = { none: [1512, 982, "pNoneAlt", 1], thumbs: [1512, 982, "pThumbsAlt", 1], full: [1512, 982, "pFullAlt", 1], desktops: [1176, 348, "deskAlt", 1], search: [600, 470, "findAlt"], deeds: [600, 470, "deedAlt"], private: [600, 470, "privateAlt"] };
 
 for (const [n, lang] of ["en", "de"].entries()) {
   const root = n ? "../" : "", dir = n ? path.join(out, lang) : out;

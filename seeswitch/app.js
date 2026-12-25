@@ -62,9 +62,9 @@
     const wide = m => 2 * m.side + round(m.miniH * aspect) + m.gap + tiles.length * m.pitch - (m.pitch - m.b);
     const m = [56, 52, 48, 44, 40, 36, 32, 28].map(measure).find(x => wide(x) <= room) || measure(28), rw = wide(m), mw = round(m.miniH * aspect);
     // Pictures: the chosen one large, the others of the same app beside it.
-    const pad = small ? 12 : 18, gap = small ? 12 : 18, foot = 37, tallest = clamp(H - 32 - m.high - 10 - foot - pad - 28, 96, 270), inner = room - 2 * pad;
+    const pad = small ? 12 : 18, gap = small ? 12 : 18, foot = 37, tallest = clamp(H - 32 - m.high - 10 - foot - pad - (small ? 24 : 44), 96, 260), inner = room - 2 * pad;
     const size = (id, h) => { const w = WINS[id], k = Math.min(h * 1.75 / w.w, h / w.h); return [round(w.w * k), round(w.h * k)]; };
-    let h = tallest, big, beside, all;
+    let h = tallest, big, beside, all; nodes.worst = inner;
     for (; h > 60; h -= 4) { big = size(sel, h); beside = tile.wins.map(id => id === sel ? big : size(id, h * .74)); all = beside.reduce((s, x) => s + x[0], 0) + gap * (tile.wins.length - 1); const worst = Math.max(...tile.wins.map(id => size(id, h)[0] + tile.wins.filter(x => x !== id).reduce((s, x) => s + size(x, h * .74)[0], 0))) + gap * (tile.wins.length - 1); if (worst <= inner) { all = Math.max(all, 0); nodes.worst = worst; break; } }
     const tall = Math.max(...tile.wins.map(id => size(id, h)[1])), paneW = Math.max(nodes.worst, 160) + 2 * pad, paneH = pad + tall + foot;
     // The row stands where it stands, whatever app is chosen: nothing jumps under a finger.
@@ -74,7 +74,7 @@
     put(nodes.mini, left + m.side, top + m.top + (m.b - m.miniH) / 2, mw, m.miniH); nodes.mini.style.borderRadius = round(m.b * .125) + "px";
     const q = mw / W;
     for (const id in nodes.minis) { const f = frame(id), n = nodes.minis[id]; put(n, f.x * q, f.y * m.miniH / H, f.w * q, f.h * q); n.style.zIndex = id === sel ? 30 : 20 - order.indexOf(id); }
-    const label = m.b >= 48; nodes.place.textContent = label ? names.desktop : names.desktop.replace(/\D/g, "");
+    const label = mw + 2 * m.side >= names.desktop.length * 7 + 20; nodes.place.textContent = label ? names.desktop : names.desktop.replace(/\D/g, "");
     put(nodes.place, left + m.side - 16, top + m.top + m.name, mw + 32);
     tiles.forEach((t, i) => {
       const n = nodes.tiles[t.app], x = left + m.side + mw + m.gap + i * m.pitch, y = top + m.top, on = t === tile;
@@ -85,11 +85,12 @@
       nodes.name.textContent = APPS[t.app]; put(nodes.name, x + m.b / 2, y + m.name);
     });
     let x = round(mid - all / 2);
-    for (const id in nodes.pics) if (!tile.wins.includes(id)) { const p = nodes.pics[id]; delete nodes.pics[id]; p.classList.add("gone"); p.title.classList.add("gone"); setTimeout(() => { p.remove(); p.title.remove(); }, moving ? 120 : 0); }
+    for (const id in nodes.pics) if (!tile.wins.includes(id)) { const p = nodes.pics[id]; delete nodes.pics[id]; p.classList.add("gone"); p.under.classList.add("gone"); setTimeout(() => { p.remove(); p.under.remove(); }, moving ? 120 : 0); }
     tile.wins.forEach((id, i) => {
       let p = nodes.pics[id]; const [w, hh] = beside[i], on = id === sel;
-      if (!p) { p = nodes.pics[id] = el("div", "pic" + (moving ? " new" : "")); p.append(image(pic(id))); p.dataset.win = id; p.title = el("div", "title" + (moving ? " new" : ""), WINS[id].title); over.append(p, p.title); }
-      put(p, x, top - 10 - foot - hh, w, hh); p.classList.toggle("on", on && tile.wins.length > 1); p.title.classList.toggle("on", on); put(p.title, x - 4, top - 10 - foot + 6, w + 8);
+      if (!p) { p = nodes.pics[id] = el("div", "pic" + (moving ? " new" : "")); p.append(image(pic(id))); p.dataset.win = id; p.under = el("div", "title" + (moving ? " new" : ""), WINS[id].title); over.append(p, p.under); }
+      put(p, x, top - 10 - foot - hh, w, hh); p.classList.toggle("on", on && tile.wins.length > 1); p.under.classList.toggle("on", on); // On a phone only the chosen picture has its title, as wide as it needs.
+      const tw = small ? Math.min(paneW - 16, 210) : w + 8; put(p.under, small ? clamp(x + w / 2 - tw / 2, mid - paneW / 2 + 8, mid + paneW / 2 - 8 - tw) : x - 4, top - 10 - foot + 6, tw); p.under.hidden = small && !on;
       x += w + gap;
     });
   }
@@ -124,6 +125,8 @@
   tab.addEventListener("pointerdown", e => { if (e.button) return; e.preventDefault(); tab.setPointerCapture(e.pointerId); (held === "press" ? cmd : tab).focus({ preventScroll: true }); press(false); repeat = setTimeout(function on() { press(false); repeat = setTimeout(on, 620); }, 520); });
   for (const x of ["pointerup", "pointercancel"]) tab.addEventListener(x, () => { clearTimeout(repeat); repeat = 0; tab.classList.remove("down"); later(1300); });
   tab.addEventListener("click", e => { if (e.detail === 0) { press(false); later(2200); } });
+  // Safari takes the focus off a button that is clicked; the keys should go on working after a click.
+  for (const k of [cmd, tab]) k.addEventListener("mousedown", e => e.preventDefault());
   // Space on ⌘ is ⌘ itself. Tab belongs to the desktop only while Space is really held down, so the focus is never caught.
   cmd.addEventListener("keydown", e => {
     if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!e.repeat) { space = true; cmdDown(); } }
@@ -146,8 +149,8 @@
   function rest() { held = "demo"; lit(true); if (!open) start(); while (WINS[sel].app !== "safari") step(1); tell("turn"); }
   async function demo() {
     const id = ++run, go = ms => wait(ms, id); played = true;
-    if (!await go(1000)) return; held = "demo"; lit(true);
-    if (!await go(520)) return; tap(); start(); if (!await go(1500)) return;
+    if (!await go(700)) return; held = "demo"; lit(true);
+    if (!await go(520)) return; tap(); start(); tell("open"); if (!await go(1500)) return;
     for (let i = 0; i < 2; i++) { tap(); step(1); if (!await go(1100)) return; }
     letGo(); if (!await go(2000)) return;
     held = "demo"; lit(true); if (!await go(480)) return; tap(); start(); if (!await go(700)) return; tap(); rest();

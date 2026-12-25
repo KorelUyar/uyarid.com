@@ -49,7 +49,7 @@ const APPS = [
 ].filter(a => a.mac);
 APPS.forEach(a => a.feats.forEach(f => f[0] = f[0].replace('APPLEMARK', APPLE).replace('WINMARK', WIN)));
 const small = matchMedia('(max-width: 860px)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.getElementById('tiles').innerHTML = APPS.map((a, i) => { const [dx, dy, d] = a.pos, n = APPS.length, row = small ? Math.ceil(n / 2) : n, k = i % row, last = small && i >= row ? n - row : row, off = Math.abs(k - (last - 1) / 2), y = small ? Math.floor(i / row) * 118 + Math.round(off * off * 5) : Math.round(off * off * 5.6);
+document.getElementById('tiles').innerHTML = APPS.map((a, i) => { const [dx, dy, d] = a.pos, n = APPS.length, row = small ? Math.ceil(n / 2) : n, k = i % row, last = small && i >= row ? n - row : row, off = Math.abs(k - (last - 1) / 2), near = last % 2 ? 0 : .5, bend = (off * off - near * near) / (((last - 1) / 2) ** 2 - near * near || 1), y = Math.floor(i / row) * 118 + Math.floor(bend * (small ? 14 : 44));
   return `<a class="tile${a.rw ? ' rw' : ''}" href="#${a.id}" aria-label="${a.name}" data-v="--at:${k - (last - 1) / 2};--n:${row};--y:${y}px;--dx:${dx}px;--dy:${dy}px;--d:${d}ms"><img src="${a.icon}" alt=""></a>`; }).join('');
 const shot = (a, s, i) => typeof s === 'string' ? `<img src="assets/home/${s}" alt="${a.name} screen ${i + 1}" loading="lazy" class="reveal" data-v="--dd:${i * .12}s">`
   : `<video class="reveal" data-v="--dd:${i * .12}s" src="assets/home/${s.video}" poster="assets/home/${s.poster}" muted playsinline preload="none" aria-label="${a.name} at work"></video>`;
