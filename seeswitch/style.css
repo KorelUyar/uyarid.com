@@ -31,7 +31,7 @@ h3 { font-size: 21px; line-height: 1.25; font-weight: 640; letter-spacing: -.015
 .top nav { display: flex; gap: 8px; margin-right: -14px; } .top nav a { display: grid; place-items: center; min-height: 44px; padding: 0 14px; font-size: 17px; font-weight: 550; text-decoration: none; color: var(--ink); border-radius: 12px; } .top nav a:hover { background: var(--hover); }
 
 /* ---------- hero: a small desktop and two keys ---------- */
-.hero { padding-top: 12px; } .htop { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; } .cta { text-align: right; flex: none; } .cta p { font-size: 15px; color: var(--soft); margin-top: 11px; } .cta p a { text-underline-offset: 3px; }
+.hero { padding-top: 12px; } .htop { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; } .cta { text-align: right; flex: none; } .cta p { font-size: 15px; line-height: 1.45; color: var(--soft); margin-top: 11px; max-width: 21em; margin-left: auto; text-wrap: balance; } .cta p a { text-underline-offset: 3px; }
 .lede { margin-top: 14px; font-size: 21px; color: var(--soft); max-width: 34em; text-wrap: pretty; }
 .stage { margin-top: 32px; border-radius: 26px; overflow: hidden; background: var(--deck); isolation: isolate; }
 .screen { position: relative; height: clamp(430px, 100svh - 424px, 600px); overflow: hidden; font-family: var(--sf); color: #1c1c1e; user-select: none; -webkit-user-select: none; background: #4b6a6c; }
@@ -96,11 +96,11 @@ footer { margin-top: 120px; padding: 34px 0 48px; border-top: 1px solid var(--li
 @media (max-width: 1150px) { .safe { grid-template-columns: 1fr 1fr; gap: 40px; } .faq { grid-template-columns: 1fr 2.2fr; } }
 @media (max-width: 1000px) { .tip { display: none; } }
 @media (max-width: 860px) {
-  .htop { display: block; } .cta { text-align: left; margin-top: 24px; } .safe, .faq, footer { grid-template-columns: 1fr; } .prev, .more, .safe, .faq { padding-top: 104px; } .get { padding-top: 116px; } .menus { display: none; }
+  .htop { display: block; } .cta { text-align: left; margin-top: 24px; } .cta p { margin-left: 0; } .safe, .faq, footer { grid-template-columns: 1fr; } .prev, .more, .safe, .faq { padding-top: 104px; } .get { padding-top: 116px; } .menus { display: none; }
   .screen { height: clamp(430px, 62svh, 560px); }
 }
 @media (max-width: 620px) {
-  .rail { width: calc(100% - 36px); } .top nav .wide { display: none; } .top nav a { padding: 0 10px; } .top nav { gap: 2px; margin-right: -10px; } .cta .key, .get .key { width: 100%; } .cta p { text-align: center; }
+  .rail { width: calc(100% - 36px); } .top nav .wide { display: none; } .top nav a { padding: 0 10px; } .top nav { gap: 2px; margin-right: -10px; } .cta .key, .get .key { width: 100%; } .cta p { text-align: center; margin: 11px auto 0; }
   /* On a phone the keys come before the download: they can be tried here, the app can't. */
   .hero { display: flex; flex-direction: column; } .htop { display: contents; } .stage { order: 1; } .cta { order: 2; margin-top: 22px; }
   .stage { margin-top: 24px; border-radius: 22px; } .screen { height: clamp(340px, 100svh - 436px, 430px); } .mb .clock { display: none; } .pane { border-radius: 22px; }

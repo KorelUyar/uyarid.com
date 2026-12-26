@@ -16,7 +16,7 @@ export default {
   h1: ["<b>See your windows</b> before you switch.", "<b>Sieh deine Fenster,</b> bevor du wechselst."],
   lede: [`${c("⌘")}Tab, with your windows instead of only icons.`, `${c("⌘")}Tab, mit deinen Fenstern statt nur Symbolen.`],
   get: ["Download for Mac", "Für Mac laden"],
-  free: [`Free, for macOS 14 or later. <a href="#first">First start</a>`, `Kostenlos, ab macOS 14. <a href="#first">Erster Start</a>`],
+  free: [`Free. macOS 14 or later, tested so far on macOS 27 with Apple silicon. <a href="#first">First start</a>`, `Kostenlos. Ab macOS 14, bisher getestet auf macOS 27 mit Apple-Chip. <a href="#first">Erster Start</a>`],
   poster: ["SeeSwitch over a desktop with several windows: the three Safari windows as pictures, the row of apps below", "SeeSwitch über einem Schreibtisch mit mehreren Fenstern: die drei Safari-Fenster als Bilder, darunter die Reihe der Apps"],
   deck: ["Try SeeSwitch", "SeeSwitch ausprobieren"],
   cmdLabel: ["Command key: press to hold it down, press again to let go", "Command-Taste: drücken zum Halten, nochmals drücken zum Loslassen"],
@@ -80,7 +80,7 @@ export default {
 
   // Download
   h2get: ["<b>SeeSwitch</b> for your Mac.", "<b>SeeSwitch</b> für deinen Mac."],
-  getText: ["Free, no account. For macOS 14 or later, in English and German.", "Kostenlos, ohne Konto. Ab macOS 14, auf Deutsch und Englisch."],
+  getText: ["Free, no account, in English and German. macOS 14 or later, tested so far on macOS 27 with Apple silicon.", "Kostenlos, ohne Konto, auf Deutsch und Englisch. Ab macOS 14, bisher getestet auf macOS 27 mit Apple-Chip."],
   getSoft: [`Apple hasn’t notarised it, so macOS stops the first start. <a href="#first">How to open it</a>`, `Es ist nicht von Apple notarisiert, darum hält macOS den ersten Start auf. <a href="#first">So öffnest du es</a>`],
 
   // Questions
