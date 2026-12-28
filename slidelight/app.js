@@ -21,7 +21,10 @@ const tune = {
     const c = this.ctx, o = c.createOscillator(), e = c.createGain(); o.type = type; o.frequency.value = 440 * 2 ** ((m - 69) / 12);
     e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(g, t + .012); e.gain.exponentialRampToValueAtTime(.0004, t + len); o.connect(e); e.connect(this.bus); o.start(t); o.stop(t + len + .05);
   },
+  // iOS stops the sound in the background and doesn't always start it again. If it stays silent, the button must not say it plays.
+  wake() { if (!this.on || this.ctx.state === 'running') return; this.ctx.resume().catch(() => {}); setTimeout(() => { if (this.on && !document.hidden && this.ctx.state !== 'running') this.stop(); }, 1000); },
   fill() {
+    if (this.next < this.ctx.currentTime) this.next = this.ctx.currentTime + .06;     // timers slept: go on from here, not all missed notes at once
     while (this.next < this.ctx.currentTime + .2) {
       const s = this.at, ch = this.chords[Math.floor(s / 16) % 8], k = s % 16;
       if (k === 0) this.note(ch[0], this.next, 3, .34, 'sine');
@@ -99,6 +102,7 @@ const unlock = () => { $('locked').hidden = true; body.classList.remove('is-lock
 $('locked').addEventListener('click', unlock); $('over').addEventListener('click', e => { if (e.target === $('over')) $('over').hidden = true; });
 addEventListener('keydown', k => { if (!$('locked').hidden) { k.preventDefault(); unlock(); } else if (k.key === 'Escape') $('over').hidden = true; }, true);
 $('stop').addEventListener('click', () => tune.stop());
+document.addEventListener('visibilitychange', () => document.hidden || tune.wake()); addEventListener('pageshow', () => tune.wake());
 
 // Shows once how it's done, unless somebody was faster.
 if (!calm) setTimeout(() => {
