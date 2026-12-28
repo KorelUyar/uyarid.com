@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>{{t.title}}</title>
+<meta name="description" content="{{t.about}}">
+<link rel="alternate" hreflang="en" href="{{toEnglish}}">
+<link rel="alternate" hreflang="de" href="{{toGerman}}">
+<link rel="icon" href="{{root}}icon.png">
+<link rel="preload" href="{{root}}onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{root}}style.css?v={{v}}">
+<script src="{{root}}app.js?v={{v}}" defer></script>
+</head>
+<body data-silent="{{t.silent}}" data-once="{{t.once}}">
+<a class="skip" href="#main">{{t.skip}}</a>
+{{icons}}
+<div class="pad" id="pad">
+  <main class="desks" id="main" tabindex="-1">
+    <section class="desk hero" id="start" data-name="{{t.nStart}}">
+      <div class="mid">
+        <p class="brand">{{icon.56}}<span>{{name}}</span></p>
+        <h1>{{t.h1}}</h1>
+        <p class="lede">{{t.lede}}</p>
+        <div class="cta"><a class="go" href="{{download}}">{{t.get}}</a><p>{{t.free}}</p></div>
+      </div>
+    </section>
+    <section class="desk keys" id="keys" data-name="{{t.nKeys}}">
+      <div class="two">
+        <div><h2>{{t.h2keys}}</h2><p class="text">{{t.keysText}}</p><p class="small only-keys">{{t.keysHint}}</p><p class="small only-touch">{{t.keysTouch}}</p></div>
+        <div class="board" id="board" aria-hidden="true">
+          <div class="toy"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span><div class="caps" id="caps"></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="desk zones" id="zones" data-name="{{t.nZones}}">
+      <div class="wide"><h2>{{t.h2zones}}</h2><p class="text">{{t.zonesText}}</p></div>
+      <div class="window">{{film.slide}}</div>
+      <div class="lists">
+        <div><h3>{{t.edgesHead}}</h3><p>{{t.edgesList}}</p></div>
+        <div><h3>{{t.cornersHead}}</h3><p>{{t.cornersList}}</p></div>
+      </div>
+    </section>
+    <section class="desk apps wash" id="apps" data-name="{{t.nApps}}">
+      <div class="two flip">
+        <div class="window">{{still.app}}</div>
+        <div><h2>{{t.h2apps}}</h2><p class="text">{{t.appsText}}</p></div>
+      </div>
+    </section>
+    <section class="desk get" id="get" data-name="{{t.nGet}}">
+      <div class="two top">
+        <div><h2>{{t.h2get}}</h2><p class="text">{{t.getText}}</p><a class="go" href="{{download}}">{{t.get}}</a><p class="small">{{t.getSmall}}</p></div>
+        <div class="faq">
+          <details open><summary>{{t.q1}}</summary>{{t.a1}}</details>
+          <details><summary>{{t.q2}}</summary>{{t.a2}}</details>
+          <details><summary>{{t.q3}}</summary>{{t.a3}}</details>
+          <details><summary>{{t.q4}}</summary>{{t.a4}}</details>
+          <details><summary>{{t.q5}}</summary>{{t.a5}}</details>
+          <details><summary>{{t.q6}}</summary>{{t.a6}}</details>
+        </div>
+      </div>
+      <footer><p>{{t.made}} {{t.marks}}</p><p><a href="{{otherHref}}" hreflang="{{otherLang}}" lang="{{otherLang}}">{{otherName}}</a></p></footer>
+    </section>
+  </main>
+</div>
+<div class="frame" id="frame" aria-hidden="true"></div>
+<div class="rim" id="rim">
+  <div class="edge v right" id="volume" role="slider" tabindex="0" aria-orientation="vertical" aria-label="{{t.volume}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i class="rail"><u></u></i><span class="tag"><svg><use href="#i-volume"/></svg><em>{{t.volume}}</em></span></div>
+  <div class="edge v left" id="light" role="slider" tabindex="0" aria-orientation="vertical" aria-label="{{t.light}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i class="rail"><u></u></i><span class="tag"><svg><use href="#i-light"/></svg><em>{{t.light}}</em></span></div>
+  <div class="edge h top" id="jump" role="slider" tabindex="0" aria-label="{{t.jump}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="rail"><u></u></i><span class="tag"><svg><use href="#i-skip"/></svg><em>{{t.jump}}</em></span></div>
+  <div class="edge h bottom" id="move" role="slider" tabindex="0" aria-label="{{t.desks}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="rail"><u></u></i><span class="tag"><svg><use href="#i-desks"/></svg><em>{{t.desks}}</em></span></div>
+  <button type="button" class="corner tl" id="mission"><i></i><i></i><span class="tag"><svg><use href="#i-mission"/></svg><em>{{t.mission}}</em></span></button>
+  <button type="button" class="corner tr" id="play" aria-pressed="false"><i></i><i></i><span class="tag"><svg><use href="#i-play"/></svg><em>{{t.play}}</em></span></button>
+  <button type="button" class="corner bl" id="shot"><i></i><i></i><span class="tag"><svg><use href="#i-shot"/></svg><em>{{t.shot}}</em></span></button>
+  <button type="button" class="corner br" id="lock"><i></i><i></i><span class="tag"><svg><use href="#i-lock"/></svg><em>{{t.lock}}</em></span></button>
+  <b class="finger" id="finger" aria-hidden="true"></b>
+</div>
+<a class="lang" id="lang" href="{{otherHref}}" hreflang="{{otherLang}}" lang="{{otherLang}}">{{otherName}}</a>
+<div class="foot"><p class="say" id="say" role="status"></p><button type="button" class="stop" id="stop" hidden>{{t.stop}}</button></div>
+<div class="over" id="over" hidden></div>
+<div class="snap" id="snap" aria-hidden="true"></div>
+<button type="button" class="locked" id="locked" hidden><time id="clock"></time><span>{{t.locked}}</span></button>
+</body>
+</html>
