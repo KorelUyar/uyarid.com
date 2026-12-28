@@ -9,7 +9,7 @@ if (process.argv[2] === "--check") {
 }
 const out = process.argv[2], v = process.argv[3] ?? Date.now().toString(36);
 if (!out) { console.error("usage: node build.mjs <out> [version] | --check"); process.exit(1); }
-if (!conf.download && !process.env.PREVIEW) { console.error("Tapedge: config.json has no download address, so there is no page to publish."); process.exit(1); }
+if (!conf.download && !process.env.PREVIEW) { console.error(conf.name + ": config.json has no download address, so there is no page to publish."); process.exit(1); }
 for (const [n, lang] of ["en", "de"].entries()) {
   const root = n ? "../" : "", dir = n ? path.join(out, lang) : out, plain = s => s.replace(/<[^>]+>/g, "").replaceAll('"', "&quot;");
   const t = k => { const x = words[k]?.[n]; if (!x) throw new Error(`words.mjs: ${k} has no ${lang}`); return x; };
