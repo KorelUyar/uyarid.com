@@ -46,8 +46,6 @@ export default {
   a3: ["<p>Only while you record a shortcut. Nothing is saved except the shortcut itself. {{name}} goes online only to look for updates.</p>", "<p>Nur während du ein Tastenkürzel aufnimmst. Gespeichert wird nur das Kürzel selbst. Ins Internet geht {{name}} nur, um nach Updates zu schauen.</p>"],
   q4: ["Does it get in the way when I just point?", "Stört es beim normalen Zeigen?"],
   a4: ["<p>It shouldn’t. A slide has to begin at the very edge and follow it, everything else stays normal pointing. If an edge reacts too easily, make it smaller.</p>", "<p>Es sollte nicht. Ein Wischen muss ganz am Rand beginnen und ihm folgen, alles andere bleibt normales Zeigen. Reagiert ein Rand zu leicht, machst du ihn kleiner.</p>"],
-  q5: ["Can it stay on during an exam?", "Kann es während einer Prüfung laufen?"],
-  a5: ["<p>{{name}} does nothing while Safe Exam Browser runs. Still, quit it before an exam.</p>", "<p>{{name}} tut nichts, solange Safe Exam Browser läuft. Beende es vor einer Prüfung trotzdem.</p>"],
   q6: ["How do I get rid of it?", "Wie werde ich es wieder los?"],
   a6: ["<p>Quit it in the menu bar and move it from Applications to the Trash. The trackpad is then exactly as before.</p>", "<p>Beende es in der Menüleiste und zieh es aus den Programmen in den Papierkorb. Das Trackpad ist dann genau wie vorher.</p>"],
   made: [`{{name}} is made by KorelUyar, more apps on <a href="https://uyarid.com/">uyarid.com</a>.`, `{{name}} ist von KorelUyar, weitere Apps auf <a href="https://uyarid.com/">uyarid.com</a>.`],

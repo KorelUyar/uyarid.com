@@ -105,8 +105,6 @@ export default {
   q8: ["How does the chosen window get the keyboard?", "Wie bekommt das gewählte Fenster die Tastatur?"],
   a8: ["<p>macOS often brings a window to the front but leaves the keyboard somewhere else. So SeeSwitch sends the chosen app a small signal. It has the form of a mouse click, but it lies far outside every window and presses nothing.</p><p>Password fields and the login and permission windows of macOS don’t get it, and none is sent while Safe Exam Browser runs. A program that listens for mouse clicks, such as a click counter, may notice it.</p>",
     "<p>macOS holt ein Fenster oft nach vorne, lässt die Tastatur aber woanders. Darum schickt SeeSwitch der gewählten App ein kleines Signal. Es hat die Form eines Mausklicks, liegt aber weit ausserhalb aller Fenster und drückt nichts.</p><p>Passwortfelder und die Anmelde- und Erlaubnisfenster von macOS bekommen es nicht, und solange Safe Exam Browser läuft, wird keines verschickt. Ein Programm, das auf Mausklicks hört, zum Beispiel ein Klickzähler, kann es bemerken.</p>"],
-  q7: ["Can it stay on during an exam?", "Kann es während einer Prüfung laufen?"],
-  a7: ["<p>SeeSwitch stands aside by itself while Safe Exam Browser runs. Still, quit it before an exam.</p>", "<p>SeeSwitch hält sich von selbst heraus, solange Safe Exam Browser läuft. Beende es vor einer Prüfung trotzdem.</p>"],
 
   // Footer
   made: [`<b>SeeSwitch</b> is made by KorelUyar, next to <a href="https://rewarp.uyarid.com">Rewarp</a>, <a href="https://uyarid.com/#roomy">Roomy</a> and <a href="https://uyarid.com/#blanko">Blanko</a> on <a href="https://uyarid.com/">uyarid.com</a>.`,
