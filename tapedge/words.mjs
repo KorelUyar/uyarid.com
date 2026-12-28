@@ -23,10 +23,10 @@ export default {
   keysTouch: ["On a computer you can try it right here.", "Am Computer kannst du es gleich hier ausprobieren."],
 
   h2zones: ["Four edges, four corners. You decide.", "Vier Ränder, vier Ecken. Du bestimmst."],
-  zonesText: ["Click a zone and pick what it does. The window shows your real fingers, so you can try it at once.", "Klick auf eine Zone und wähle, was sie tut. Das Fenster zeigt deine echten Finger, so probierst du es gleich aus."],
+  zonesText: ["Click a zone and pick what it does. It lights up when your finger is on it, so you can try it at once. Too small? Drag its border.", "Klick auf eine Zone und wähle, was sie tut. Sie leuchtet auf, wenn dein Finger darauf ist, so probierst du es gleich aus. Zu klein? Zieh an ihrer Grenze."],
   slideAlt: ["The window of Tapedge: a trackpad with a task on every edge and corner, a finger slides up the right edge and the volume rises", "Das Fenster von Tapedge: ein Trackpad mit einer Aufgabe an jedem Rand und in jeder Ecke, ein Finger wischt rechts hoch und die Lautstärke steigt"],
   edgesHead: ["Slide along an edge", "Am Rand entlangwischen"],
-  edgesList: ["Volume, brightness, keyboard light, zoom, tabs, undo, skipping in a song, desktops, or two keys of your own.", "Lautstärke, Helligkeit, Tastaturlicht, Zoom, Tabs, Widerrufen, im Song spulen, Schreibtische oder zwei eigene Tasten."],
+  edgesList: ["Volume, brightness, keyboard light, zoom, tabs, undo, skipping in a song, desktops, scrolling, the text cursor, or two keys of your own.", "Lautstärke, Helligkeit, Tastaturlicht, Zoom, Tabs, Widerrufen, im Song spulen, Schreibtische, Scrollen, der Textcursor oder zwei eigene Tasten."],
   cornersHead: ["Tap a corner twice", "Zweimal in eine Ecke tippen"],
   cornersList: ["Play and pause, mute, microphone, screenshot, Mission Control, dark mode, lock. Or open an app, run a shortcut, press keys, insert a text.", "Play und Pause, Stumm, Mikrofon, Bildschirmfoto, Mission Control, dunkel oder hell, sperren. Oder eine App öffnen, einen Kurzbefehl starten, Tasten drücken, einen Text einfügen."],
 
@@ -45,7 +45,7 @@ export default {
   q3: ["Does it see what I type?", "Sieht es, was ich tippe?"],
   a3: ["<p>Only while you record a shortcut. Nothing is saved except the shortcut itself. Tapedge goes online only to look for updates.</p>", "<p>Nur während du ein Tastenkürzel aufnimmst. Gespeichert wird nur das Kürzel selbst. Ins Internet geht Tapedge nur, um nach Updates zu schauen.</p>"],
   q4: ["Does it get in the way when I just point?", "Stört es beim normalen Zeigen?"],
-  a4: ["<p>It shouldn’t. A slide has to begin at the very edge and follow it, everything else stays normal pointing. If an edge reacts too easily, make it narrower in the settings.</p>", "<p>Es sollte nicht. Ein Wischen muss ganz am Rand beginnen und ihm folgen, alles andere bleibt normales Zeigen. Reagiert ein Rand zu leicht, stellst du ihn in den Einstellungen schmaler.</p>"],
+  a4: ["<p>It shouldn’t. A slide has to begin at the very edge and follow it, everything else stays normal pointing. If an edge reacts too easily, make it smaller.</p>", "<p>Es sollte nicht. Ein Wischen muss ganz am Rand beginnen und ihm folgen, alles andere bleibt normales Zeigen. Reagiert ein Rand zu leicht, machst du ihn kleiner.</p>"],
   q5: ["Can it stay on during an exam?", "Kann es während einer Prüfung laufen?"],
   a5: ["<p>Tapedge does nothing while Safe Exam Browser runs. Still, quit it before an exam.</p>", "<p>Tapedge tut nichts, solange Safe Exam Browser läuft. Beende es vor einer Prüfung trotzdem.</p>"],
   q6: ["How do I get rid of it?", "Wie werde ich es wieder los?"],
