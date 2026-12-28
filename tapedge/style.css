@@ -34,9 +34,9 @@ main:focus { outline: none; }
 /* The first screen is the sky itself. The left edge turns it from morning to night, and the words on it change with it. */
 .hero { position: relative; isolation: isolate; background: var(--day); color: var(--ink); } .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--night); opacity: var(--dark); }
 .hero, .rim:not(.below), .is-sky .foot, .is-sky .lang, .is-sky .locked { --ink: #14263b; --soft: #2f4860; --act: #14263b; --on: #fff; }
-.is-night .hero, .is-night .rim:not(.below), .is-night.is-sky .foot, .is-night.is-sky .lang, .is-night.is-sky .locked { --ink: #fff; --soft: #e6edf6; --act: #f4f6fa; --on: #1d2531; }
+.is-night .hero, .is-night .rim:not(.below), .is-night.is-sky .foot, .is-night.is-sky .lang, .is-night.is-sky .locked { --ink: #fff; --soft: #fff; --act: #f4f6fa; --on: #1d2531; }
 .foot, .lang { color: var(--ink); }
-h2 { font-weight: 600; font-size: clamp(34px, 5vw, 80px); line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
+h2 { font-weight: 600; font-size: clamp(34px, 4vw, 64px); line-height: 1.04; letter-spacing: -.04em; text-wrap: balance; }
 h3 { font-weight: 600; font-size: 20px; letter-spacing: -.01em; margin-bottom: 6px; }
 .text { font-size: clamp(18px, 1.45vw, 22px); color: var(--soft); margin-top: 22px; max-width: 32em; text-wrap: pretty; }
 .small { font-size: 15px; color: var(--soft); margin-top: 18px; max-width: 36em; }
@@ -44,7 +44,7 @@ h3 { font-weight: 600; font-size: 20px; letter-spacing: -.01em; margin-bottom: 6
 .two.top { align-items: start; } .flip { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 .window { border-radius: 2.6% / 2.9%; overflow: clip; box-shadow: 0 0 0 1px var(--hair), 0 40px 80px -20px rgb(30 50 80 / .3); }
 .window img, .window video { display: block; width: 100%; height: auto; } .film { position: relative; } .film video { position: absolute; inset: 0; }
-.zones { justify-items: center; gap: clamp(28px, 4vh, 52px); } .zones .wide { text-align: center; display: grid; justify-items: center; } .zones .window { width: min(100%, 860px); }
+.zones { justify-items: center; gap: clamp(28px, 4vh, 52px); } .zones .wide { text-align: center; display: grid; justify-items: center; } .zones .window { width: min(100%, 54vh * 760 / 700, 860px); min-width: min(100%, 420px); }
 .lists { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); width: min(100%, 980px); } .lists p { color: var(--soft); }
 .board { display: grid; justify-items: center; }
 .caps { padding: 0 20px; display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; }
@@ -65,7 +65,7 @@ footer { display: flex; justify-content: space-between; gap: 12px 32px; flex-wra
 .lang { position: fixed; z-index: 4; right: calc(var(--gap) + 40px); top: calc(var(--gap) + 128px); font-size: 15px; font-weight: 600; min-height: 44px; display: flex; align-items: center; transition: opacity .3s; } .below ~ .lang { opacity: 0; visibility: hidden; }
 .hero .mid { display: grid; justify-items: center; text-align: center; }
 .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 22px; letter-spacing: -.01em; margin-bottom: clamp(20px, 3.4vh, 40px); }
-h1 { font-weight: 600; font-size: clamp(42px, min(8.2vw, 14.5vh), 136px); line-height: .98; letter-spacing: -.045em; max-width: 11em; text-wrap: balance; }
+h1 { font-weight: 600; font-size: clamp(42px, min(3.6vw + 36px, 11.6vh), 100px); line-height: .98; letter-spacing: -.045em; max-width: 11em; text-wrap: balance; }
 h1 b { font-weight: 600; }
 .lede { font-size: clamp(18px, 1.5vw, 23px); color: var(--soft); max-width: 30em; margin-top: clamp(18px, 3vh, 34px); text-wrap: balance; }
 .cta { margin-top: clamp(22px, 3.6vh, 42px); display: grid; justify-items: center; gap: 14px; }
@@ -123,6 +123,7 @@ h1 b { font-weight: 600; }
 .flash { animation: flash .45s ease-out; } @keyframes flash { 0% { filter: brightness(1.8); } }
 
 @media (max-width: 1000px) { .edge.v .tag em { display: none; } .two, .flip, .lists { grid-template-columns: minmax(0, 1fr); } .apps .window { order: 2; } }
+@media (max-width: 620px) { .zones .window { width: 100%; } }
 @media (max-width: 620px) {
   .tag { font-size: 13px; gap: 4px; } .tag svg { width: 21px; height: 21px; }
   .v .rail, .v:hover .rail, .v.on .rail { width: 6px; } .right .rail { right: 8px; } .left .rail { left: 8px; } .h .rail, .h:hover .rail, .h.on .rail { height: 6px; } .top .rail { top: 9px; } .bottom .rail { bottom: 9px; }
