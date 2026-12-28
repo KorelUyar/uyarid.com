@@ -4,6 +4,7 @@ const WIN = '<svg viewBox="0 0 88 88" aria-hidden="true"><path d="M0 12.4 35.7 7
 const fn = (a, b, c = '') => `<span class="fn">${a}<em>${b}</em>${c}</span>`;
 // SeeSwitch keeps its version and address in seeswitch/config.json; scripts/build-site.mjs writes them into the next line.
 const SEESWITCH = { version: '', size: '', download: '' };
+const SLIDELIGHT = { version: '', size: '', download: '' }; // the same, from slidelight/config.json
 // One list. Swap an icon path here when the new icons are picked. An app without a download address is not shown.
 const APPS = [
   { id: 'rewarp', name: 'Rewarp', icon: 'assets/home/rewarp.png', rw: true, ver: '0.1.7', size: '10.7 MB', wash: '#e8f0fd', acc: '#0a66f0',
@@ -22,6 +23,14 @@ const APPS = [
       ['<div class="mini"><div><b>Pictures</b><span>above the row</span></div><div><b>Full size</b><span>where it is</span></div></div>', 'Three previews', 'Or icons only, as in Apple’s switcher.'],
       ['<div class="fld"><small>While you hold ⌘</small><span>lake</span></div>', 'Type to search', 'A few letters, and only what fits is left.'] ],
     shots: ['s/seeswitch-icons.webp', 's/seeswitch-thumbnails.webp', 's/seeswitch-full.webp'], pos: [-50, 50, 60] },
+  { id: 'slidelight', name: 'Slidelight', icon: 'assets/home/slidelight.png', ver: SLIDELIGHT.version, size: SLIDELIGHT.size, wash: '#fdf1e6', acc: '#2f6fb5',
+    line: 'Slide along the edges of your trackpad, tap its corners twice, and choose what happens.',
+    mac: SLIDELIGHT.download, page: 'https://slidelight.uyarid.com', src: false,
+    feats: [
+      ['<div class="mini"><div><b>Right edge</b><span>volume</span></div><div><b>Top left corner</b><span>Mission Control</span></div></div>', 'Eight zones', 'Four edges to slide along, four corners to tap twice.'],
+      ['<span class="fn">⌘<em>⇧4</em></span>', 'Any key you like', 'Also the ones macOS already uses.'],
+      ['<div class="fld"><small>Top edge in Safari</small><span>Tabs</span></div>', 'Different in every app', 'It changes with the app in front, and back again.'] ],
+    shots: ['s/slidelight-app.webp', 's/slidelight-main.webp', 's/slidelight-size.webp'], pos: [-45, 45, 90] },
   { id: 'roomy', name: 'Roomy', icon: 'assets/home/roomy.webp', ver: '0.4.3', size: '7.4 MB', wash: '#e6f2fc', acc: '#2a8ff7',
     line: 'See how your computer is doing, what fills its disk and what should not be on it.',
     mac: GH + 'roomy/releases/download/v0.4.3/Roomy-macOS.dmg', win: GH + 'roomy/releases/download/v0.4.3/Roomy-Windows-Setup.exe',

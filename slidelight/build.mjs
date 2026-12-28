@@ -1,4 +1,4 @@
-// node tapedge/build.mjs <out> [version]: fills page.html in both languages (English at /, German at /de/). Name, version, size and download address live only in config.json.
+// node slidelight/build.mjs <out> [version]: fills page.html in both languages (English at /, German at /de/). Name, version, size and download address live only in config.json.
 //   PREVIEW=1  builds although there is no download address yet.   --check  asks whether the download answers and has the size config.json says.
 import fs from "node:fs"; import path from "node:path"; import words from "./words.mjs";
 const here = path.dirname(new URL(import.meta.url).pathname), read = f => fs.readFileSync(path.join(here, f), "utf8"), conf = JSON.parse(read("config.json"));

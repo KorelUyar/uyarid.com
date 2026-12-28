@@ -55,17 +55,19 @@ fs.cpSync(path.join(root, "assets"), path.join(out, "assets"), { recursive: true
 // The Rewarp page has its own folder and fills itself in (its name lives in rewarp/config.json).
 execFileSync(process.execPath, [path.join(root, "rewarp/build.mjs"), path.join(out, "rewarp"), version], { stdio: "inherit" });
 
-// SeeSwitch the same way (name, version and address live in seeswitch/config.json), in English and German.
-// Without a download address it stays out completely, page and card, so that no button leads nowhere. PREVIEW=1 shows both.
-const see = JSON.parse(read("seeswitch/config.json"));
-const download = see.download || (process.env.PREVIEW ? "#no-download-yet" : "");
-const empty = "const SEESWITCH = { version: '', size: '', download: '' };";
-const home = read("home.js");
-if (!home.includes(empty)) throw new Error("home.js: no place for SeeSwitch");
-fs.writeFileSync(path.join(out, "home.js"), home.replace(empty, `const SEESWITCH = ${JSON.stringify({ version: see.version, size: see.size, download })};`));
-if (download) {
-  execFileSync(process.execPath, [path.join(root, "seeswitch/build.mjs"), path.join(out, "seeswitch"), version], { stdio: "inherit" });
-  fs.writeFileSync(path.join(out, "index.html"), page.replace("Rewarp, Roomy, ", "Rewarp, SeeSwitch, Roomy, "));
-} else console.warn("SeeSwitch left out: seeswitch/config.json has no download address yet.");
+// SeeSwitch and Slidelight the same way (name, version and address live in <folder>/config.json), in English and German.
+// Without a download address an app stays out completely, page and card, so that no button leads nowhere. PREVIEW=1 shows all.
+let home = read("home.js"), named = "Rewarp, ";
+for (const [folder, place] of [["seeswitch", "SEESWITCH"], ["slidelight", "SLIDELIGHT"]]) {
+  const conf = JSON.parse(read(`${folder}/config.json`)), download = conf.download || (process.env.PREVIEW ? "#no-download-yet" : "");
+  const empty = `const ${place} = { version: '', size: '', download: '' };`;
+  if (!home.includes(empty)) throw new Error(`home.js: no place for ${conf.name}`);
+  home = home.replace(empty, `const ${place} = ${JSON.stringify({ version: conf.version, size: conf.size, download })};`);
+  if (!download) { console.warn(`${conf.name} left out: ${folder}/config.json has no download address yet.`); continue; }
+  execFileSync(process.execPath, [path.join(root, `${folder}/build.mjs`), path.join(out, folder), version], { stdio: "inherit" });
+  named += `${conf.name}, `;
+}
+fs.writeFileSync(path.join(out, "home.js"), home);
+fs.writeFileSync(path.join(out, "index.html"), page.replace("Rewarp, Roomy, ", `${named}Roomy, `));
 
 console.log(`${out}: ${data.repos.length} repositories, index.html ${Math.round(page.length / 1024)} KB`);
