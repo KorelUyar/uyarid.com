@@ -23,5 +23,5 @@ for (const [n, lang] of ["en", "de"].entries()) {
   const left = html.match(/\{\{[^}]*\}\}/); if (left) throw new Error("not filled: " + left[0]);
   fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, "index.html"), html.replace(/[ \t]*<!--[\s\S]*?-->\n?/g, ""));
 }
-for (const f of ["style.css", "app.js", "onest.woff2", "icon.png"]) fs.copyFileSync(path.join(here, f), path.join(out, f));
+for (const f of ["style.css", "app.js", "onest.woff2", "onest-OFL.txt", "icon.png"]) fs.copyFileSync(path.join(here, f), path.join(out, f));
 fs.cpSync(path.join(here, "img"), path.join(out, "img"), { recursive: true });
