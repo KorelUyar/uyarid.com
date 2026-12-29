@@ -23,7 +23,7 @@ export default {
   keysTouch: ["On a computer you can try it right here.", "Am Computer kannst du es gleich hier ausprobieren."],
 
   h2zones: ["Four edges, four corners. You decide.", "Vier Ränder, vier Ecken. Du bestimmst."],
-  zonesText: ["Click a zone and pick what it does. It lights up when your finger is on it, so you can try it at once. Too small? Drag its border.", "Klick auf eine Zone und wähle, was sie tut. Sie leuchtet auf, wenn dein Finger darauf ist, so probierst du es gleich aus. Zu klein? Zieh an ihrer Grenze."],
+  zonesText: ["Click a zone and pick what it does. It lights up when your finger is on it, so you can try it at once. Too small? Drag its border. How strongly the trackpad vibrates is up to you, too.", "Klick auf eine Zone und wähle, was sie tut. Sie leuchtet auf, wenn dein Finger darauf ist, so probierst du es gleich aus. Zu klein? Zieh an ihrer Grenze. Auch wie stark das Trackpad vibriert, bestimmst du."],
   slideAlt: ["The window of {{name}}: a trackpad with a task on every edge and corner, a finger slides up the right edge and the volume rises", "Das Fenster von {{name}}: ein Trackpad mit einer Aufgabe an jedem Rand und in jeder Ecke, ein Finger wischt rechts hoch und die Lautstärke steigt"],
   edgesHead: ["Slide along an edge", "Am Rand entlangwischen"],
   edgesList: ["Volume, brightness, keyboard light, zoom, tabs, undo, skipping in a song, desktops, scrolling, the text cursor, or two keys of your own.", "Lautstärke, Helligkeit, Tastaturlicht, Zoom, Tabs, Widerrufen, im Song spulen, Schreibtische, Scrollen, der Textcursor oder zwei eigene Tasten."],
@@ -31,7 +31,7 @@ export default {
   cornersList: ["Play and pause, mute, microphone, screenshot, Mission Control, dark mode, lock. Or open an app, run a shortcut, press keys, insert a text.", "Play und Pause, Stumm, Mikrofon, Bildschirmfoto, Mission Control, dunkel oder hell, sperren. Oder eine App öffnen, einen Kurzbefehl starten, Tasten drücken, einen Text einfügen."],
 
   h2apps: ["Something else in every app.", "In jeder App etwas anderes."],
-  appsText: ["Tabs in Safari, brush size while you draw. {{name}} changes with the app in front, and back again.", "Tabs in Safari, Pinselgrösse beim Zeichnen. {{name}} wechselt mit der vordersten App, und wieder zurück."],
+  appsText: ["Tabs in Safari, brush size while you draw. {{name}} changes with the app in front, and back again. Change one zone for an app, and the others stay as they are everywhere.", "Tabs in Safari, Pinselgrösse beim Zeichnen. {{name}} wechselt mit der vordersten App, und wieder zurück. Änderst du für eine App eine Zone, bleiben die anderen wie überall."],
   appAlt: ["The window of {{name}} with zones of their own for Safari", "Das Fenster von {{name}} mit eigenen Zonen für Safari"],
 
   h2get: ["Put your edges to work.", "Lass deine Ränder arbeiten."],
